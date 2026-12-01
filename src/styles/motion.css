@@ -64,6 +64,10 @@ a:hover .np-dot:last-of-type { animation-delay: 0.08s; }
   0%, 100% { opacity: 1; }
   50% { opacity: 0.25; }
 }
+@keyframes np-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
 @keyframes np-ring {
   0% { transform: scale(0.3); opacity: 0.9; }
   100% { transform: scale(1.6); opacity: 0; }
@@ -73,15 +77,50 @@ a:hover .np-dot:last-of-type { animation-delay: 0.08s; }
 .np-js .np-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.1, 1); }
 .np-js .np-reveal.is-in { opacity: 1; transform: none; }
 
+/*
+ * Motion modes. <html data-motion> is set before first paint (motionMode.ts):
+ *   full  – everything moves
+ *   calm  – OS asks for less motion: fades instead of slides, no loops
+ *   still – the visitor pressed 「動きを止める」: nothing moves
+ * Without JS, the OS setting alone decides (calm rules).
+ */
 @media (prefers-reduced-motion: reduce) {
-  html[data-scroll-behavior="smooth"] { scroll-behavior: auto; }
-  .np-rise > span { animation: none; transform: none; }
-  a:hover .np-dot { animation: none; }
-  .np-panel { transition: none; }
-  .np-js .np-reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  html:not([data-motion]) .np-rise > span,
+  html[data-motion="calm"] .np-rise > span {
+    transform: none;
+    opacity: 0;
+    animation: np-fade 0.9s ease forwards;
+    animation-delay: calc(var(--i, 0) * 30ms + 100ms);
   }
+}
+html[data-motion="calm"] .np-rise > span {
+  transform: none;
+  opacity: 0;
+  animation: np-fade 0.9s ease forwards;
+  animation-delay: calc(var(--i, 0) * 30ms + 100ms);
+}
+@keyframes np-fade { to { opacity: 1; } }
+html[data-motion="calm"] { scroll-behavior: auto; }
+html[data-motion="calm"] .np-js .np-reveal { transform: none; transition: opacity 0.9s ease; }
+html[data-motion="calm"] .np-panel { transition: opacity 0.6s ease; transform: none !important; }
+html[data-motion="calm"] a:hover .np-dot { animation: none; }
+html[data-motion="calm"] .np-loop { animation-iteration-count: 2 !important; }
+html[data-motion="calm"] .animate-pulse { animation: none; }
+
+html[data-motion="still"] { scroll-behavior: auto; }
+html[data-motion="still"] .np-rise > span { animation: none; transform: none; opacity: 1; }
+html[data-motion="still"] a:hover .np-dot { animation: none; }
+html[data-motion="still"] .np-panel { transition: none; }
+html[data-motion="still"] .np-js .np-reveal { opacity: 1; transform: none; transition: none; }
+html[data-motion="still"] *,
+html[data-motion="still"] *::before,
+html[data-motion="still"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Japanese: break lines between phrases, not inside words (Chrome/Edge 119+; others ignore it). */
+html:lang(ja) body {
+  word-break: auto-phrase;
 }

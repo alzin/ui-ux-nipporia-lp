@@ -40,45 +40,61 @@ function Kinetic({ text, start, perChar }: { text: string; start: number; perCha
 
 /* ── Hero ─────────────────────────────────────────────── */
 
-export function Hero() {
+/** Headline, lead and calls to action. Used inside each concept's first screen. */
+export function HeroCopy({ tone = "dark", size = "wide" }: { tone?: "dark" | "light"; size?: "wide" | "column" }) {
   const { c, lang } = useMotionCopy();
   const perChar = lang === "ja";
   const full = c.hero.title.join("");
+  const dark = tone === "dark";
   let offset = 0;
   return (
-    <section className="relative overflow-hidden bg-ink text-paper">
-      <div className="mx-auto flex min-h-[78svh] max-w-[1280px] flex-col justify-end px-5 pb-14 pt-20 md:min-h-[86svh] md:px-8 md:pb-20">
-        {/* the two pixels from the wordmark, large, waiting to multiply */}
-        <div aria-hidden="true" className="absolute end-5 top-8 flex gap-3 md:end-8 md:top-14 md:gap-5">
-          <span className="block h-7 w-7 bg-nano md:h-12 md:w-12" />
-          <span className="mt-5 block h-7 w-7 bg-nano md:mt-9 md:h-12 md:w-12" />
-        </div>
-        <Eyebrow dark>{c.hero.eyebrow}</Eyebrow>
-        <h1
-          aria-label={full}
-          className="mt-6 font-zen text-[clamp(1.8rem,6.4vw,5.8rem)] font-black leading-[1.12] tracking-[-0.01em]"
+    <>
+      <Eyebrow dark={dark}>{c.hero.eyebrow}</Eyebrow>
+      <h1
+        id="hero-title"
+        aria-label={full}
+        className={`mt-5 font-zen font-black leading-[1.12] tracking-[-0.01em] ${
+          size === "wide" ? "text-[clamp(1.8rem,6.4vw,5.8rem)]" : "text-[clamp(1.7rem,3.5vw,3.4rem)]"
+        }`}
+      >
+        {c.hero.title.map((line) => {
+          const el = <Kinetic key={line} text={line} start={offset} perChar={perChar} />;
+          offset += perChar ? Array.from(line).length : line.split(/\s+/).length;
+          return el;
+        })}
+      </h1>
+      <p className={`mt-5 text-[15px] leading-[1.85] md:mt-6 md:text-[16px] ${dark ? "text-paper/85" : "text-ink/85"}`}>{c.hero.lead}</p>
+      <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
+        <a href="#contact" className="inline-flex h-12 items-center bg-nano px-6 font-bold text-ink ring-ink transition-transform hover:-translate-y-0.5">
+          {c.hero.ctaPrimary}
+        </a>
+        <a
+          href="#works"
+          className={`inline-flex h-12 items-center border px-6 font-bold transition-colors ${
+            dark ? "border-paper/40 hover:border-nano hover:text-nano" : "border-ink hover:bg-ink hover:text-paper"
+          }`}
         >
-          {c.hero.title.map((line) => {
-            const el = <Kinetic key={line} text={line} start={offset} perChar={perChar} />;
-            offset += perChar ? Array.from(line).length : line.split(/\s+/).length;
-            return el;
-          })}
-        </h1>
-        <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,34rem)_1fr] md:items-end">
-          <p className="text-[16px] leading-[1.9] text-paper/85 md:text-[17px]">{c.hero.lead}</p>
-          <div className="flex flex-wrap gap-3 md:justify-end">
-            <a href="#contact" className="inline-flex h-12 items-center bg-nano px-6 font-bold text-ink transition-transform hover:-translate-y-0.5">
-              {c.hero.ctaPrimary}
-            </a>
-            <a href="#works" className="inline-flex h-12 items-center border border-paper/40 px-6 font-bold transition-colors hover:border-nano hover:text-nano">
-              {c.hero.ctaSecondary}
-            </a>
-          </div>
+          {c.hero.ctaSecondary}
+        </a>
+      </div>
+    </>
+  );
+}
+
+/** A plain first screen: used when motion is stopped, with a still picture of the concept. */
+export function Hero({ art, tone = "dark" }: { art?: React.ReactNode; tone?: "dark" | "light" }) {
+  const { c } = useMotionCopy();
+  const dark = tone === "dark";
+  return (
+    <section className={`relative overflow-hidden ${dark ? "bg-ink text-paper" : "border-b-2 border-ink bg-paper text-ink"}`}>
+      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-[1280px] items-center gap-10 px-5 py-14 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:px-8">
+        <div>
+          <HeroCopy tone={tone} size="column" />
+          <p className={`mt-10 text-sm ${dark ? "text-mute-dark" : "text-mute"}`}>{c.hero.scrollHint}</p>
         </div>
-        <p className="mt-14 flex items-center gap-3 text-sm text-mute-dark">
-          <span aria-hidden="true" className="inline-block h-8 w-px animate-pulse bg-nano" />
-          {c.hero.scrollHint}
-        </p>
+        <div aria-hidden="true" className="flex items-center justify-center">
+          {art}
+        </div>
       </div>
     </section>
   );

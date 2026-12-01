@@ -1,4 +1,11 @@
-export type FieldId = "game" | "ai" | "web" | "mobile" | "marketing";
+export type FieldId = "game" | "ai" | "web" | "mobile" | "marketing" | "drone" | "robotics";
+
+export const FIELD_IDS: FieldId[] = ["game", "ai", "web", "mobile", "marketing", "drone", "robotics"];
+
+export interface ServicePage {
+  lead: string;
+  offers: { title: string; text: string }[];
+}
 export type ConceptId = "kanji" | "map" | "seal";
 
 export interface Station {
@@ -48,6 +55,9 @@ export interface MotionCopy {
     menu: string;
     close: string;
     skip: string;
+    motionOff: string;
+    motionOn: string;
+    services: string;
     home: string;
   };
   hero: {
@@ -98,6 +108,18 @@ export interface MotionCopy {
     email: string;
     required: string;
     privacy: string;
+  };
+  services: {
+    label: string;
+    more: string;
+    back: string;
+    offersLabel: string;
+    worksLabel: string;
+    nowLabel: string;
+    otherLabel: string;
+    ctaTitle: string;
+    ctaText: string;
+    pages: Record<FieldId, ServicePage>;
   };
   footer: {
     tagline: string;

@@ -7,6 +7,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { useMotionCopy } from "@/i18n/motion/useMotionCopy";
 import { languageOptions } from "@/content/header/languageOptions";
 import { Wordmark } from "./Brand";
+import { MotionToggle } from "./MotionToggle";
 
 export default function Header() {
   const { c, localizePath, lang } = useMotionCopy();
@@ -47,6 +48,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <MotionToggle />
           <div className="hidden items-center sm:flex" role="group" aria-label="Language">
             {languageOptions.map((o) => (
               <button

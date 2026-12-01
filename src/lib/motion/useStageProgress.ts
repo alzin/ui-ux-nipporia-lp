@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { currentMotionMode } from "./motionMode";
 
 /**
  * Scroll progress through a tall section that holds a sticky viewport.
@@ -45,6 +46,6 @@ export function scrollToStep(el: HTMLElement | null, i: number, steps: number) {
   if (!el) return;
   const top = el.getBoundingClientRect().top + window.scrollY;
   const travel = el.offsetHeight - window.innerHeight;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: top + (travel * (i + 0.5)) / steps, behavior: reduce ? "auto" : "smooth" });
+  const smooth = currentMotionMode() === "full";
+  window.scrollTo({ top: top + (travel * (i + 0.5)) / steps, behavior: smooth ? "smooth" : "auto" });
 }

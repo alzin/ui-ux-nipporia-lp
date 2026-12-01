@@ -2,15 +2,16 @@
  * Builds the shape sequence for concept A and drives the engine from scroll.
  * Loaded with a dynamic import so none of this is in the first bundle.
  *
- * Sequence: [K0, W0, K1, W1, … K4, W4] where K = kanji, W = work shape.
- * Scroll progress p (0…5, one unit per station) maps to s = 2p, so each
+ * Sequence: [K0, W0, K1, W1, … K6, W6] where K = kanji, W = work shape.
+ * Scroll progress p (0…7, one unit per station) maps to s = 2p, so each
  * station shows its kanji first, then rebuilds it into the work shape.
  */
 import { ParticleEngine, type Layout } from "./engine";
-import { dots, glyph, sprite, network, globe, phone, ripples, type Shape } from "./shapes";
+import { dots, glyph, sprite, network, globe, phone, ripples, drone, arm, type Shape } from "./shapes";
 
 export interface KanjiController {
   setProgress(p: number): void;
+  setCalm(calm: boolean): void;
   setLayout(l: Layout): void;
   setPointer(x: number, y: number, active: boolean): void;
   tap(x: number, y: number): void;
@@ -24,7 +25,7 @@ export interface KanjiController {
 export async function createKanjiController(
   canvas: HTMLCanvasElement,
   kanji: string[],
-  opts: { mobile: boolean },
+  opts: { mobile: boolean; calm: boolean },
 ): Promise<KanjiController> {
   const n = opts.mobile ? 2600 : 7000;
   const family = getComputedStyle(document.body).getPropertyValue("--font-zen").trim() || "sans-serif";
@@ -34,7 +35,7 @@ export async function createKanjiController(
     /* fall back to whatever font is available */
   }
 
-  const work: Shape[] = [sprite(n), network(n), globe(n), phone(n), ripples(n)];
+  const work: Shape[] = [sprite(n), network(n), globe(n), phone(n), ripples(n), drone(n), arm(n)];
   const seq: Shape[] = [];
   kanji.forEach((k, i) => {
     seq.push(glyph(n, k, family, 100 + i));
@@ -42,6 +43,7 @@ export async function createKanjiController(
   });
 
   const engine = new ParticleEngine(canvas, n, dots(n).data, opts.mobile ? 1.25 : 1.6);
+  engine.calm = opts.calm;
   let seg = -1;
 
   const setProgress = (p: number) => {
@@ -60,6 +62,9 @@ export async function createKanjiController(
 
   return {
     setProgress,
+    setCalm: (calm) => {
+      engine.calm = calm;
+    },
     setLayout: (l) => {
       engine.layout = l;
     },

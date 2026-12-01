@@ -13,11 +13,15 @@ attribute vec4 aFrom;
 attribute vec4 aTo;
 attribute vec2 aDots;
 attribute float aSeed;
-uniform float uMix, uIntro, uTime, uKindFrom, uKindTo, uSize, uDpr, uPush, uBurst;
+uniform float uMix, uIntro, uTime, uKindFrom, uKindTo, uSize, uDpr, uPush, uBurst, uCalm;
 uniform vec2 uRes, uCenter, uPointer, uBurstAt;
 uniform float uScale;
 varying float vAccent;
 varying float vAlpha;
+
+vec2 rot(vec2 v, float a) {
+  return vec2(v.x * cos(a) - v.y * sin(a), v.x * sin(a) + v.y * cos(a));
+}
 
 vec3 moveShape(vec4 p, float kind, float seed) {
   vec2 xy = p.xy;
@@ -49,6 +53,25 @@ vec3 moveShape(vec4 p, float kind, float seed) {
       xy = p.xy * (0.17 + r * 0.83);
       a = 1.0 - r * 0.75;
     }
+  } else if (kind == 6.0) {     // drone: hover, blades spin around their rotor
+    float bob = sin(uTime * 1.6) * 0.025;
+    if (p.z > 0.5) {
+      vec2 c = vec2(p.z < 1.5 || (p.z > 2.5 && p.z < 3.5) ? -0.5152 : 0.5152, p.z < 2.5 ? 0.5152 : -0.5152);
+      xy = c + rot(p.xy - c, uTime * 9.0 + p.z);
+    } else if (p.z < -0.5) {
+      a = 0.45;
+    }
+    xy.y += bob;
+  } else if (kind == 7.0) {     // robot arm: shoulder and elbow turn
+    vec2 S = vec2(0.0, -0.552);
+    vec2 E = vec2(-0.2944, 0.0);
+    float a1 = sin(uTime * 0.8) * 0.16;
+    float a2 = sin(uTime * 0.8 + 1.3) * 0.32;
+    if (p.z > 0.5) xy = S + rot(xy - S, a1);
+    if (p.z > 1.5) {
+      vec2 E2 = S + rot(E - S, a1);
+      xy = E2 + rot(xy - E2, a2);
+    }
   } else {                      // still: a slow breath
     xy *= 1.0 + sin(uTime * 0.8 + seed * 6.0) * 0.004;
   }
@@ -62,14 +85,16 @@ void main() {
   float m = clamp((uMix - aSeed * 0.25) / 0.75, 0.0, 1.0);
   m = m * m * (3.0 - 2.0 * m);
   vec2 shape = mix(A.xy, B.xy, m);
-  // curl the path a bit mid-flight
-  shape += vec2(sin(aSeed * 50.0), cos(aSeed * 37.0)) * 0.18 * sin(m * 3.14159);
-  float alpha = mix(A.z, B.z, m);
+  // curl the path a bit mid-flight (calm: morph in place and dim instead)
+  shape += vec2(sin(aSeed * 50.0), cos(aSeed * 37.0)) * 0.18 * sin(m * 3.14159) * (1.0 - uCalm);
+  float alpha = mix(A.z, B.z, m) * (1.0 - uCalm * 0.8 * sin(m * 3.14159));
 
-  vec2 start = aDots;
+  // intro: full = burst out of the wordmark dots; calm = fade in where they belong
+  vec2 start = mix(aDots, shape, uCalm);
   float im = clamp((uIntro - aSeed * 0.35) / 0.65, 0.0, 1.0);
   im = 1.0 - pow(1.0 - im, 3.0);
   vec2 s = mix(start, shape, im);
+  alpha *= mix(1.0, im, uCalm);
 
   vec2 px = uCenter + vec2(s.x, -s.y) * uScale;
 
@@ -130,6 +155,8 @@ export class ParticleEngine {
   private burstAt = { x: 0, y: 0 };
   private kinds = { from: 0, to: 0 };
   mix = 0;
+  /** calm: in-place morphs, fade-in intro, shapes hold still, no burst */
+  calm = false;
   layout: Layout = { cx: 0, cy: 0, scale: 100 };
 
   constructor(private canvas: HTMLCanvasElement, n: number, dots: Float32Array, dprCap: number) {
@@ -179,7 +206,7 @@ export class ParticleEngine {
     }
     attr("aSeed", 1, seeds, gl.STATIC_DRAW);
 
-    for (const k of ["uMix", "uIntro", "uTime", "uKindFrom", "uKindTo", "uSize", "uDpr", "uPush", "uBurst", "uRes", "uCenter", "uPointer", "uBurstAt", "uScale"]) {
+    for (const k of ["uMix", "uIntro", "uTime", "uKindFrom", "uKindTo", "uSize", "uDpr", "uPush", "uBurst", "uRes", "uCenter", "uPointer", "uBurstAt", "uScale", "uCalm"]) {
       this.u[k] = gl.getUniformLocation(p, k);
     }
     gl.enable(gl.BLEND);
@@ -217,6 +244,7 @@ export class ParticleEngine {
   }
 
   tap(x: number, y: number) {
+    if (this.calm) return;
     this.burstAt = { x: x * this.dpr, y: y * this.dpr };
     this.burst = 1;
   }
@@ -241,14 +269,15 @@ export class ParticleEngine {
   frame(time?: number) {
     const gl = this.gl;
     const now = performance.now();
-    const t = time ?? (now - this.t0) / 1000;
-    const intro = this.introStart < 0 ? 0 : Math.min((now - this.introStart) / 1700, 1);
+    const t = time ?? (this.calm ? 2.2 : (now - this.t0) / 1000);
+    const intro = this.introStart < 0 ? 0 : Math.min((now - this.introStart) / (this.calm ? 1400 : 1900), 1);
     this.push += (this.pushTarget - this.push) * 0.08;
     this.burst *= 0.92;
     const u = this.u;
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(u.uMix, this.mix);
+    gl.uniform1f(u.uCalm, this.calm ? 1 : 0);
     gl.uniform1f(u.uIntro, time !== undefined ? 1 : intro);
     gl.uniform1f(u.uTime, t);
     gl.uniform1f(u.uKindFrom, this.kinds.from);

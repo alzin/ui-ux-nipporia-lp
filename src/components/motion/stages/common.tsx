@@ -1,6 +1,7 @@
 "use client";
 
-import type { ConceptId, Station } from "@/i18n/motion/types";
+import Link from "next/link";
+import type { ConceptId, FieldId, Station } from "@/i18n/motion/types";
 import { useMotionCopy } from "@/i18n/motion/useMotionCopy";
 import { Eyebrow } from "../sections/Sections";
 import { FieldGlyph } from "../FieldGlyph";
@@ -51,7 +52,7 @@ export function StationNav({
             }`}
           >
             <span className="font-zen text-lg font-black leading-none">{s.kanji}</span>
-            <span className="hidden xl:inline">{labelOf ? labelOf(s) : s.name}</span>
+            <span className="hidden 2xl:inline">{labelOf ? labelOf(s) : s.name}</span>
           </button>
         </li>
       ))}
@@ -65,7 +66,7 @@ export function StationText({ s, index, dark = true, compact = false }: { s: Sta
   return (
     <>
       <p className={`flex items-center gap-3 font-unb text-[11px] uppercase tracking-[0.22em] ${dark ? "text-nano" : "text-mute"}`}>
-        0{index + 1} / 05 · {s.name}
+        0{index + 1} / 0{c.stage.stations.length} · {s.name}
       </p>
       <h3 className={`${compact ? "mt-2 text-[1.3rem] md:mt-3 md:text-[clamp(1.5rem,2.6vw,2.2rem)]" : "mt-3 text-[clamp(1.5rem,2.6vw,2.2rem)]"} font-zen font-black leading-[1.3]`}>{s.title}</h3>
       <p className={`${compact ? "mt-2 text-[14px] leading-[1.75] md:mt-4 md:leading-[1.9]" : "mt-4 text-[15px] leading-[1.9]"} md:text-[16px] ${dark ? "text-paper/85" : ""}`}>{s.text}</p>
@@ -95,8 +96,23 @@ export function StaticStations({ dark = true, art }: { dark?: boolean; art?: (s:
             </span>
           </div>
           <StationText s={s} index={i} dark={dark} />
+          <ServiceLink field={s.id} dark={dark} />
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Link from a field to its service page. */
+export function ServiceLink({ field, dark = true }: { field: FieldId; dark?: boolean }) {
+  const { c, localizePath, rtl } = useMotionCopy();
+  return (
+    <Link
+      href={localizePath(`/services/${field}`)}
+      className={`np-link mt-5 inline-flex items-center gap-2 py-1 text-[14px] font-bold ${dark ? "text-paper" : "text-ink"}`}
+    >
+      {c.services.more}
+      <span aria-hidden="true">{rtl ? "←" : "→"}</span>
+    </Link>
   );
 }

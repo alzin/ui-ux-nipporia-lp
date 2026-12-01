@@ -3,9 +3,9 @@
  * N × 4 values: x, y (shape space, −1…1, y up), z (depth or ring radius),
  * accent (0 or 1). `kind` tells the shader how the shape moves.
  */
-import { SPRITE, NODES, LINKS, HOT_NODE, PHONE, PHONE_CARDS } from "../shapeData";
+import { SPRITE, NODES, LINKS, HOT_NODE, PHONE, PHONE_CARDS, DRONE, ARM } from "../shapeData";
 
-export const KIND = { still: 0, hop: 1, think: 2, spin: 3, float: 4, ripple: 5 } as const;
+export const KIND = { still: 0, hop: 1, think: 2, spin: 3, float: 4, ripple: 5, rotor: 6, arm: 7 } as const;
 
 export interface Shape {
   data: Float32Array;
@@ -36,14 +36,19 @@ const fill = (n: number, seed: number, fn: (i: number, r: () => number, out: num
   return a;
 };
 
+/** half the distance between the wordmark's two i-dots, and their size, in shape units */
+export const DOT_X = 0.55;
+export const DOT_SIZE = (DOT_X * 2 * 9) / 210;
+
 /** the two square i-dots of the wordmark */
 export function dots(n: number): Shape {
   return {
     kind: KIND.still,
     data: fill(n, 11, (i, r, o) => {
+      // matches the hero wordmark: its two i-dots sit at x = ±DOT_X on y = 0
       const right = i % 2 === 1;
-      o[0] = (right ? 0.3 : -0.3) + (r() - 0.5) * 0.16;
-      o[1] = (right ? -0.12 : 0.18) + (r() - 0.5) * 0.16;
+      o[0] = (right ? DOT_X : -DOT_X) + (r() - 0.5) * DOT_SIZE;
+      o[1] = (r() - 0.5) * DOT_SIZE;
       o[3] = 1;
     }),
   };
@@ -200,6 +205,85 @@ export function ripples(n: number): Shape {
         // bunch radii into five bands so rings read as rings
         o[2] = (Math.floor(r() * 5) + r() * 0.18) / 5;
       }
+    }),
+  };
+}
+
+/** a point on segment a→b (box units) with a little thickness */
+const onLine = (r: () => number, ax: number, ay: number, bx: number, by: number, w: number): [number, number] => {
+  const t = r();
+  const dx = bx - ax;
+  const dy = by - ay;
+  const len = Math.hypot(dx, dy) || 1;
+  const k = (r() - 0.5) * w;
+  return [ax + dx * t - (dy / len) * k, ay + dy * t + (dx / len) * k];
+};
+
+/** drone, top view. z = rotor index (1–4) for blade particles, −1 for the faint rotor rings. */
+export function drone(n: number): Shape {
+  const { body, rotors, rotorR } = DRONE;
+  return {
+    kind: KIND.rotor,
+    data: fill(n, 71, (_i, r, o) => {
+      const pick = r();
+      let X: number, Y: number;
+      if (pick < 0.2) {
+        X = body[0] + r() * body[2];
+        Y = body[1] + r() * body[3];
+        o[3] = Math.abs(X - 50) < 4 && Math.abs(Y - 50) < 4 ? 1 : 0;
+      } else if (pick < 0.42) {
+        const [rx, ry] = rotors[Math.floor(r() * 4)];
+        [X, Y] = onLine(r, 50, 50, rx, ry, 3.5);
+      } else if (pick < 0.75) {
+        const k = Math.floor(r() * 4);
+        const [rx, ry] = rotors[k];
+        X = rx + (r() * 2 - 1) * (rotorR - 2);
+        Y = ry + (r() - 0.5) * 3;
+        o[2] = k + 1;
+      } else {
+        const [rx, ry] = rotors[Math.floor(r() * 4)];
+        const a = r() * Math.PI * 2;
+        X = rx + Math.cos(a) * rotorR;
+        Y = ry + Math.sin(a) * rotorR;
+        o[2] = -1;
+      }
+      o[0] = sx(X);
+      o[1] = sy(Y);
+    }),
+  };
+}
+
+/** robot arm, side view. z: 0 base, 1 lower arm (turns at the shoulder), 2 upper arm + gripper (turns at the elbow too). */
+export function arm(n: number): Shape {
+  const { base, shoulder: S, elbow: E, wrist: W, fingers, block } = ARM;
+  const disk = (r: () => number, c: [number, number], rad: number): [number, number] => {
+    const a = r() * Math.PI * 2;
+    const d = Math.sqrt(r()) * rad;
+    return [c[0] + Math.cos(a) * d, c[1] + Math.sin(a) * d];
+  };
+  return {
+    kind: KIND.arm,
+    data: fill(n, 81, (_i, r, o) => {
+      const pick = r();
+      let p: [number, number];
+      let z = 0;
+      if (pick < 0.2) p = [base[0] + r() * base[2], base[1] + r() * base[3]];
+      else if (pick < 0.27) p = disk(r, S, 6);
+      else if (pick < 0.47) { p = onLine(r, S[0], S[1], E[0], E[1], 7); z = 1; }
+      else if (pick < 0.54) { p = disk(r, E, 6); z = 1; }
+      else if (pick < 0.74) { p = onLine(r, E[0], E[1], W[0], W[1], 6); z = 2; }
+      else if (pick < 0.86) {
+        const [a, b, c2, d] = fingers[Math.floor(r() * fingers.length)];
+        p = r() < 0.2 ? onLine(r, W[0], W[1], a, b, 5) : onLine(r, a, b, c2, d, 3.5);
+        z = 2;
+      } else {
+        p = [block[0] + r() * block[2], block[1] + r() * block[3]];
+        z = 2;
+        o[3] = 1;
+      }
+      o[0] = sx(p[0]);
+      o[1] = sy(p[1]);
+      o[2] = z;
     }),
   };
 }

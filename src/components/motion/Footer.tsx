@@ -10,6 +10,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
   const cols = [
     {
+      title: c.nav.services,
+      links: c.stage.stations.map((st) => ({ href: `/services/${st.id}`, label: st.name })),
+    },
+    {
       title: c.footer.explore,
       links: [
         { href: "/#fields", label: c.nav.fields },
@@ -32,7 +36,7 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-paper">
       <div className="mx-auto max-w-[1280px] px-5 pb-28 pt-16 md:px-8 md:pb-16">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1fr_1fr_1fr]">
           <div>
             <Wordmark tone="onDark" className="h-8 w-auto" />
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-mute-dark">{c.footer.tagline}</p>

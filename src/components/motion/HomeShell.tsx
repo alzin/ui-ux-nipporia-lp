@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ConceptId } from "@/i18n/motion/types";
 import { useMotionCopy } from "@/i18n/motion/useMotionCopy";
 import { useReveal } from "@/lib/motion/useReveal";
-import { Hero, Works, Now, Process, Contact } from "./sections/Sections";
+import { Works, Now, Process, Contact } from "./sections/Sections";
 import LivingKanji from "./stages/LivingKanji";
 import OneMap from "./stages/OneMap";
 import ShiftingSeal from "./stages/ShiftingSeal";
@@ -39,7 +39,6 @@ export default function HomeShell({ concept }: { concept: ConceptId }) {
   useReveal();
   return (
     <>
-      <Hero />
       {concept === "kanji" && <LivingKanji />}
       {concept === "map" && <OneMap />}
       {concept === "seal" && <ShiftingSeal />}

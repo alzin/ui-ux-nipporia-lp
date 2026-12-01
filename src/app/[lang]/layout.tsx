@@ -10,6 +10,7 @@ import { isRTL, resolveSiteLanguage } from "@/i18n/serverLanguage";
 import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/jsonld";
 import { resolveFontConfig, jetBrainsMono, zenKaku, unbounded } from "@/lib/fonts";
 import { generateLayoutMetadata } from "@/lib/metadata/layoutMetadata";
+import { MOTION_BOOT } from "@/lib/motion/motionMode";
 
 export { generateLayoutMetadata as generateMetadata };
 
@@ -27,8 +28,10 @@ export default async function RootLayout({
   const { fontVariable, fontFamily } = resolveFontConfig(rtl);
 
   return (
-    <html lang={lang} dir={rtl ? "rtl" : "ltr"} data-scroll-behavior="smooth">
+    <html lang={lang} dir={rtl ? "rtl" : "ltr"} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        {/* sets data-motion (full / calm / still) before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
         <SchemaInjector schemas={[buildOrganizationSchema(), buildWebSiteSchema()]} />
       </head>
       <GoogleTagManager gtmId="GTM-NQGV6M9D" />

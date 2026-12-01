@@ -1,5 +1,5 @@
 import type { FieldId } from "@/i18n/motion/types";
-import { SPRITE, NODES, LINKS, HOT_NODE, PHONE, PHONE_CARDS } from "@/lib/motion/shapeData";
+import { SPRITE, NODES, LINKS, HOT_NODE, PHONE, PHONE_CARDS, DRONE, ARM } from "@/lib/motion/shapeData";
 
 /**
  * Static drawing of each field's shape. Used as the reduced-motion and
@@ -62,6 +62,33 @@ export function FieldGlyph({
           <circle cx="50" cy="50" r="26" strokeDasharray="10 6" />
           <circle cx="50" cy="50" r="40" strokeDasharray="4 7" />
           <rect x="45" y="45" width="10" height="10" fill={accent} stroke={ink} strokeWidth={2} />
+        </g>
+      )}
+      {field === "drone" && (
+        <g>
+          {DRONE.rotors.map(([x, y], i) => (
+            <g key={i}>
+              <line x1={50} y1={50} x2={x} y2={y} stroke={ink} strokeWidth={4} />
+              <circle cx={x} cy={y} r={DRONE.rotorR} fill="none" stroke={ink} strokeWidth={2.5} strokeDasharray="5 4" />
+              <line x1={x - 12} y1={y} x2={x + 12} y2={y} stroke={ink} strokeWidth={3.5} />
+            </g>
+          ))}
+          <rect x={DRONE.body[0]} y={DRONE.body[1]} width={DRONE.body[2]} height={DRONE.body[3]} fill={ink} />
+          <rect x={46} y={46} width={8} height={8} fill={accent} />
+        </g>
+      )}
+      {field === "robotics" && (
+        <g stroke={ink} strokeLinecap="square">
+          <rect x={ARM.base[0]} y={ARM.base[1]} width={ARM.base[2]} height={ARM.base[3]} fill={ink} stroke="none" />
+          <line x1={ARM.shoulder[0]} y1={ARM.shoulder[1]} x2={ARM.elbow[0]} y2={ARM.elbow[1]} strokeWidth={7} />
+          <line x1={ARM.elbow[0]} y1={ARM.elbow[1]} x2={ARM.wrist[0]} y2={ARM.wrist[1]} strokeWidth={6} />
+          <line x1={ARM.wrist[0]} y1={ARM.wrist[1]} x2={72} y2={28} strokeWidth={5} />
+          {ARM.fingers.map(([a, b, c2, d], i) => (
+            <line key={i} x1={a} y1={b} x2={c2} y2={d} strokeWidth={3.5} />
+          ))}
+          <circle cx={ARM.shoulder[0]} cy={ARM.shoulder[1]} r={6} fill={ink} />
+          <circle cx={ARM.elbow[0]} cy={ARM.elbow[1]} r={6} fill={ink} />
+          <rect x={ARM.block[0]} y={ARM.block[1]} width={ARM.block[2]} height={ARM.block[3]} fill={accent} strokeWidth={2} />
         </g>
       )}
     </svg>

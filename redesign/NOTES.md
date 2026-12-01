@@ -37,6 +37,60 @@ A small "デザイン案 A / B / C" pill at the bottom of each home page switche
 
 ---
 
+## 0. Round 2 (2026-12-01): motion on the first screen, a calm mode, seven fields
+
+**Why.** The owner saw no animation at all. Their Windows has "Animation effects" turned off, so Chrome reports `prefers-reduced-motion: reduce`, and round 1 swapped every stage for a still grid. The motion also only started after scrolling past the hero. Round 2 fixes both.
+
+**Three motion modes.** The mode is stored on `<html data-motion>` and set by a tiny inline script in `<head>` before first paint (`src/lib/motion/motionMode.ts`):
+
+| Mode | When | What moves |
+|---|---|---|
+| `full` | the default, or the visitor pressed 「動かす」 | everything |
+| `calm` | the OS asks for reduced motion and the visitor has not chosen | the same idea, toned down: particles and shapes fade and morph in place; no big camera moves, no parallax, no flashing, no bursts, no springy overshoot; nothing auto-repeats for longer than about 5 s |
+| `still` | the visitor pressed 「動きを止める」 | nothing; each stage shows a designed still version |
+
+**The toggle.** A button in the header (and in the phone header) reads 「動きを止める」 while things move and 「動かす」 while they are still. "Stop motion / Play motion" in en, and «إيقاف الحركة / تشغيل الحركة» in ar. It has `aria-pressed`. The choice is saved in `localStorage` (`np-motion`), inside try/catch, so it survives reloads and still works where storage is blocked. 「動かす」 always means full motion, even when the OS asks for less: the visitor's explicit choice wins.
+
+**The first screen is now the signature.** Each concept's hero comes alive on load, without scrolling:
+
+- **A.** The wordmark sits in the hero. About 1 s after load its two yellow i-dots burst into particles, which gather into 遊 beside the headline. Scrolling then carries the same particles through the seven fields. Calm mode: the particles fade in where the kanji is and settle without the burst or the curl; they do not react to taps.
+- **B.** The whole town is the hero. Districts pop in one after another, the roads draw themselves, and a yellow pixel walks the route once (only while the page is at the top). Scrolling flies the camera district to district. Calm mode: districts and roads fade in; between districts the camera cuts with a cross-fade instead of flying.
+- **C.** The seal plays through all seven field shapes once (about 4.7 s) and comes back to the seal. Pressing it plays the tour again. Calm mode: the same tour with a soft ease (about 5 s), no bounce, no blinking, no stamp squash.
+
+**Two new fields: drone and robotics.**
+
+| Field | Kanji | Why this kanji | Particle shape (A) | District (B) | Seal shape (C) |
+|---|---|---|---|---|---|
+| ドローンソフトウェア開発 | 飛 (とぶ, to fly) | The plainest everyday word for what a drone does. The kanji itself looks like wings, so it reads well as a big glyph. | a quadcopter: a body and four rotors whose blade particles spin around each rotor centre while the whole craft hovers | 発着場 / The Launch Pad / منصة الإقلاع: a landing pad, a hovering drone, a control booth showing a route, a windsock | a "+"-shaped quadcopter that hovers |
+| ロボットソフトウェア開発 | 動 (うごく, to move) | Robot software is about making machines move safely. 機 (machine) was considered, but it has no natural standalone reading and reads as "equipment" rather than what we do. | a robot arm: base, two segments that bend at shoulder and elbow, and a gripper that lifts a yellow block | 工房 / The Workshop / الورشة: an open workshop with a robot arm lifting a yellow block, a camera, a conveyor | an arm holding a yellow block that tilts as it works |
+
+**Scope on the site** (ja, en and ar; `/[lang]/services/drone` and `/[lang]/services/robotics`):
+
+- **Drone:** flight control and mission apps, ground-control dashboards, autonomous waypoint missions, aerial data processing (photos and video into maps, 3D models and inspection material), and simulation. The page says flying is governed by rules such as 航空法, and that operating conditions are confirmed together first.
+- **Robotics:** ROS 2 software, robot control and monitoring apps, computer vision, simulation, and AI integration. The page says safety procedures are decided before anything runs on real hardware.
+- No clients, results or certifications are claimed for either field. Neither page has related works, because none of the three Works projects is in these fields.
+
+**Service pages.** All seven fields now have their own page at `/[lang]/services/{game,ai,web,mobile,marketing,drone,robotics}` (21 pages, statically generated, in the sitemap). Each has the field's kanji and title, a lead, 4–5 things we build, the sourced figure for that field, related Works where there are any, the process, links to the other fields, and the contact form. Every field on the home page links to its page, and the footer lists all seven.
+
+**Screenshots and strips for round 2** are in `redesign/after/round2/` (production build, 2026-12-01, Chrome via Playwright):
+
+- `motion/{concept}_{full|calm}_{desktop|phone}_hero_strip.jpg`: the first screen at about 0.4, 1.0, 1.7, 2.6, 3.8 and 5.6 s after load, without scrolling. `full` = `reducedMotion: 'no-preference'`; `calm` = `reducedMotion: 'reduce'`. Desktop is 1920×957 (the owner's viewport) and phone is 390×844.
+- `motion/{concept}_{full|calm}_{desktop|phone}_fields_strip.jpg`: one frame per field (7) while scrolling through the stage.
+- `motion/*.webm`: the recordings behind the strips (git-ignored, in this worktree only).
+- `{concept}_ja_{desktop|phone}_still.jpg`: the page after pressing 「動きを止める」 and reloading.
+- `{concept}_{ja|en|ar}_{desktop|phone}.jpg`: the first screen 3 s after load in each language.
+- `svc-*`: service pages (full-page shots for `svc-drone_ja` and `svc-robotics_ar`).
+- `checks-*.json`: the toggle results, the `data-motion` mode seen in each run, the horizontal-scroll check and page errors.
+
+**New sources** (read by a research subagent on 2026-12-01, and shown on the site with their dates):
+
+| On the site | Source | Date |
+|---|---|---|
+| Japan's drone business market is estimated at ¥4,973億 in FY2025, up 13.8%. | インプレス総合研究所『ドローンビジネス調査報告書2026』 https://research.impress.co.jp/topics/list/drone/728 | 2026-03-24 |
+| Robot orders in 2025 were ¥9,258億 (Japan Robot Association member basis), up 27.8%. | 日本ロボット工業会「2025年度 事業報告書」 https://jara.jp/about/img/release/jigyo_hokoku/jara_jigyo_hokoku_2025.pdf | 2026-05-29 |
+
+All new and changed Japanese went through /humanizer-ja. For example, the vague 「法令のルール」 became 「航空法などの決まり」, and the stock phrase 「数字の見える化」 became 「毎月のふり返り」. Japanese text now breaks between phrases (`word-break: auto-phrase`), so words such as ドローン are no longer split across lines in Chrome and Edge.
+
 ## 1. The reference, and the idea we took
 
 Reference: https://www.grasshopper.co.jp. I studied it in Playwright (Chrome) at 1440×900 and 390×844 on 2026-12-01. My captures are in `redesign/references/grasshopper/`, which is git-ignored because the repo is public.
@@ -55,7 +109,7 @@ Reference: https://www.grasshopper.co.jp. I studied it in Playwright (Chrome) at
 
 ## 2. Three takes on that idea
 
-All three use **native scroll** (a tall section with a sticky viewport; nothing is prevented), keep every word in the DOM, and switch to a designed still version under `prefers-reduced-motion`. The still version is a five-card grid with each field's picture, and its intro text says the fields are shown still instead of asking the visitor to scroll or touch.
+All three use **native scroll** (a tall section with a sticky viewport; nothing is prevented) and keep every word in the DOM. Since round 2 they play a calm version under `prefers-reduced-motion` and switch to a designed still version only when the visitor presses 「動きを止める」 (see §0). The still version is a card grid with each field's picture, and its intro text says the fields are shown still instead of asking the visitor to scroll or touch. The round-1 notes below describe five fields; there are now seven (§0).
 
 ### A · 粒の漢字 / Living Kanji (recommended)
 
@@ -80,7 +134,7 @@ All three use **native scroll** (a tall section with a sticky viewport; nothing 
 
 ### B · 一枚の地図 / One Map
 
-- One original illustrated town on a 2400×1600 world with five districts: Arcade Street (game), Lab Hill (AI), Signal Tower (web), The Pier (mobile) and The Square (marketing).
+- One original illustrated town on a 3300×1700 world with seven districts: Arcade Street (game), Lab Hill (AI), Signal Tower (web), The Pier (mobile), The Square (marketing), The Launch Pad (drone) and The Workshop (robotics).
 - As you scroll, a camera (a CSS `transform` on the world) travels district to district. It "lifts" (zooms out) mid-journey and lands on the next district, where a kanji and district-name sticker pops in along with a sticker of the field's glyph. A yellow pixel walks the road (SVG `getPointAtLength`). At the end the camera pulls back to show the whole town.
 - This is the closest to the reference's mechanism, but scroll-linked rather than step-hijacked, and the district buttons are real buttons.
 - The district illustrations were made with ChatGPT (see §5). The roads, grid, token and stickers are SVG and CSS.
@@ -144,7 +198,7 @@ Every text pair meets AA. Yellow is never used for text on paper.
 
 - one signature motif per page (the stage); everything else is a quiet rise-in
 - headline characters rise one after another (CSS only)
-- `prefers-reduced-motion` turns every animation into a designed still
+- `prefers-reduced-motion` gives the calm version; 「動きを止める」 gives a designed still (§0)
 - no scroll hijacking anywhere
 
 ## 4. Content and sources
@@ -174,7 +228,7 @@ The "Now" section carries a note that these are the sources' figures, not Nippor
 
 | File | Source | Licence / rights |
 |---|---|---|
-| `public/images/motion/district-*.webp` (5) | Generated with ChatGPT on the owner's account, in a new chat ("Write District Illustrations") in a new tab I opened and closed. The prompts asked for an original isometric flat-vector style: ink outlines, paper ground, one yellow accent, no text, no people, not based on any existing game, brand or artist. | AI output belongs to the account holder under OpenAI's terms. The 1254 px PNGs were saved from the chat, the flat beige background was removed (flood fill from the edges) so each district sits on the map grid, and they were downscaled to 900 px WebP (about 90 KB each). A sixth image, a first style test (a plaza with a fountain), was not used. |
+| `public/images/motion/district-*.webp` (7: five from round 1, plus `district-drone` and `district-robotics` from round 2 in the same chat and style) | Generated with ChatGPT on the owner's account, in a new chat ("Write District Illustrations") in a new tab I opened and closed. The prompts asked for an original isometric flat-vector style: ink outlines, paper ground, one yellow accent, no text, no people, not based on any existing game, brand or artist. | AI output belongs to the account holder under OpenAI's terms. The 1254 px PNGs were saved from the chat, the flat beige background was removed (flood fill from the edges) so each district sits on the map grid, and they were downscaled to 900 px WebP (about 90 KB each). A sixth image, a first style test (a plaza with a fountain), was not used. |
 | `public/images/motion/work-kanji-dash.webp` | Headless screenshot of https://kanji.nipporia.com as a public visitor | Nipporia's own product |
 | `public/images/motion/work-ai-academy.webp` | Headless screenshot of https://academy.nipporia.com/claude-code as a public visitor | Nipporia's own product |
 | `public/images/motion/work-mac-hadis.webp` | Headless screenshot of https://mac-hadis.com as a public visitor | Client site; see owner checks |
@@ -201,7 +255,8 @@ Uses a pattern pack from designmark (XECIN Inc.), CC BY 4.0.
   - `src/i18n/motion/` (copy in ja, en and ar)
   - `src/styles/motion.css`
   - `public/brand/` (the wordmark for light and dark grounds, and the seal, as SVG)
-  - `public/images/motion/` (the 5 district illustrations and the 3 Works screenshots)
+  - `public/images/motion/` (the 7 district illustrations and the 3 Works screenshots)
+  - round 2: `src/lib/motion/motionMode.ts`, `src/components/motion/MotionToggle.tsx`, `src/components/motion/ServicePage.tsx`, `src/app/[lang]/services/[field]/page.tsx`
 - **Checks:** `npm run build` and `tsc --noEmit` pass. The production preview runs with `npx next start -p 3104`.
 - **Routes:** `/[lang]` now renders concept A. `/[lang]/concept/map` and `/[lang]/concept/seal` are new and set to `noindex`.
 - **Layout:**
@@ -216,12 +271,18 @@ Uses a pattern pack from designmark (XECIN Inc.), CC BY 4.0.
 ## 8. Owner checks
 
 1. **Pick a concept:** A, B or C. After that, delete the other two stages, the `/concept/*` routes and the switcher pill.
-2. **The five kanji:** 遊・知・網・掌・届. 掌 (palm) for mobile and 網 (net) for web are the least obvious; please confirm they read well to you.
-3. **Arabic copy** was written for this branch; please have a native reader check it.
-4. **Hadis:** please confirm the client is happy to have a screenshot shown, and that "website" is the right description of Nipporia's role.
-5. **Kanji Dash naming:** the live site says "Kanji Dash", and so does our copy.
-6. **"相談は無料":** kept from the live site. Remove it if it no longer applies.
-7. **Legal pages** (privacy, terms, commercial disclosure) were not rewritten for the new services.
-8. **Old pages** (blogs, business overview, legal, templates) keep their old layouts with the new header and footer. Some still use purple accents.
-9. **ChatGPT district images:** check they are acceptable to publish. The arcade's pixel creature is an original prompt, but please look at it yourself.
-10. The **concept switcher pill** is for comparison only.
+2. **Drone and robotics: can we really do this?** The site now offers drone software (flight control and mission apps, ground-control dashboards, autonomous waypoint missions, aerial data processing, simulation) and robotics software (ROS 2, control and monitoring apps, computer vision, simulation, AI integration). Please confirm the team can deliver each item. Remove any you would not take on today; the lists are in `src/i18n/motion/*.ts` under `services.pages.drone` / `.robotics` and `stage.stations`.
+3. **Drone and robotics: legal and safety wording.** The drone page says flying is governed by rules such as 航空法 and that operating conditions are confirmed together first. The robotics page says safety procedures are decided before anything runs on real hardware. Please check this is how you want to work, and whether you need to mention who holds flight permits or does on-site work (we do not claim to fly drones or install robots ourselves).
+4. **The seven kanji:** 遊・知・網・掌・届・飛・動. 飛 (drone) and 動 (robotics) are new; 掌 (mobile) and 網 (web) are still the least obvious. Please confirm they read well to you.
+5. **The two new figures** (¥4,973億 drone market FY2025; ¥9,258億 robot orders 2025, JARA member basis) are the sources' numbers. Please check you are comfortable showing them next to services we have no published work in yet.
+6. **Service pages:** 21 new pages (`/[lang]/services/*`) go into the sitemap. Please read at least the ja pages for drone and robotics.
+7. **The motion toggle and calm mode:** please try `/ja` on your own PC (with Windows "Animation effects" off). The hero should now move gently; 「動かす」 switches to full motion and 「動きを止める」 stops everything. Your choice is remembered in this browser.
+8. **New district images** (The Launch Pad, The Workshop) came from the same ChatGPT chat and style. Please look at them before publishing.
+9. **Arabic copy**, including all the new drone, robotics and service-page text, was written for this branch; please have a native reader check it.
+10. **Hadis:** please confirm the client is happy to have a screenshot shown, and that "website" is the right description of Nipporia's role.
+11. **Kanji Dash naming:** the live site says "Kanji Dash", and so does our copy.
+12. **"相談は無料":** kept from the live site. Remove it if it no longer applies.
+13. **Legal pages** (privacy, terms, commercial disclosure) were not rewritten for the new services.
+14. **Old pages** (blogs, business overview, legal, templates) keep their old layouts with the new header and footer. Some still use purple accents.
+15. **ChatGPT district images (round 1):** check they are acceptable to publish. The arcade's pixel creature is an original prompt, but please look at it yourself.
+16. The **concept switcher pill** is for comparison only.
