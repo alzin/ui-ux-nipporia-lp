@@ -10,10 +10,6 @@ export type ConceptId = "kanji" | "map" | "seal";
 
 export interface Station {
   id: FieldId;
-  /** the single kanji used by concept A and as an accent elsewhere */
-  kanji: string;
-  /** small reading / gloss shown beside the kanji */
-  reading: string;
   name: string;
   title: string;
   text: string;

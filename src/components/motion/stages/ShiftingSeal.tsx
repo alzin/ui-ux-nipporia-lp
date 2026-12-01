@@ -265,8 +265,7 @@ function SealHero({ mode }: { mode: Mode }) {
             />
           </button>
           <p aria-hidden="true" className="mt-4 flex h-12 items-baseline gap-3">
-            <span className="font-zen text-4xl font-black">{station?.kanji ?? ""}</span>
-            <span className="text-sm text-mute">{station?.name ?? "Nipporia"}</span>
+            <span className="text-lg font-bold">{station?.name ?? "Nipporia"}</span>
           </p>
         </div>
       }
@@ -323,8 +322,8 @@ export default function ShiftingSeal() {
                 {active < 0 ? "Nipporia" : `0${active + 1} / 0${c.stage.stations.length}`}
               </p>
             </div>
-            <p aria-hidden="true" className="font-zen text-4xl font-black md:hidden">
-              {active < 0 ? "" : c.stage.stations[active].kanji}
+            <p aria-hidden="true" className="text-lg font-bold md:hidden">
+              {active < 0 ? "" : c.stage.stations[active].name}
             </p>
           </div>
           <ol className="md:py-[20svh]">
@@ -338,10 +337,6 @@ export default function ShiftingSeal() {
                 }}
                 className="flex min-h-[78svh] scroll-mt-40 flex-col justify-center py-16"
               >
-                <p aria-hidden="true" className="mb-3 flex items-baseline gap-3">
-                  <span className="font-zen text-6xl font-black">{s.kanji}</span>
-                  <span className="text-sm text-mute">{s.reading}</span>
-                </p>
                 <StationText s={s} index={i} dark={false} />
                 <ServiceLink field={s.id} dark={false} />
               </li>

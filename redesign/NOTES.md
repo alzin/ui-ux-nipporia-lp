@@ -16,7 +16,7 @@ The three concepts are:
 
 | Concept | URL | Notes |
 |---|---|---|
-| **A · 粒の漢字 / Living Kanji** | `/ja` (also `/en`, `/ar`) | Default home |
+| **A · 粒のかたち / Living Particles** (was 粒の漢字 / Living Kanji until round 3) | `/ja` (also `/en`, `/ar`) | Default home |
 | **B · 一枚の地図 / One Map** | `/ja/concept/map` | `noindex` comparison page |
 | **C · 変わる判子 / The Shifting Seal** | `/ja/concept/seal` | `noindex` comparison page |
 
@@ -37,7 +37,43 @@ A small "デザイン案 A / B / C" pill at the bottom of each home page switche
 
 ---
 
+## 0a. Round 3 (2026-12-01): no kanji; the particles form the work itself
+
+**Why.** The owner asked to drop the kanji. They did not show what Nipporia builds, 網・掌・動 were unclear, English and Arabic visitors could not read them, and in calm mode the page read as "a kanji site". The particle motion was the part worth keeping.
+
+**What changed:**
+
+- **A has no kanji step any more.** On load, the wordmark's two yellow i-dots burst into particles that form the first field's shape (the hopping pixel character) beside the headline. Scrolling rebuilds the same particles into each field's shape in turn. Calm mode shows the same shapes, fading in and morphing in place.
+- **One silhouette per field**, each with a small idle motion in full mode (held still in calm mode), and every one still reacts to the pointer:
+
+  | Field | Shape | Idle motion (full mode only) |
+  |---|---|---|
+  | Game | a pixel game character | hops |
+  | AI | a network of connected nodes | a pulse travels along the links |
+  | Web | a browser window (tab bar, three dots, address bar) with a small globe inside | the globe turns in 3D |
+  | Mobile | a phone with UI cards | floats |
+  | Marketing | a rising bar chart with a yellow trend arrow (chosen over a megaphone: it reads at a glance and says "results grow") | the bars breathe up from the baseline |
+  | Drone | a quadcopter seen from the front at three-quarters, with a yellow camera | hovers; the four two-bladed props spin |
+  | Robotics | an industrial robot arm holding a yellow block | shoulder and elbow turn |
+
+- **No kanji anywhere in A, B or C:**
+  - A: the hero, the stage, the panels and the still version.
+  - B: the district sticker now shows the district name only.
+  - C: the hero caption and the phone strip show the field name.
+  - Shared parts: the field tabs show a small icon of the same shape, with the name at wide sizes and in the accessible label. The still grid shows only the field's picture.
+  - Service pages: the big kanji and readings are gone, and links to other fields carry the icon.
+  - The `kanji` and `reading` fields were removed from the copy data and its type, so they can't creep back in.
+  - Concept A is renamed 「粒のかたち」 / "Living Particles" / «جزيئات حيّة». Its intro line is now 「スクロールすると、粒が7つの仕事の形に次々と組み変わります。」.
+  - No meta title or OG text contained a kanji, so none changed.
+- **Matching icons.** The still icons (`FieldGlyph`) for web, marketing and drone were redrawn to match the new particle shapes (browser + globe, bar chart + arrow, front-view quadcopter), so the still, calm and full versions show the same thing.
+- **Text swap without overlap.** Field panels in A and B now share one grid cell. The old text fades out (0.18 s) before the new text fades in (after 0.2 s), and the hero headline hands over the same way. A Playwright check counted the text blocks visible every 60 ms while scrolling across field boundaries. In A, in both full and calm mode, and in B, at most one was visible at a time.
+- **The game character is denser.** Its pixels are now filled solid instead of snapped to a 3×3 dot grid, which looked faint at rest.
+
+**Screenshots and strips for round 3** are in `redesign/after/round3/`, with the same layout and file names as round 2 (described below): hero and fields strips for full and calm mode, at 1920×957 and 390×844, plus stills, toggle results and service pages. `checks.json` shows no horizontal scroll, no page errors, all pages 200, and the toggle still stops, remembers and resumes in all three concepts.
+
 ## 0. Round 2 (2026-12-01): motion on the first screen, a calm mode, seven fields
+
+*Round 3 (above) replaced the kanji. Where this section mentions kanji (遊, 飛, 動), they are no longer on the site.*
 
 **Why.** The owner saw no animation at all. Their Windows has "Animation effects" turned off, so Chrome reports `prefers-reduced-motion: reduce`, and round 1 swapped every stage for a still grid. The motion also only started after scrolling past the hero. Round 2 fixes both.
 
@@ -111,7 +147,7 @@ Reference: https://www.grasshopper.co.jp. I studied it in Playwright (Chrome) at
 
 All three use **native scroll** (a tall section with a sticky viewport; nothing is prevented) and keep every word in the DOM. Since round 2 they play a calm version under `prefers-reduced-motion` and switch to a designed still version only when the visitor presses 「動きを止める」 (see §0). The still version is a card grid with each field's picture, and its intro text says the fields are shown still instead of asking the visitor to scroll or touch. The round-1 notes below describe five fields; there are now seven (§0).
 
-### A · 粒の漢字 / Living Kanji (recommended)
+### A · 粒のかたち / Living Particles (recommended; was 粒の漢字 / Living Kanji, see §0a)
 
 - The wordmark's two square i-dots are the seed. When the stage comes into view, about 7,000 particles (2,600 on phones) burst out of those two squares.
 - As you scroll, they form one kanji per field: 遊 (game), 知 (AI), 網 (web), 掌 (mobile), 届 (marketing). Each kanji is sampled from Zen Kaku Gothic New Black on an offscreen canvas.
@@ -273,7 +309,7 @@ Uses a pattern pack from designmark (XECIN Inc.), CC BY 4.0.
 1. **Pick a concept:** A, B or C. After that, delete the other two stages, the `/concept/*` routes and the switcher pill.
 2. **Drone and robotics: can we really do this?** The site now offers drone software (flight control and mission apps, ground-control dashboards, autonomous waypoint missions, aerial data processing, simulation) and robotics software (ROS 2, control and monitoring apps, computer vision, simulation, AI integration). Please confirm the team can deliver each item. Remove any you would not take on today; the lists are in `src/i18n/motion/*.ts` under `services.pages.drone` / `.robotics` and `stage.stations`.
 3. **Drone and robotics: legal and safety wording.** The drone page says flying is governed by rules such as 航空法 and that operating conditions are confirmed together first. The robotics page says safety procedures are decided before anything runs on real hardware. Please check this is how you want to work, and whether you need to mention who holds flight permits or does on-site work (we do not claim to fly drones or install robots ourselves).
-4. **The seven kanji:** 遊・知・網・掌・届・飛・動. 飛 (drone) and 動 (robotics) are new; 掌 (mobile) and 網 (web) are still the least obvious. Please confirm they read well to you.
+4. **The seven particle shapes** (§0a): please check each one reads as its field at a glance on your own screen, especially the bar chart for marketing (a megaphone was the alternative) and the front-view drone. Try it in calm mode too (Windows "Animation effects" off).
 5. **The two new figures** (¥4,973億 drone market FY2025; ¥9,258億 robot orders 2025, JARA member basis) are the sources' numbers. Please check you are comfortable showing them next to services we have no published work in yet.
 6. **Service pages:** 21 new pages (`/[lang]/services/*`) go into the sitemap. Please read at least the ja pages for drone and robotics.
 7. **The motion toggle and calm mode:** please try `/ja` on your own PC (with Windows "Animation effects" off). The hero should now move gently; 「動かす」 switches to full motion and 「動きを止める」 stops everything. Your choice is remembered in this browser.

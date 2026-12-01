@@ -40,12 +40,7 @@ export default function ServicePage({ field }: { field: FieldId }) {
                 {c.services.label} · 0{index + 1} / 0{stations.length}
               </Eyebrow>
             </div>
-            <p aria-hidden="true" className="mt-6 flex items-baseline gap-4">
-              <span className="np-rise font-zen text-[clamp(4.5rem,12vw,9rem)] font-black leading-none text-nano">
-                <span>{s.kanji}</span>
-              </span>
-              <span className="text-mute-dark">{s.reading}</span>
-            </p>
+            <FieldGlyph field={field} className="mt-6 h-20 w-20 text-paper md:hidden" />
             <h1 className="mt-6 font-zen text-[clamp(2rem,5vw,3.8rem)] font-black leading-tight">{s.name}</h1>
             <p className="mt-3 font-zen text-[clamp(1.2rem,2.4vw,1.7rem)] font-bold text-paper/90">{s.title}</p>
             <p className="mt-6 max-w-2xl text-[16px] leading-[1.9] text-paper/85">{page.lead}</p>
@@ -157,9 +152,7 @@ export default function ServicePage({ field }: { field: FieldId }) {
                     href={localizePath(`/services/${o.id}`)}
                     className="inline-flex h-12 items-center gap-3 border-2 border-ink px-4 font-bold transition-colors hover:bg-nano"
                   >
-                    <span className="font-zen text-xl font-black" aria-hidden="true">
-                      {o.kanji}
-                    </span>
+                    <FieldGlyph field={o.id} className="h-6 w-6" />
                     {o.name}
                   </Link>
                 </li>

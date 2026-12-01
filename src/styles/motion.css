@@ -45,8 +45,20 @@ a:hover .np-dot:last-of-type { animation-delay: 0.08s; }
 }
 
 /* Station text panels fade and slide. */
-.np-panel {
-  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.1, 1);
+/* Swapping text in a stage: the old text fades out first, then the new one comes in. */
+.np-panel,
+.np-swap {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.np-panel { transform: translateY(1rem); }
+.np-panel[data-on="true"],
+.np-swap[data-on="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 0.45s ease 0.2s, transform 0.6s cubic-bezier(0.2, 0.9, 0.1, 1) 0.2s;
 }
 
 /* Sticker pop for arrivals (concept B) */
@@ -102,7 +114,10 @@ html[data-motion="calm"] .np-rise > span {
 @keyframes np-fade { to { opacity: 1; } }
 html[data-motion="calm"] { scroll-behavior: auto; }
 html[data-motion="calm"] .np-js .np-reveal { transform: none; transition: opacity 0.9s ease; }
-html[data-motion="calm"] .np-panel { transition: opacity 0.6s ease; transform: none !important; }
+html[data-motion="calm"] .np-panel,
+html[data-motion="calm"] .np-swap { transition: opacity 0.3s ease; transform: none !important; }
+html[data-motion="calm"] .np-panel[data-on="true"],
+html[data-motion="calm"] .np-swap[data-on="true"] { transition: opacity 0.6s ease 0.3s; }
 html[data-motion="calm"] a:hover .np-dot { animation: none; }
 html[data-motion="calm"] .np-loop { animation-iteration-count: 2 !important; }
 html[data-motion="calm"] .animate-pulse { animation: none; }
@@ -110,7 +125,8 @@ html[data-motion="calm"] .animate-pulse { animation: none; }
 html[data-motion="still"] { scroll-behavior: auto; }
 html[data-motion="still"] .np-rise > span { animation: none; transform: none; opacity: 1; }
 html[data-motion="still"] a:hover .np-dot { animation: none; }
-html[data-motion="still"] .np-panel { transition: none; }
+html[data-motion="still"] .np-panel,
+html[data-motion="still"] .np-swap { transition: none; }
 html[data-motion="still"] .np-js .np-reveal { opacity: 1; transform: none; transition: none; }
 html[data-motion="still"] *,
 html[data-motion="still"] *::before,

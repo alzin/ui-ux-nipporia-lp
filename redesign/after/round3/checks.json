@@ -1,0 +1,416 @@
+[
+  {
+    "tag": "A-kanji_full_desktop",
+    "mode": "full",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "tag": "A-kanji_full_phone",
+    "mode": "full",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "tag": "A-kanji_calm_desktop",
+    "mode": "calm",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "tag": "A-kanji_calm_phone",
+    "mode": "calm",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "tag": "B-map_full_desktop",
+    "mode": "full",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "tag": "B-map_full_phone",
+    "mode": "full",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "tag": "B-map_calm_desktop",
+    "mode": "calm",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "tag": "B-map_calm_phone",
+    "mode": "calm",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "tag": "C-seal_full_desktop",
+    "mode": "full",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "tag": "C-seal_full_phone",
+    "mode": "full",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "tag": "C-seal_calm_desktop",
+    "mode": "calm",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "tag": "C-seal_calm_phone",
+    "mode": "calm",
+    "hscroll": false,
+    "fields": 7,
+    "errors": []
+  },
+  {
+    "toggle": "A-kanji",
+    "before": {
+      "mode": "calm",
+      "label": "動きを止める",
+      "pressed": "false"
+    },
+    "stopped": {
+      "mode": "still",
+      "stored": "still",
+      "label": "動かす"
+    },
+    "reloaded": {
+      "mode": "still",
+      "label": "動かす"
+    },
+    "resumed": {
+      "mode": "full",
+      "stored": "full"
+    }
+  },
+  {
+    "file": "A-kanji_ja_phone_still.jpg",
+    "hscroll": false,
+    "mode": "still"
+  },
+  {
+    "toggle": "B-map",
+    "before": {
+      "mode": "calm",
+      "label": "動きを止める",
+      "pressed": "false"
+    },
+    "stopped": {
+      "mode": "still",
+      "stored": "still",
+      "label": "動かす"
+    },
+    "reloaded": {
+      "mode": "still",
+      "label": "動かす"
+    },
+    "resumed": {
+      "mode": "full",
+      "stored": "full"
+    }
+  },
+  {
+    "file": "B-map_ja_phone_still.jpg",
+    "hscroll": false,
+    "mode": "still"
+  },
+  {
+    "toggle": "C-seal",
+    "before": {
+      "mode": "calm",
+      "label": "動きを止める",
+      "pressed": "false"
+    },
+    "stopped": {
+      "mode": "still",
+      "stored": "still",
+      "label": "動かす"
+    },
+    "reloaded": {
+      "mode": "still",
+      "label": "動かす"
+    },
+    "resumed": {
+      "mode": "full",
+      "stored": "full"
+    }
+  },
+  {
+    "file": "C-seal_ja_phone_still.jpg",
+    "hscroll": false,
+    "mode": "still"
+  },
+  {
+    "file": "A-kanji_ja_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "A-kanji_ja_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "A-kanji_en_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "A-kanji_en_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "A-kanji_ar_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "A-kanji_ar_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "B-map_ja_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "B-map_ja_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "B-map_en_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "B-map_en_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "B-map_ar_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "B-map_ar_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "C-seal_ja_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "C-seal_ja_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "C-seal_en_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "C-seal_en_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "C-seal_ar_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "C-seal_ar_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "svc-game_ja_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "svc-game_ja_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "svc-ai_ja_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "svc-ai_ja_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "svc-web_ja_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "svc-web_ja_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "svc-mobile_ja_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "svc-mobile_ja_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "svc-marketing_ja_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "svc-marketing_ja_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "svc-drone_ja_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "svc-drone_ja_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "svc-robotics_ja_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "svc-robotics_ja_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "svc-drone_en_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "svc-drone_en_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "svc-robotics_ar_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "svc-robotics_ar_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  }
+]

@@ -278,8 +278,7 @@ function MovingMap({ calm }: { calm: boolean }) {
                       className="absolute left-[6%] top-[4%] flex items-center gap-3 border-[3px] border-ink bg-nano px-4 py-2 shadow-[6px_6px_0_#121212]"
                       style={{ animation: calm ? "np-fade 0.6s ease both" : "np-pop 0.55s cubic-bezier(.3,1.5,.5,1) both" }}
                     >
-                      <span className="font-zen text-5xl font-black leading-none text-ink">{station.kanji}</span>
-                      <span className="text-xl font-bold text-ink">{station.district}</span>
+                      <span className="text-2xl font-black leading-tight text-ink">{station.district}</span>
                     </div>
                     <div
                       className="absolute bottom-[10%] right-[6%] h-24 w-24 border-[3px] border-ink bg-paper p-2 shadow-[6px_6px_0_#121212]"
@@ -320,9 +319,8 @@ function MovingMap({ calm }: { calm: boolean }) {
 
         {/* first screen: the headline */}
         <div
-          className={`absolute inset-x-0 bottom-0 z-10 px-3 pb-[4.5rem] transition-opacity duration-500 md:inset-y-0 md:end-auto md:flex md:w-[44%] md:max-w-[38rem] md:items-center md:px-8 md:pb-0 ${
-            onHero ? "opacity-100" : "pointer-events-none opacity-0"
-          }`}
+          data-on={onHero}
+          className="np-swap absolute inset-x-0 bottom-0 z-10 px-3 pb-[4.5rem] md:inset-y-0 md:end-auto md:flex md:w-[44%] md:max-w-[38rem] md:items-center md:px-8 md:pb-0"
         >
           <div className="w-full border-2 border-ink bg-paper p-5 shadow-[6px_6px_0_#121212] md:border-0 md:bg-transparent md:p-0 md:shadow-none">
             <HeroCopy tone="light" size="column" />
@@ -331,9 +329,8 @@ function MovingMap({ calm }: { calm: boolean }) {
 
         {/* stage header */}
         <div
-          className={`absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 px-5 pt-5 transition-opacity duration-500 md:px-8 md:pt-7 ${
-            onHero ? "pointer-events-none opacity-0" : "opacity-100"
-          }`}
+          data-on={!onHero}
+          className="np-swap absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 px-5 pt-5 md:px-8 md:pt-7"
         >
           <h2 id="fields-title" className="sr-only font-unb text-[11px] uppercase tracking-[0.24em] text-mute 2xl:not-sr-only">
             {c.stage.label} · {c.stage.title}
@@ -350,18 +347,16 @@ function MovingMap({ calm }: { calm: boolean }) {
 
         {/* station panels */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-3 pb-[4.5rem] md:inset-y-0 md:end-auto md:flex md:w-[40%] md:max-w-[32rem] md:items-center md:px-8 md:pb-0">
-          <div className="relative w-full">
+          <div className="grid w-full">
             {c.stage.stations.map((s, i) => (
               <article
                 key={s.id}
                 id={`field-${s.id}`}
-                className={`np-panel w-full border-2 border-ink bg-paper p-4 shadow-[6px_6px_0_#121212] md:p-7 md:shadow-[8px_8px_0_#121212] ${
-                  !onHero && i === active ? "pointer-events-auto relative opacity-100" : "absolute inset-x-0 bottom-0 translate-y-4 opacity-0"
-                }`}
+                data-on={!onHero && i === active}
+                className="np-panel w-full self-end border-2 border-ink bg-paper p-4 shadow-[6px_6px_0_#121212] [grid-area:1/1] md:self-center md:p-7 md:shadow-[8px_8px_0_#121212]"
               >
-                <p aria-hidden="true" className="mb-2 hidden items-baseline gap-3 md:flex">
-                  <span className="font-zen text-4xl font-black md:text-5xl">{s.kanji}</span>
-                  <span className="text-sm text-mute">{s.district}</span>
+                <p aria-hidden="true" className="mb-2 hidden text-sm font-bold text-mute md:block">
+                  {s.district}
                 </p>
                 <StationText s={s} index={i} dark={false} compact />
                 <ServiceLink field={s.id} dark={false} />

@@ -33,7 +33,7 @@ const en: MotionCopy = {
     label: "Fields",
     title: "Seven fields",
     lead: {
-      kanji: "As you scroll, the particles form seven kanji, then rebuild each one into the shape of the work.",
+      kanji: "As you scroll, the particles rebuild themselves into the shape of each of the seven kinds of work.",
       map: "As you scroll, you take a walk around town. Each of its seven districts is one of our fields.",
       seal: "As you scroll, the Nipporia seal changes shape for each of our seven fields.",
     },
@@ -48,8 +48,6 @@ const en: MotionCopy = {
     stations: [
       {
         id: "game",
-        kanji: "遊",
-        reading: "play",
         name: "Game development",
         title: "Play, built from the rules up.",
         text: "We plan, design the rules, build and launch games that run in the browser or on phones, including games for learning and for promotions.",
@@ -58,8 +56,6 @@ const en: MotionCopy = {
       },
       {
         id: "ai",
-        kanji: "知",
-        reading: "know",
         name: "AI",
         title: "Hand the repetitive work to AI.",
         text: "We automate repetitive tasks, such as answering enquiries, copying data and building reports, with AI agents. We also add generative AI features like chat, search and summaries to your own products.",
@@ -68,8 +64,6 @@ const en: MotionCopy = {
       },
       {
         id: "web",
-        kanji: "網",
-        reading: "net",
         name: "Web",
         title: "Sites you see, touch and understand.",
         text: "Company sites and web apps, plus 3D and interactive sites. Everything stays readable for people who reduce motion and for older devices.",
@@ -78,8 +72,6 @@ const en: MotionCopy = {
       },
       {
         id: "mobile",
-        kanji: "掌",
-        reading: "palm",
         name: "Mobile apps",
         title: "Apps people open every day.",
         text: "We build apps for iOS and Android from a single codebase, and handle store submission and updates after launch.",
@@ -88,8 +80,6 @@ const en: MotionCopy = {
       },
       {
         id: "marketing",
-        kanji: "届",
-        reading: "reach",
         name: "Digital marketing",
         title: "Get what you made to the people who need it.",
         text: "SEO, ad management and content such as blog posts bring people to your site or app. We watch the numbers and improve step by step.",
@@ -98,8 +88,6 @@ const en: MotionCopy = {
       },
       {
         "id": "drone",
-        "kanji": "飛",
-        "reading": "fly",
         "name": "Drone software",
         "title": "Run the flight from the screen.",
         "text": "We build flight-control and mission apps, and ground-control dashboards for watching a flight from the ground. We also process the photos and survey data a drone collects, and simulate a flight before it happens.",
@@ -114,8 +102,6 @@ const en: MotionCopy = {
       },
       {
         "id": "robotics",
-        "kanji": "動",
-        "reading": "move",
         "name": "Robotics software",
         "title": "Teach a robot how to move.",
         "text": "We develop robot software with ROS 2: apps to operate and monitor robots, computer vision that recognises objects from a camera, simulation before the real machine, and AI integration.",
@@ -445,7 +431,7 @@ const en: MotionCopy = {
   concepts: {
     label: "Design concept",
     note: "Shown for comparison",
-    names: { kanji: "A Living Kanji", map: "B One Map", seal: "C Shifting Seal" },
+    names: { kanji: "A Living Particles", map: "B One Map", seal: "C Shifting Seal" },
   },
 };
 

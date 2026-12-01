@@ -3,9 +3,9 @@
  * N × 4 values: x, y (shape space, −1…1, y up), z (depth or ring radius),
  * accent (0 or 1). `kind` tells the shader how the shape moves.
  */
-import { SPRITE, NODES, LINKS, HOT_NODE, PHONE, PHONE_CARDS, DRONE, ARM } from "../shapeData";
+import { SPRITE, NODES, LINKS, HOT_NODE, PHONE, PHONE_CARDS, BROWSER, CHART, QUAD, ARM } from "../shapeData";
 
-export const KIND = { still: 0, hop: 1, think: 2, spin: 3, float: 4, ripple: 5, rotor: 6, arm: 7 } as const;
+export const KIND = { still: 0, hop: 1, think: 2, float: 4, rotor: 6, arm: 7, browser: 8, chart: 9 } as const;
 
 export interface Shape {
   data: Float32Array;
@@ -54,32 +54,6 @@ export function dots(n: number): Shape {
   };
 }
 
-/** sample a kanji from the display font */
-export function glyph(n: number, ch: string, fontFamily: string, seed: number): Shape {
-  const S = 220;
-  const cv = document.createElement("canvas");
-  cv.width = cv.height = S;
-  const ctx = cv.getContext("2d", { willReadFrequently: true })!;
-  ctx.fillStyle = "#fff";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.font = `900 ${Math.round(S * 0.86)}px ${fontFamily}`;
-  ctx.fillText(ch, S / 2, S / 2 + S * 0.03);
-  const px = ctx.getImageData(0, 0, S, S).data;
-  const pts: number[] = [];
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (px[(y * S + x) * 4 + 3] > 140) pts.push(x, y);
-  const count = pts.length / 2 || 1;
-  return {
-    kind: KIND.still,
-    data: fill(n, seed, (_i, r, o) => {
-      const k = Math.floor(r() * count) * 2;
-      o[0] = (pts[k] + r() - S / 2) / (S / 2);
-      o[1] = (S / 2 - pts[k + 1] - r()) / (S / 2);
-      o[3] = r() < 0.04 ? 1 : 0;
-    }),
-  };
-}
-
 export function sprite(n: number): Shape {
   const cells: [number, number][] = [];
   SPRITE.forEach((row, y) => row.split("").forEach((ch, x) => ch === "X" && cells.push([x, y])));
@@ -88,9 +62,9 @@ export function sprite(n: number): Shape {
     kind: KIND.hop,
     data: fill(n, 21, (_i, r, o) => {
       const [cx, cy] = cells[Math.floor(r() * cells.length)];
-      // snap to a 3×3 sub-grid inside each cell so it reads as pixels
-      o[0] = -0.8 + (cx + (Math.floor(r() * 3) + 0.5) / 3) * cell;
-      o[1] = 0.62 - (cy + (Math.floor(r() * 3) + 0.5) / 3) * cell;
+      // fill each cell, leaving a thin gap so it still reads as pixels
+      o[0] = -0.8 + (cx + 0.08 + r() * 0.84) * cell;
+      o[1] = 0.62 - (cy + 0.08 + r() * 0.84) * cell;
       o[3] = cy === 5 && (cx === 0 || cx === 9) ? 1 : 0;
     }),
   };
@@ -117,45 +91,6 @@ export function network(n: number): Shape {
         o[1] = sy(NODES[a][1] + (NODES[b][1] - NODES[a][1]) * t) + (r() - 0.5) * 0.012;
         o[2] = t; // position along the link, used for the travelling pulse
       }
-    }),
-  };
-}
-
-export function globe(n: number): Shape {
-  const R = 0.82;
-  return {
-    kind: KIND.spin,
-    data: fill(n, 41, (i, r, o) => {
-      const pick = r();
-      let x: number, y: number, z: number;
-      if (pick < 0.5) {
-        // even surface dots (Fibonacci sphere)
-        const k = i + 0.5;
-        const phi = Math.acos(1 - (2 * k) / n);
-        const th = Math.PI * (1 + Math.sqrt(5)) * k;
-        x = Math.cos(th) * Math.sin(phi);
-        y = Math.cos(phi);
-        z = Math.sin(th) * Math.sin(phi);
-      } else if (pick < 0.8) {
-        // meridians
-        const m = Math.floor(r() * 4) * (Math.PI / 4);
-        const a = r() * Math.PI * 2;
-        x = Math.cos(a) * Math.cos(m);
-        y = Math.sin(a);
-        z = Math.cos(a) * Math.sin(m);
-      } else {
-        // latitudes
-        const lat = [-0.5, 0, 0.5][Math.floor(r() * 3)];
-        const a = r() * Math.PI * 2;
-        const c = Math.cos(Math.asin(lat));
-        x = Math.cos(a) * c;
-        y = lat;
-        z = Math.sin(a) * c;
-      }
-      o[0] = x * R;
-      o[1] = y * R;
-      o[2] = z * R;
-      o[3] = Math.abs(y - 0.5) < 0.06 && x > 0.4 ? 1 : 0;
     }),
   };
 }
@@ -191,24 +126,6 @@ export function phone(n: number): Shape {
   };
 }
 
-export function ripples(n: number): Shape {
-  return {
-    kind: KIND.ripple,
-    data: fill(n, 61, (_i, r, o) => {
-      const a = r() * Math.PI * 2;
-      o[0] = Math.cos(a);
-      o[1] = Math.sin(a);
-      if (r() < 0.12) {
-        o[2] = Math.sqrt(r()); // centre cluster
-        o[3] = 1;
-      } else {
-        // bunch radii into five bands so rings read as rings
-        o[2] = (Math.floor(r() * 5) + r() * 0.18) / 5;
-      }
-    }),
-  };
-}
-
 /** a point on segment a→b (box units) with a little thickness */
 const onLine = (r: () => number, ax: number, ay: number, bx: number, by: number, w: number): [number, number] => {
   const t = r();
@@ -218,40 +135,6 @@ const onLine = (r: () => number, ax: number, ay: number, bx: number, by: number,
   const k = (r() - 0.5) * w;
   return [ax + dx * t - (dy / len) * k, ay + dy * t + (dx / len) * k];
 };
-
-/** drone, top view. z = rotor index (1–4) for blade particles, −1 for the faint rotor rings. */
-export function drone(n: number): Shape {
-  const { body, rotors, rotorR } = DRONE;
-  return {
-    kind: KIND.rotor,
-    data: fill(n, 71, (_i, r, o) => {
-      const pick = r();
-      let X: number, Y: number;
-      if (pick < 0.2) {
-        X = body[0] + r() * body[2];
-        Y = body[1] + r() * body[3];
-        o[3] = Math.abs(X - 50) < 4 && Math.abs(Y - 50) < 4 ? 1 : 0;
-      } else if (pick < 0.42) {
-        const [rx, ry] = rotors[Math.floor(r() * 4)];
-        [X, Y] = onLine(r, 50, 50, rx, ry, 3.5);
-      } else if (pick < 0.75) {
-        const k = Math.floor(r() * 4);
-        const [rx, ry] = rotors[k];
-        X = rx + (r() * 2 - 1) * (rotorR - 2);
-        Y = ry + (r() - 0.5) * 3;
-        o[2] = k + 1;
-      } else {
-        const [rx, ry] = rotors[Math.floor(r() * 4)];
-        const a = r() * Math.PI * 2;
-        X = rx + Math.cos(a) * rotorR;
-        Y = ry + Math.sin(a) * rotorR;
-        o[2] = -1;
-      }
-      o[0] = sx(X);
-      o[1] = sy(Y);
-    }),
-  };
-}
 
 /** robot arm, side view. z: 0 base, 1 lower arm (turns at the shoulder), 2 upper arm + gripper (turns at the elbow too). */
 export function arm(n: number): Shape {
@@ -284,6 +167,157 @@ export function arm(n: number): Shape {
       o[0] = sx(p[0]);
       o[1] = sy(p[1]);
       o[2] = z;
+    }),
+  };
+}
+
+/** a point on the outline of a box (box units), three particles thick */
+const onBox = (r: () => number, x: number, y: number, w: number, h: number, t = 0.6): [number, number] => {
+  let d = r() * 2 * (w + h);
+  const k = (Math.floor(r() * 3) - 1) * t;
+  if (d < w) return [x + d, y + k];
+  if ((d -= w) < h) return [x + w + k, y + d];
+  if ((d -= h) < w) return [x + w - d, y + h + k];
+  d -= w;
+  return [x + k, y + h - d];
+};
+
+/**
+ * web: a browser window with a small globe spinning inside.
+ * z > 4 marks window particles; globe particles keep their sphere coords
+ * (x, y, z relative to the globe centre) so the shader can turn them.
+ */
+export function browser(n: number): Shape {
+  const { win, bar, url, dots: bdots, globe: G } = BROWSER;
+  const R = G.r * 0.0184;
+  return {
+    kind: KIND.browser,
+    data: fill(n, 41, (i, r, o) => {
+      const pick = r();
+      if (pick < 0.5) {
+        let p: [number, number];
+        if (pick < 0.32) p = onBox(r, win[0], win[1], win[2], win[3]);
+        else if (pick < 0.38) p = [win[0] + r() * win[2], bar + (Math.floor(r() * 2) - 0.5) * 0.6];
+        else if (pick < 0.44) p = onBox(r, url[0], url[1], url[2], url[3], 0.4);
+        else {
+          const k = Math.floor(r() * 3);
+          const a = r() * Math.PI * 2;
+          const d = Math.sqrt(r()) * 1.8;
+          p = [bdots[k][0] + Math.cos(a) * d, bdots[k][1] + Math.sin(a) * d];
+          o[3] = k === 2 ? 1 : 0;
+        }
+        o[0] = sx(p[0]);
+        o[1] = sy(p[1]);
+        o[2] = 5;
+        return;
+      }
+      let x: number, y: number, z: number;
+      const g = r();
+      if (g < 0.45) {
+        const k = i + 0.5;
+        const phi = Math.acos(1 - (2 * (k % 4000)) / 4000);
+        const th = Math.PI * (1 + Math.sqrt(5)) * k;
+        x = Math.cos(th) * Math.sin(phi);
+        y = Math.cos(phi);
+        z = Math.sin(th) * Math.sin(phi);
+      } else if (g < 0.78) {
+        const m = Math.floor(r() * 4) * (Math.PI / 4);
+        const a = r() * Math.PI * 2;
+        x = Math.cos(a) * Math.cos(m);
+        y = Math.sin(a);
+        z = Math.cos(a) * Math.sin(m);
+      } else {
+        const lat = [-0.5, 0, 0.5][Math.floor(r() * 3)];
+        const a = r() * Math.PI * 2;
+        const c = Math.cos(Math.asin(lat));
+        x = Math.cos(a) * c;
+        y = lat;
+        z = Math.sin(a) * c;
+        o[3] = lat === 0 && r() < 0.5 ? 1 : 0;
+      }
+      o[0] = x * R;
+      o[1] = y * R;
+      o[2] = z * R;
+    }),
+  };
+}
+
+/** marketing: a bar chart that rises, with a yellow trend arrow. z = bar index (1–4), 0 for the arrow, −1 for the axes. */
+export function chart(n: number): Shape {
+  const { base, left, right, bars, line, head } = CHART;
+  return {
+    kind: KIND.chart,
+    data: fill(n, 61, (_i, r, o) => {
+      const pick = r();
+      let p: [number, number];
+      if (pick < 0.12) {
+        p = r() < 0.6 ? onLine(r, left, base, right, base, 2.2) : onLine(r, left, base, left, 8, 2.2);
+        o[2] = -1;
+      } else if (pick < 0.72) {
+        const k = Math.floor(r() * bars.length);
+        const [bx, top, bw] = bars[k];
+        p = [bx + r() * bw, top + r() * (base - top)];
+        o[2] = k + 1;
+      } else if (pick < 0.94) {
+        const k = Math.floor(r() * (line.length - 1));
+        p = onLine(r, line[k][0], line[k][1], line[k + 1][0], line[k + 1][1], 3);
+        o[3] = 1;
+      } else {
+        const tip = line[line.length - 1];
+        const [a, b] = head[Math.floor(r() * head.length)];
+        p = onLine(r, tip[0], tip[1], a, b, 3);
+        o[3] = 1;
+      }
+      o[0] = sx(p[0]);
+      o[1] = sy(p[1]);
+    }),
+  };
+}
+
+/**
+ * drone: a quadcopter seen from the front at three-quarters, hovering.
+ * Blade particles: xy = rotor centre, z = 10 × (rotor index + 1) + s, where s (−1…1)
+ * is the place along the two-bladed prop; the shader spins it. z = −1: faint prop disc.
+ */
+export function drone(n: number): Shape {
+  const { body, cam, arms, rotors, legs } = QUAD;
+  return {
+    kind: KIND.rotor,
+    data: fill(n, 71, (_i, r, o) => {
+      const pick = r();
+      let p: [number, number];
+      if (pick < 0.2) {
+        p = [body[0] + r() * body[2], body[1] + r() * body[3]];
+      } else if (pick < 0.23) {
+        const a = r() * Math.PI * 2;
+        const d = Math.sqrt(r()) * cam[2];
+        p = [cam[0] + Math.cos(a) * d, cam[1] + Math.sin(a) * d];
+        o[3] = 1;
+      } else if (pick < 0.4) {
+        const [ax, ay, bx, by, w] = arms[Math.floor(r() * arms.length)];
+        p = onLine(r, ax, ay, bx, by, w);
+      } else if (pick < 0.46) {
+        const [rx, ry, , mast] = rotors[Math.floor(r() * rotors.length)];
+        p = onLine(r, rx, ry, rx, ry + mast, 1.6);
+      } else if (pick < 0.8) {
+        const k = Math.floor(r() * rotors.length);
+        const [rx, ry] = rotors[k];
+        o[0] = sx(rx);
+        o[1] = sy(ry);
+        o[2] = 10 * (k + 1) + (r() * 2 - 1);
+        o[3] = r() < 0.05 ? 1 : 0;
+        return;
+      } else if (pick < 0.9) {
+        const [rx, ry, R] = rotors[Math.floor(r() * rotors.length)];
+        const a = r() * Math.PI * 2;
+        p = [rx + Math.cos(a) * R, ry + Math.sin(a) * R * 0.26];
+        o[2] = -1;
+      } else {
+        const [ax, ay, bx, by] = legs[Math.floor(r() * legs.length)];
+        p = onLine(r, ax, ay, bx, by, 2);
+      }
+      o[0] = sx(p[0]);
+      o[1] = sy(p[1]);
     }),
   };
 }

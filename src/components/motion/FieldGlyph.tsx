@@ -1,5 +1,5 @@
 import type { FieldId } from "@/i18n/motion/types";
-import { SPRITE, NODES, LINKS, HOT_NODE, PHONE, PHONE_CARDS, DRONE, ARM } from "@/lib/motion/shapeData";
+import { SPRITE, NODES, LINKS, HOT_NODE, PHONE, PHONE_CARDS, BROWSER, CHART, QUAD, ARM } from "@/lib/motion/shapeData";
 
 /**
  * Static drawing of each field's shape. Used as the reduced-motion and
@@ -39,12 +39,18 @@ export function FieldGlyph({
         </g>
       )}
       {field === "web" && (
-        <g fill="none" stroke={ink} strokeWidth={3}>
-          <circle cx="50" cy="50" r="40" />
-          <ellipse cx="50" cy="50" rx="18" ry="40" />
-          <ellipse cx="50" cy="50" rx="40" ry="14" />
-          <path d="M10 50H90M50 10V90" />
-          <rect x="72" y="16" width="10" height="10" fill={accent} stroke={ink} strokeWidth={2} />
+        <g fill="none" stroke={ink}>
+          <rect x={BROWSER.win[0]} y={BROWSER.win[1]} width={BROWSER.win[2]} height={BROWSER.win[3]} rx={3} strokeWidth={3.5} />
+          <line x1={BROWSER.win[0]} y1={BROWSER.bar} x2={BROWSER.win[0] + BROWSER.win[2]} y2={BROWSER.bar} strokeWidth={2.5} />
+          <rect x={BROWSER.url[0]} y={BROWSER.url[1]} width={BROWSER.url[2]} height={BROWSER.url[3]} rx={2.5} strokeWidth={1.8} />
+          {BROWSER.dots.map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r={2} fill={i === 2 ? accent : ink} stroke="none" />
+          ))}
+          <g strokeWidth={2.5}>
+            <circle cx={BROWSER.globe.x} cy={BROWSER.globe.y} r={BROWSER.globe.r} />
+            <ellipse cx={BROWSER.globe.x} cy={BROWSER.globe.y} rx={BROWSER.globe.r * 0.45} ry={BROWSER.globe.r} />
+            <line x1={BROWSER.globe.x - BROWSER.globe.r} y1={BROWSER.globe.y} x2={BROWSER.globe.x + BROWSER.globe.r} y2={BROWSER.globe.y} stroke={accent} strokeWidth={3} />
+          </g>
         </g>
       )}
       {field === "mobile" && (
@@ -57,24 +63,38 @@ export function FieldGlyph({
         </g>
       )}
       {field === "marketing" && (
-        <g fill="none" stroke={ink} strokeWidth={3.5}>
-          <circle cx="50" cy="50" r="12" />
-          <circle cx="50" cy="50" r="26" strokeDasharray="10 6" />
-          <circle cx="50" cy="50" r="40" strokeDasharray="4 7" />
-          <rect x="45" y="45" width="10" height="10" fill={accent} stroke={ink} strokeWidth={2} />
+        <g>
+          <path d={`M${CHART.left} 8V${CHART.base}H${CHART.right}`} fill="none" stroke={ink} strokeWidth={3} />
+          {CHART.bars.map(([x, top, w], i) => (
+            <rect key={i} x={x} y={top} width={w} height={CHART.base - top} fill={ink} />
+          ))}
+          <polyline points={CHART.line.map(([x, y]) => `${x},${y}`).join(" ")} fill="none" stroke={accent} strokeWidth={4} strokeLinejoin="round" />
+          <polyline
+            points={`${CHART.head[0].join(",")} ${CHART.line[CHART.line.length - 1].join(",")} ${CHART.head[1].join(",")}`}
+            fill="none"
+            stroke={accent}
+            strokeWidth={4}
+            strokeLinejoin="round"
+          />
         </g>
       )}
       {field === "drone" && (
-        <g>
-          {DRONE.rotors.map(([x, y], i) => (
+        <g stroke={ink} strokeLinecap="round">
+          {QUAD.arms.map(([ax, ay, bx, by, w], i) => (
+            <line key={i} x1={ax} y1={ay} x2={bx} y2={by} strokeWidth={w * 1.1} />
+          ))}
+          {QUAD.rotors.map(([x, y, r, mast], i) => (
             <g key={i}>
-              <line x1={50} y1={50} x2={x} y2={y} stroke={ink} strokeWidth={4} />
-              <circle cx={x} cy={y} r={DRONE.rotorR} fill="none" stroke={ink} strokeWidth={2.5} strokeDasharray="5 4" />
-              <line x1={x - 12} y1={y} x2={x + 12} y2={y} stroke={ink} strokeWidth={3.5} />
+              <line x1={x} y1={y} x2={x} y2={y + mast} strokeWidth={2.5} />
+              <ellipse cx={x} cy={y} rx={r} ry={r * 0.26} fill="none" strokeWidth={1.6} strokeDasharray="4 3" />
+              <line x1={x - r * 0.8} y1={y} x2={x + r * 0.8} y2={y} strokeWidth={3} />
             </g>
           ))}
-          <rect x={DRONE.body[0]} y={DRONE.body[1]} width={DRONE.body[2]} height={DRONE.body[3]} fill={ink} />
-          <rect x={46} y={46} width={8} height={8} fill={accent} />
+          {QUAD.legs.map(([ax, ay, bx, by], i) => (
+            <line key={i} x1={ax} y1={ay} x2={bx} y2={by} strokeWidth={2.5} />
+          ))}
+          <rect x={QUAD.body[0]} y={QUAD.body[1]} width={QUAD.body[2]} height={QUAD.body[3]} rx={3} fill={ink} stroke="none" />
+          <circle cx={QUAD.cam[0]} cy={QUAD.cam[1]} r={QUAD.cam[2]} fill={accent} stroke={ink} strokeWidth={1.5} />
         </g>
       )}
       {field === "robotics" && (

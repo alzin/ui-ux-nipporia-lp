@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useMotionCopy } from "@/i18n/motion/useMotionCopy";
 import { useMotionMode, currentMotionMode } from "@/lib/motion/motionMode";
 import { useStageProgress, scrollToStep } from "@/lib/motion/useStageProgress";
-import type { KanjiController } from "@/lib/motion/particles/controller";
+import type { ParticleController } from "@/lib/motion/particles/controller";
 import { DOT_X } from "@/lib/motion/particles/shapes";
 import { Wordmark } from "../Brand";
 import { FieldGlyph } from "../FieldGlyph";
@@ -12,11 +12,12 @@ import { Hero, HeroCopy } from "../sections/Sections";
 import { StageIntro, StationNav, StationText, StaticStations, ServiceLink } from "./common";
 
 /**
- * Concept A · 粒の漢字 / Living Kanji.
+ * Concept A · 粒のかたち / Living Particles.
  * The first screen IS the stage: on load, the two yellow i-dots of a large
- * wordmark burst into particles that form the first kanji beside the
- * headline. Scrolling (native, nothing hijacked) then carries the particles
- * through every field: kanji first, then the shape of the work.
+ * wordmark burst into particles that form the first field's shape (a game
+ * character) beside the headline. Scrolling (native, nothing hijacked) then
+ * carries the particles through every field, rebuilding them into the
+ * shape of that work: network, browser, phone, chart, drone, robot arm.
  *
  * full  – burst, curling morphs, shapes that keep moving, pointer play
  * calm  – (OS asks for less motion) particles fade in where they belong and
@@ -34,25 +35,30 @@ function computeLayout(w: number, h: number, rtl: boolean): Lay {
   return { cx, cy, scale, w, h };
 }
 
-export default function LivingKanji() {
+export default function LivingParticles() {
   const mode = useMotionMode();
-  if (mode === "still") return <StillKanji />;
-  return <MovingKanji calm={mode === "calm"} />;
+  if (mode === "still") return <StillParticles />;
+  return <MovingParticles calm={mode === "calm"} />;
 }
 
-function StillKanji() {
+/** All seven shapes of the work, drawn still. */
+function FieldGrid() {
   const { c } = useMotionCopy();
-  const first = c.stage.stations[0];
+  return (
+    <ul aria-hidden="true" className="grid w-[min(80vw,26rem)] grid-cols-4 gap-3">
+      {c.stage.stations.map((s) => (
+        <li key={s.id} className="aspect-square border border-paper/20 p-2">
+          <FieldGlyph field={s.id} className="h-full w-full text-paper" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function StillParticles() {
   return (
     <>
-      <Hero
-        art={
-          <div className="relative">
-            <span className="block font-zen text-[min(60vw,22rem)] font-black leading-none text-paper/90">{first.kanji}</span>
-            <FieldGlyph field={first.id} className="absolute -bottom-2 end-0 h-[24%] w-[24%] text-paper" />
-          </div>
-        }
-      />
+      <Hero art={<FieldGrid />} />
       <section id="fields" aria-labelledby="fields-title" className="scroll-mt-16 bg-ink">
         <StageIntro concept="kanji" still />
         <StaticStations />
@@ -61,7 +67,7 @@ function StillKanji() {
   );
 }
 
-function MovingKanji({ calm }: { calm: boolean }) {
+function MovingParticles({ calm }: { calm: boolean }) {
   const { c, rtl } = useMotionCopy();
   const stations = c.stage.stations;
   const N = stations.length;
@@ -69,7 +75,7 @@ function MovingKanji({ calm }: { calm: boolean }) {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const ctrl = useRef<KanjiController | null>(null);
+  const ctrl = useRef<ParticleController | null>(null);
   const { progress, live } = useStageProgress(section, STEPS);
   const [failed, setFailed] = useState(false);
   const [burst, setBurst] = useState(false);
@@ -110,11 +116,11 @@ function MovingKanji({ calm }: { calm: boolean }) {
         visible = e.isIntersecting;
         if (visible && !ctrl.current) {
           try {
-            const { createKanjiController } = await import("@/lib/motion/particles/controller");
+            const { createParticleController } = await import("@/lib/motion/particles/controller");
             if (disposed) return;
-            ctrl.current = await createKanjiController(
+            ctrl.current = createParticleController(
               cv,
-              stations.map((s) => s.kanji),
+              stations.map((s) => s.id),
               { mobile, calm: currentMotionMode() === "calm" },
             );
             if (disposed) {
@@ -215,18 +221,14 @@ function MovingKanji({ calm }: { calm: boolean }) {
         {/* poster: only if WebGL is missing */}
         {failed && (
           <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-[6%] flex justify-center md:inset-y-0 md:top-0 md:w-[60%] md:items-center ${rtl ? "md:start-0" : "md:start-[40%]"}`}>
-            <div className="relative">
-              <span className="block font-zen text-[min(44vw,40vh)] font-black leading-none text-paper/90">{current.kanji}</span>
-              <FieldGlyph field={current.id} className="absolute -bottom-2 end-0 h-[22%] w-[22%] text-paper" />
-            </div>
+            <FieldGlyph field={onHero ? stations[0].id : current.id} className="h-[min(56vw,46vh)] w-[min(56vw,46vh)] text-paper" />
           </div>
         )}
 
         {/* first screen: the headline */}
         <div
-          className={`absolute inset-x-0 bottom-0 z-10 px-5 pb-[4.5rem] transition-opacity duration-500 md:inset-y-0 md:end-auto md:flex md:w-[46%] md:max-w-[40rem] md:items-center md:px-8 md:pb-0 ${
-            onHero ? "opacity-100" : "pointer-events-none opacity-0"
-          }`}
+          data-on={onHero}
+          className="np-swap absolute inset-x-0 bottom-0 z-10 px-5 pb-[4.5rem] md:inset-y-0 md:end-auto md:flex md:w-[46%] md:max-w-[40rem] md:items-center md:px-8 md:pb-0"
         >
           <div className="w-full bg-gradient-to-t from-ink via-ink/95 to-ink/0 pt-8 md:bg-none md:pt-0">
             <HeroCopy size="column" />
@@ -239,9 +241,8 @@ function MovingKanji({ calm }: { calm: boolean }) {
 
         {/* stage header: appears once the fields begin */}
         <div
-          className={`absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 px-5 pt-5 transition-opacity duration-500 md:px-8 md:pt-7 ${
-            onHero ? "pointer-events-none opacity-0" : "opacity-100"
-          }`}
+          data-on={!onHero}
+          className="np-swap absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 px-5 pt-5 md:px-8 md:pt-7"
         >
           <h2 id="fields-title" className="sr-only font-unb text-[11px] uppercase tracking-[0.24em] text-nano md:not-sr-only">
             {c.stage.label} · {c.stage.title}
@@ -251,19 +252,15 @@ function MovingKanji({ calm }: { calm: boolean }) {
 
         {/* station panels: all in the DOM, only the active one visible */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-[4.5rem] md:inset-y-0 md:end-auto md:flex md:w-[42%] md:max-w-[34rem] md:items-center md:px-8 md:pb-0">
-          <div className="relative w-full">
+          {/* every panel sits in the same grid cell, so swapping never moves the layout */}
+          <div className="grid w-full">
             {stations.map((s, i) => (
               <article
                 key={s.id}
                 id={`field-${s.id}`}
-                className={`np-panel w-full bg-gradient-to-t from-ink via-ink/95 to-ink/0 pt-10 text-paper md:bg-none md:pt-0 ${
-                  !onHero && i === active ? "pointer-events-auto relative opacity-100" : "absolute inset-x-0 bottom-0 translate-y-4 opacity-0"
-                }`}
+                data-on={!onHero && i === active}
+                className="np-panel w-full self-end bg-gradient-to-t from-ink via-ink/95 to-ink/0 pt-10 text-paper [grid-area:1/1] md:self-center md:bg-none md:pt-0"
               >
-                <p aria-hidden="true" className="mb-2 flex items-baseline gap-3">
-                  <span className="font-zen text-5xl font-black text-nano md:text-6xl">{s.kanji}</span>
-                  <span className="text-sm text-mute-dark">{s.reading}</span>
-                </p>
                 <StationText s={s} index={i} compact />
                 <ServiceLink field={s.id} />
               </article>

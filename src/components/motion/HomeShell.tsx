@@ -5,7 +5,7 @@ import type { ConceptId } from "@/i18n/motion/types";
 import { useMotionCopy } from "@/i18n/motion/useMotionCopy";
 import { useReveal } from "@/lib/motion/useReveal";
 import { Works, Now, Process, Contact } from "./sections/Sections";
-import LivingKanji from "./stages/LivingKanji";
+import LivingParticles from "./stages/LivingParticles";
 import OneMap from "./stages/OneMap";
 import ShiftingSeal from "./stages/ShiftingSeal";
 
@@ -39,7 +39,7 @@ export default function HomeShell({ concept }: { concept: ConceptId }) {
   useReveal();
   return (
     <>
-      {concept === "kanji" && <LivingKanji />}
+      {concept === "kanji" && <LivingParticles />}
       {concept === "map" && <OneMap />}
       {concept === "seal" && <ShiftingSeal />}
       <Works />

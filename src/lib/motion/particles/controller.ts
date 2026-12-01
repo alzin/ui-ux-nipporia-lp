@@ -2,14 +2,17 @@
  * Builds the shape sequence for concept A and drives the engine from scroll.
  * Loaded with a dynamic import so none of this is in the first bundle.
  *
- * Sequence: [K0, W0, K1, W1, … K6, W6] where K = kanji, W = work shape.
- * Scroll progress p (0…7, one unit per station) maps to s = 2p, so each
- * station shows its kanji first, then rebuilds it into the work shape.
+ * Sequence: one shape of the work per field, in station order. On load the
+ * particles leave the wordmark's two dots and form the first shape. Scroll
+ * progress p (0…7, one unit per station) holds each shape through most of
+ * its station and morphs to the next one around the boundary, where the
+ * field text also changes.
  */
 import { ParticleEngine, type Layout } from "./engine";
-import { dots, glyph, sprite, network, globe, phone, ripples, drone, arm, type Shape } from "./shapes";
+import { dots, sprite, network, browser, phone, chart, drone, arm, type Shape } from "./shapes";
+import type { FieldId } from "@/i18n/motion/types";
 
-export interface KanjiController {
+export interface ParticleController {
   setProgress(p: number): void;
   setCalm(calm: boolean): void;
   setLayout(l: Layout): void;
@@ -22,40 +25,37 @@ export interface KanjiController {
   destroy(): void;
 }
 
-export async function createKanjiController(
-  canvas: HTMLCanvasElement,
-  kanji: string[],
-  opts: { mobile: boolean; calm: boolean },
-): Promise<KanjiController> {
-  const n = opts.mobile ? 2600 : 7000;
-  const family = getComputedStyle(document.body).getPropertyValue("--font-zen").trim() || "sans-serif";
-  try {
-    await document.fonts.load(`900 120px ${family}`, kanji.join(""));
-  } catch {
-    /* fall back to whatever font is available */
-  }
+const BUILD: Record<FieldId, (n: number) => Shape> = {
+  game: sprite,
+  ai: network,
+  web: browser,
+  mobile: phone,
+  marketing: chart,
+  drone,
+  robotics: arm,
+};
 
-  const work: Shape[] = [sprite(n), network(n), globe(n), phone(n), ripples(n), drone(n), arm(n)];
-  const seq: Shape[] = [];
-  kanji.forEach((k, i) => {
-    seq.push(glyph(n, k, family, 100 + i));
-    seq.push(work[i]);
-  });
+export function createParticleController(
+  canvas: HTMLCanvasElement,
+  fields: FieldId[],
+  opts: { mobile: boolean; calm: boolean },
+): ParticleController {
+  const n = opts.mobile ? 2600 : 7000;
+  const seq: Shape[] = fields.map((f) => BUILD[f](n));
 
   const engine = new ParticleEngine(canvas, n, dots(n).data, opts.mobile ? 1.25 : 1.6);
   engine.calm = opts.calm;
   let seg = -1;
 
   const setProgress = (p: number) => {
-    // hold each shape for a while, then blend to the next
-    const s = Math.min(Math.max(p * 2 - 0.15, 0), seq.length - 1);
-    const i = Math.min(Math.floor(s), seq.length - 2);
-    const f = s - i;
+    // morph from shape i to i+1 while p crosses i+0.75 … i+1.25
+    const t = p - 0.75;
+    const i = Math.min(Math.max(Math.floor(t), 0), seq.length - 2);
+    const m = Math.min(Math.max((t - i) / 0.5, 0), 1);
     if (i !== seg) {
       engine.setPair(seq[i], seq[i + 1]);
       seg = i;
     }
-    const m = Math.min(Math.max((f - 0.3) / 0.45, 0), 1);
     engine.mix = m;
   };
   setProgress(0);

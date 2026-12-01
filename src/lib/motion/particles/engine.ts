@@ -1,7 +1,7 @@
 /*
- * Living Kanji particle engine. Plain WebGL 1, no library.
+ * Living Particles engine (concept A). Plain WebGL 1, no library.
  * Every particle has a "from" and a "to" target; the vertex shader blends
- * them, adds each shape's own motion (hop, think, spin, float, ripple),
+ * them, adds each shape's own motion (hop, think, float, rotor, arm, browser, chart),
  * an intro that grows out of the wordmark's two dots, and a pointer that
  * pushes particles away (they spring back because nothing is stored).
  */
@@ -35,33 +35,39 @@ vec3 moveShape(vec4 p, float kind, float seed) {
     float pulse = fract(uTime * 0.45 + seed * 0.0);
     a = 0.55 + 0.45 * smoothstep(0.12, 0.0, abs(p.z - pulse));
     if (p.z == 0.0) a = 0.95;
-  } else if (kind == 3.0) {     // spin around the vertical axis
-    float t = uTime * 0.55;
-    float x = p.x * cos(t) - p.z * sin(t);
-    float z = p.x * sin(t) + p.z * cos(t);
-    float k = 1.0 / (1.55 - z * 0.55);
-    xy = vec2(x, p.y) * k * 1.05;
-    a = 0.35 + 0.65 * (z * 0.5 + 0.5);
+  } else if (kind == 8.0) {     // web: browser window; the globe inside turns
+    if (p.z > 4.0) {
+      xy.y += sin(uTime * 1.1) * 0.012;
+    } else {
+      float t = uTime * 0.6;
+      float x = p.x * cos(t) - p.z * sin(t);
+      float zn = (p.x * sin(t) + p.z * cos(t)) / 0.405;
+      float k = 1.0 / (1.55 - zn * 0.55);
+      xy = vec2(0.0, -0.1288) + vec2(x, p.y) * k;
+      a = 0.35 + 0.65 * (zn * 0.5 + 0.5);
+    }
+  } else if (kind == 9.0) {     // marketing: bars breathe up from the baseline, the arrow rides along
+    float lift = sin(uTime * 1.5 - p.z * 0.9);
+    if (p.z > 0.5) {
+      float Yb = -0.6624;
+      xy.y = Yb + (xy.y - Yb) * (0.92 + 0.08 * lift);
+    } else if (p.z > -0.5) {
+      xy.y += sin(uTime * 1.5 - 3.0) * 0.025;
+    }
   } else if (kind == 4.0) {     // float
     xy.y += sin(uTime * 1.3) * 0.035;
     xy.x += sin(uTime * 0.9) * 0.01;
-  } else if (kind == 5.0) {     // ripple outwards
-    if (p.w > 0.5) {
-      xy = p.xy * p.z * 0.13;
-    } else {
-      float r = fract(p.z + uTime * 0.12);
-      xy = p.xy * (0.17 + r * 0.83);
-      a = 1.0 - r * 0.75;
-    }
-  } else if (kind == 6.0) {     // drone: hover, blades spin around their rotor
-    float bob = sin(uTime * 1.6) * 0.025;
-    if (p.z > 0.5) {
-      vec2 c = vec2(p.z < 1.5 || (p.z > 2.5 && p.z < 3.5) ? -0.5152 : 0.5152, p.z < 2.5 ? 0.5152 : -0.5152);
-      xy = c + rot(p.xy - c, uTime * 9.0 + p.z);
+  } else if (kind == 6.0) {     // drone: hover; each two-bladed prop spins around its rotor
+    if (p.z > 5.0) {
+      float k1 = floor((p.z + 1.5) / 10.0);
+      float s = p.z - 10.0 * k1;
+      float R = k1 < 2.5 ? 0.2944 : 0.2024;
+      float th = uTime * 16.0 + k1 * 1.7;
+      xy = p.xy + vec2(cos(th) * s * R, sin(th) * s * R * 0.26);
     } else if (p.z < -0.5) {
-      a = 0.45;
+      a = 0.35;
     }
-    xy.y += bob;
+    xy.y += sin(uTime * 1.6) * 0.03;
   } else if (kind == 7.0) {     // robot arm: shoulder and elbow turn
     vec2 S = vec2(0.0, -0.552);
     vec2 E = vec2(-0.2944, 0.0);

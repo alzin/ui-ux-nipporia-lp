@@ -51,7 +51,7 @@ export function StationNav({
                   : "text-mute hover:text-ink"
             }`}
           >
-            <span className="font-zen text-lg font-black leading-none">{s.kanji}</span>
+            <FieldGlyph field={s.id} className="h-5 w-5" />
             <span className="hidden 2xl:inline">{labelOf ? labelOf(s) : s.name}</span>
           </button>
         </li>
@@ -82,18 +82,15 @@ export function StationText({ s, index, dark = true, compact = false }: { s: Sta
   );
 }
 
-/** Reduced-motion version shared by all concepts: a calm grid of the five fields. */
+/** Still version shared by all concepts: a grid of the seven fields with their pictures. */
 export function StaticStations({ dark = true, art }: { dark?: boolean; art?: (s: Station, i: number) => React.ReactNode }) {
   const { c } = useMotionCopy();
   return (
     <ol className="mx-auto grid max-w-[1280px] gap-px px-5 pb-24 md:grid-cols-2 md:px-8 lg:grid-cols-3">
       {c.stage.stations.map((s, i) => (
         <li key={s.id} id={`field-${s.id}`} className={`scroll-mt-20 p-6 md:p-8 ${dark ? "bg-ink-2 text-paper" : "bg-paper text-ink border-2 border-ink"}`}>
-          <div className="mb-6 flex items-end justify-between">
+          <div className="mb-6">
             {art ? art(s, i) : <FieldGlyph field={s.id} className={`h-24 w-24 ${dark ? "text-paper" : "text-ink"}`} />}
-            <span className="font-zen text-6xl font-black leading-none" aria-hidden="true">
-              {s.kanji}
-            </span>
           </div>
           <StationText s={s} index={i} dark={dark} />
           <ServiceLink field={s.id} dark={dark} />

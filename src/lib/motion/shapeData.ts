@@ -1,7 +1,7 @@
 /*
- * Shared geometry for the five field shapes. All in a 100×100 box.
+ * Shared geometry for the seven field shapes. All in a 100×100 box.
  * Used by the static SVG glyphs, the particle targets (concept A) and the
- * seal morph (concept C), so every concept draws the same five forms.
+ * seal morph (concept C), so every concept draws the same forms.
  */
 
 /** An original 10×9 pixel creature ("hopper"). X = filled. Eyes are holes. */
@@ -35,16 +35,68 @@ export const PHONE_CARDS: [number, number, number, number][] = [
   [34, 56, 32, 14],
 ];
 
-/** Drone (top view): body, four arms out to four rotors. */
-export const DRONE = {
-  body: [40, 40, 20, 20] as [number, number, number, number],
-  rotors: [
-    [22, 22],
-    [78, 22],
-    [22, 78],
-    [78, 78],
+/** Browser window (web): outline, tab bar, address bar, three dots, and a globe inside. */
+export const BROWSER = {
+  win: [8, 16, 84, 70] as [number, number, number, number],
+  bar: 27,
+  url: [31, 19.5, 55, 5] as [number, number, number, number],
+  dots: [
+    [14, 21.8],
+    [19.5, 21.8],
+    [25, 21.8],
   ] as [number, number][],
-  rotorR: 15,
+  globe: { x: 50, y: 57, r: 22 },
+};
+
+/** Rising bar chart (marketing): baseline, axes, four bars [x, top, width], a trend line and its arrow head. */
+export const CHART = {
+  base: 86,
+  left: 12,
+  right: 92,
+  bars: [
+    [20, 68, 12],
+    [37, 56, 12],
+    [54, 42, 12],
+    [71, 26, 12],
+  ] as [number, number, number][],
+  line: [
+    [26, 58],
+    [43, 46],
+    [60, 32],
+    [77, 17],
+    [85, 10.5],
+  ] as [number, number][],
+  head: [
+    [76, 11.5],
+    [82, 19.5],
+  ] as [number, number][],
+};
+
+/**
+ * Quadcopter seen from the front at three-quarters (drone).
+ * rotors: [x, y, radius, mast length]; the two front rotors first (bigger, nearer).
+ */
+export const QUAD = {
+  body: [38, 50, 24, 13] as [number, number, number, number],
+  cam: [50, 67, 3.5] as [number, number, number],
+  arms: [
+    [40, 57, 16, 47, 3.2],
+    [60, 57, 84, 47, 3.2],
+    [42, 52, 29, 39, 2.4],
+    [58, 52, 71, 39, 2.4],
+  ] as [number, number, number, number, number][],
+  rotors: [
+    [16, 40, 16, 7],
+    [84, 40, 16, 7],
+    [29, 33, 11, 6],
+    [71, 33, 11, 6],
+  ] as [number, number, number, number][],
+  legs: [
+    [44, 63, 38, 77],
+    [56, 63, 62, 77],
+    [33, 77, 43, 77],
+    [57, 77, 67, 77],
+  ] as [number, number, number, number][],
 };
 
 /** Robot arm (side view): base, shoulder → elbow → wrist, a gripper holding a block. */
