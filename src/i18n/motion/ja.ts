@@ -429,6 +429,10 @@ const ja: MotionCopy = {
     terms: "利用規約",
     commerce: "特定商取引法に基づく表記",
   },
+  legal: {
+    toc: "目次",
+    anchor: "この項目へのリンク",
+  },
   concepts: {
     "label": "表示スタイル",
     "note": "変わるのは見た目だけで、内容は同じです。",

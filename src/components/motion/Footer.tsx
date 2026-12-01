@@ -58,7 +58,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-ink text-paper">
+    <footer className="bg-ink text-paper print:hidden">
       <div className="mx-auto max-w-[1280px] px-5 pb-28 pt-16 md:px-8 md:pb-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1fr_1fr_1fr]">
           <div>

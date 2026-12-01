@@ -37,6 +37,21 @@ Since round 4, A, B and C are a visitor feature, not a comparison: 「表示ス�
 
 ---
 
+## 0d. Round 7 (2026-12-01): legal and company pages as editorial pages, not spreadsheets
+
+The owner said 特定商取引法 still looked like the old design (a heavy boxed grid, a grey label column, left of centre, prices as loose lines). The layout of 特定商取引法, 利用規約, プライバシーポリシー and 事業概要 is redone in ja, en and ar. **No wording, price or date changed**: a script checks that every body string in the translations is still on each rendered page (342/342; the only strings not in the body are the `metadataDescription` meta texts, as before).
+
+- **Hero and column:** every page uses the same dark hero as the other inner pages (back link or breadcrumb, eyebrow, title), aligned to one centred reading column (`READING_COLUMN`, 66rem). The legal pages show 制定日 and 最終更新日 neatly under the title.
+- **Definition list** (`InfoList`): a real `dl` with `dt`/`dd`. Hairline rules between rows, no outer box, the label as a small bold caption with the yellow pixel, a fixed 13rem label column on desktop, and the label stacked above the value on phones.
+- **サービス提供価格:** four separate price cards: 初期制作費用; 月額サポート費用 with Basic, Growth and Enterprise as three compact tiles; Website Care; and software development (個別見積り). The amount is set large and the rest of the line (/月, （税込）) stays visible beside it. The layout is derived from the existing lines (【…】/[…] lines start a block, "Basic: …" lines become tiles), so the text is the translations' text.
+- **Lists** (追加費用, 支払方法, 推奨ブラウザ) use the site's square bullets. 支払時期 and 返品・キャンセル are small sub-headed blocks side by side. The email address is a mailto link.
+- **利用規約 / プライバシーポリシー:** an article column of about 42rem (roughly 40 Japanese characters a line) with strict line breaking. Each 第N条 / numbered section is an `h2` with an id and a "#" link that appears on hover or keyboard focus. Desktop has a sticky table of contents; phones and tablets have a collapsible 目次 (`details`).
+- **事業概要:** the same definition list; 事業内容 is a two-column list.
+- **Print:** header, footer, contents and the "#" links are hidden; the hero prints black on white; rows and price cards avoid page breaks. Sample PDFs: `redesign/after/round7/ja-{commerce-disclosure,terms-of-service}-print.pdf`.
+- New UI strings (ja/en/ar): `legal.toc` (目次) and `legal.anchor` (この項目へのリンク) in `src/i18n/motion/*.ts`.
+
+**Screenshots** (`redesign/after/round7/`): every page in ja and ar at 1920×957 and 390×844, full page. `checks.json` (22/22): no sideways scroll, hero visible, column centred, `dl`/`dt`/`dd` pairs, every contents link resolves, no page errors, and print mode hides the header and footer.
+
 ## 0c. Round 5 (2026-12-01): no figures on service pages, odd grids, palette scrollbars, a new blog cover, the 7-field business overview
 
 What the owner asked for after checking round 4 (`f05876d`), and what changed:

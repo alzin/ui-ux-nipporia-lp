@@ -429,6 +429,10 @@ const en: MotionCopy = {
     terms: "Terms of service",
     commerce: "Commercial disclosure",
   },
+  legal: {
+    toc: "Contents",
+    anchor: "Link to this section",
+  },
   concepts: {
     "label": "Display style",
     "note": "Only the look changes; the content stays the same.",

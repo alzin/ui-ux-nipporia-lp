@@ -223,3 +223,18 @@ html[data-motion="still"] *::after {
 html:lang(ja) body {
   word-break: auto-phrase;
 }
+
+/* ── Print (round 7): legal and company pages print as plain black on white ── */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html, body { background: #fff !important; color: #121212 !important; }
+  .np-style-float { display: none !important; }
+  .np-print-hero { background: #fff !important; color: #121212 !important; }
+  .np-print-hero > div { padding-top: 0 !important; padding-bottom: 8mm !important; }
+  .np-print-hero p, .np-print-hero li, .np-print-hero h1 { color: #121212 !important; }
+  .np-print-hero ul { border-color: #121212 !important; }
+  .bg-paper, .bg-paper-2 { background: #fff !important; }
+  .np-info-row, .np-price-block, .np-legal-section { break-inside: avoid; }
+  .np-legal-section h2 { break-after: avoid; }
+  a { color: inherit !important; text-decoration: none !important; }
+}

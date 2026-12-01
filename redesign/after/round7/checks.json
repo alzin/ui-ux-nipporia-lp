@@ -1,0 +1,112 @@
+[
+ {
+  "name": "ja commerce-disclosure desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":true,\"sections\":0,\"toc\":0}"
+ },
+ {
+  "name": "ja commerce-disclosure phone",
+  "pass": true,
+  "info": "{\"sw\":390,\"cw\":390,\"hero\":true,\"centred\":true,\"dl\":true,\"sections\":0,\"toc\":0}"
+ },
+ {
+  "name": "ja terms-of-service desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":false,\"sections\":10,\"toc\":20}"
+ },
+ {
+  "name": "ja terms-of-service phone",
+  "pass": true,
+  "info": "{\"sw\":390,\"cw\":390,\"hero\":true,\"centred\":true,\"dl\":false,\"sections\":10,\"toc\":20}"
+ },
+ {
+  "name": "ja privacy-policy desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":false,\"sections\":7,\"toc\":14}"
+ },
+ {
+  "name": "ja privacy-policy phone",
+  "pass": true,
+  "info": "{\"sw\":390,\"cw\":390,\"hero\":true,\"centred\":true,\"dl\":false,\"sections\":7,\"toc\":14}"
+ },
+ {
+  "name": "ja business-overview desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":true,\"sections\":0,\"toc\":0}"
+ },
+ {
+  "name": "ja business-overview phone",
+  "pass": true,
+  "info": "{\"sw\":390,\"cw\":390,\"hero\":true,\"centred\":true,\"dl\":true,\"sections\":0,\"toc\":0}"
+ },
+ {
+  "name": "ar commerce-disclosure desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":true,\"sections\":0,\"toc\":0}"
+ },
+ {
+  "name": "ar commerce-disclosure phone",
+  "pass": true,
+  "info": "{\"sw\":390,\"cw\":390,\"hero\":true,\"centred\":true,\"dl\":true,\"sections\":0,\"toc\":0}"
+ },
+ {
+  "name": "ar terms-of-service desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":false,\"sections\":10,\"toc\":20}"
+ },
+ {
+  "name": "ar terms-of-service phone",
+  "pass": true,
+  "info": "{\"sw\":390,\"cw\":390,\"hero\":true,\"centred\":true,\"dl\":false,\"sections\":10,\"toc\":20}"
+ },
+ {
+  "name": "ar privacy-policy desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":false,\"sections\":7,\"toc\":14}"
+ },
+ {
+  "name": "ar privacy-policy phone",
+  "pass": true,
+  "info": "{\"sw\":390,\"cw\":390,\"hero\":true,\"centred\":true,\"dl\":false,\"sections\":7,\"toc\":14}"
+ },
+ {
+  "name": "ar business-overview desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":true,\"sections\":0,\"toc\":0}"
+ },
+ {
+  "name": "ar business-overview phone",
+  "pass": true,
+  "info": "{\"sw\":390,\"cw\":390,\"hero\":true,\"centred\":true,\"dl\":true,\"sections\":0,\"toc\":0}"
+ },
+ {
+  "name": "en commerce-disclosure desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":true,\"sections\":0,\"toc\":0}"
+ },
+ {
+  "name": "en terms-of-service desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":false,\"sections\":10,\"toc\":20}"
+ },
+ {
+  "name": "en privacy-policy desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":false,\"sections\":7,\"toc\":14}"
+ },
+ {
+  "name": "en business-overview desktop",
+  "pass": true,
+  "info": "{\"sw\":1920,\"cw\":1920,\"hero\":true,\"centred\":true,\"dl\":true,\"sections\":0,\"toc\":0}"
+ },
+ {
+  "name": "print commerce-disclosure",
+  "pass": true,
+  "info": "{\"header\":\"none\",\"footer\":\"none\",\"heroBg\":\"rgb(255, 255, 255)\"}"
+ },
+ {
+  "name": "print terms-of-service",
+  "pass": true,
+  "info": "{\"header\":\"none\",\"footer\":\"none\",\"heroBg\":\"rgb(255, 255, 255)\"}"
+ }
+]

@@ -125,6 +125,13 @@ export interface MotionCopy {
     terms: string;
     commerce: string;
   };
+  /** labels for the legal and company pages (round 7) */
+  legal: {
+    /** table of contents heading */
+    toc: string;
+    /** accessible name of the small link next to each article heading */
+    anchor: string;
+  };
   concepts: {
     label: string;
     note: string;

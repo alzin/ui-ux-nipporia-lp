@@ -30,7 +30,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-ink text-paper">
+    <header className="sticky top-0 z-50 bg-ink text-paper print:hidden">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-50 focus:bg-nano focus:px-3 focus:py-2 focus:text-ink"
