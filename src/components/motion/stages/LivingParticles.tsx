@@ -26,9 +26,18 @@ import { StageIntro, StationNav, StationText, StaticStations, ServiceLink } from
  */
 
 type Lay = { cx: number; cy: number; scale: number; w: number; h: number };
+/** Free vertical band (stage px) where the shape may sit on a phone. */
+type Band = { top: number; bottom: number };
+/** Phone bands: above the headline on the first screen, between the tabs and the text after. */
+type Bands = { hero: Band; field: Band };
 
-function computeLayout(w: number, h: number, rtl: boolean): Lay {
+function computeLayout(w: number, h: number, rtl: boolean, band?: Band): Lay {
   const narrow = w < 768;
+  if (narrow && band && band.bottom - band.top > 48) {
+    // shapes span −1…1, so the scale is half the height they may take
+    const scale = Math.min(w * 0.36, ((band.bottom - band.top) / 2) * 0.9);
+    return { cx: w / 2, cy: (band.top + band.bottom) / 2, scale, w, h };
+  }
   const cx = narrow ? w / 2 : rtl ? w * 0.3 : w * 0.7;
   const cy = narrow ? h * 0.27 : h * 0.5;
   const scale = narrow ? Math.min(w * 0.34, h * 0.18) : Math.min(h * 0.33, w * 0.2);
@@ -79,24 +88,59 @@ function MovingParticles({ calm }: { calm: boolean }) {
   const { progress, live } = useStageProgress(section, STEPS);
   const [failed, setFailed] = useState(false);
   const [burst, setBurst] = useState(false);
-  const [lay, setLay] = useState<Lay | null>(null);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  const [bands, setBands] = useState<Bands | null>(null);
+  const heroText = useRef<HTMLDivElement>(null);
+  const stageHead = useRef<HTMLDivElement>(null);
+  const panels = useRef<HTMLDivElement>(null);
 
   const fieldP = Math.max(0, progress - 1);
   const onHero = progress < 0.6;
   const active = Math.min(N - 1, Math.floor(fieldP));
 
-  // keep the layout in sync with the stage size (the wordmark is placed with it)
+  // keep the layout in sync with the stage size and, on phones, with the room the text leaves
   useEffect(() => {
     const el = stage.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setLay(computeLayout(e.contentRect.width, e.contentRect.height, rtl)));
-    ro.observe(el);
+    const measure = () => {
+      setSize({ w: el.clientWidth, h: el.clientHeight });
+      const eyebrow = heroText.current?.querySelector("p");
+      const head = stageHead.current;
+      const wrap = panels.current;
+      if (!eyebrow || !head || !wrap) return;
+      // offsetTop ignores the fade/slide transforms, so hidden layers measure the same as shown ones
+      const firstText = Math.min(...Array.from(wrap.querySelectorAll("article")).map((a) => a.offsetTop + (parseFloat(getComputedStyle(a).paddingTop) || 0)));
+      setBands({
+        // the eyebrow is measured from the absolutely placed headline layer, which sits in the stage
+        hero: { top: 16, bottom: ((eyebrow.offsetParent as HTMLElement | null)?.offsetTop ?? 0) + eyebrow.offsetTop - 12 },
+        field: { top: head.offsetTop + head.offsetHeight + 16, bottom: wrap.offsetTop + firstText - 16 },
+      });
+    };
+    const ro = new ResizeObserver(measure);
+    [el, heroText.current, panels.current].forEach((n) => n && ro.observe(n));
+    document.fonts?.ready.then(measure);
     return () => ro.disconnect();
   }, [rtl]);
 
+  const heroLay = size ? computeLayout(size.w, size.h, rtl, bands?.hero) : null;
+  const fieldLay = size ? computeLayout(size.w, size.h, rtl, bands?.field) : null;
+  // slide from the first-screen spot to the field spot while the headline leaves
+  const kt = Math.min(1, Math.max(0, (progress - 0.3) / 0.7));
+  const k2 = kt * kt * (3 - 2 * kt);
+  const lay =
+    heroLay && fieldLay
+      ? {
+          cx: heroLay.cx + (fieldLay.cx - heroLay.cx) * k2,
+          cy: heroLay.cy + (fieldLay.cy - heroLay.cy) * k2,
+          scale: heroLay.scale + (fieldLay.scale - heroLay.scale) * k2,
+        }
+      : null;
+  const layNow = useRef(lay);
+  layNow.current = lay;
+
   useEffect(() => {
-    if (lay) ctrl.current?.setLayout({ cx: lay.cx, cy: lay.cy, scale: lay.scale });
-  }, [lay]);
+    if (lay) ctrl.current?.setLayout(lay);
+  }, [lay?.cx, lay?.cy, lay?.scale]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     ctrl.current?.setCalm(calm);
@@ -128,7 +172,7 @@ function MovingParticles({ calm }: { calm: boolean }) {
               return;
             }
             const r = cv.getBoundingClientRect();
-            const l = computeLayout(r.width, r.height, rtl);
+            const l = layNow.current ?? computeLayout(r.width, r.height, rtl);
             ctrl.current.setLayout({ cx: l.cx, cy: l.cy, scale: l.scale });
             ctrl.current.setProgress(Math.max(0, live.current - 1));
           } catch {
@@ -176,7 +220,7 @@ function MovingParticles({ calm }: { calm: boolean }) {
   };
 
   // the hero wordmark sits so that its two i-dots are exactly where the particles start
-  const k = lay ? (2 * DOT_X * lay.scale) / 210 : 0; // CSS px per wordmark unit
+  const k = heroLay ? (2 * DOT_X * heroLay.scale) / 210 : 0; // CSS px per wordmark unit
   const markW = 321 * k;
   const current = stations[active];
 
@@ -202,13 +246,13 @@ function MovingParticles({ calm }: { calm: boolean }) {
         <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full" style={{ touchAction: "pan-y" }} />
 
         {/* the wordmark whose two dots become the particles */}
-        {lay && !failed && (
+        {heroLay && !failed && (
           <div
             aria-hidden="true"
             className="pointer-events-none absolute"
             style={{
-              left: lay.cx - markW / 2,
-              top: lay.cy - 7.5 * k,
+              left: heroLay.cx - markW / 2,
+              top: heroLay.cy - 7.5 * k,
               width: markW,
               opacity: burst ? 0 : 1,
               transition: `opacity ${calm ? 1.2 : 0.5}s ease ${calm ? 0.1 : 0.15}s`,
@@ -230,7 +274,7 @@ function MovingParticles({ calm }: { calm: boolean }) {
           data-on={onHero}
           className="np-swap absolute inset-x-0 bottom-0 z-10 px-5 pb-[4.5rem] md:inset-y-0 md:end-auto md:flex md:w-[46%] md:max-w-[40rem] md:items-center md:px-8 md:pb-0"
         >
-          <div className="w-full bg-gradient-to-t from-ink via-ink/95 to-ink/0 pt-8 md:bg-none md:pt-0">
+          <div ref={heroText} className="w-full bg-gradient-to-t from-ink via-ink/95 to-ink/0 pt-8 md:bg-none md:pt-0">
             <HeroCopy size="column" />
             <p className="mt-6 hidden items-center gap-3 text-sm text-mute-dark md:flex">
               <span aria-hidden="true" className="inline-block h-6 w-px bg-nano" />
@@ -241,6 +285,7 @@ function MovingParticles({ calm }: { calm: boolean }) {
 
         {/* stage header: appears once the fields begin */}
         <div
+          ref={stageHead}
           data-on={!onHero}
           className="np-swap absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 px-5 pt-5 md:px-8 md:pt-7"
         >
@@ -251,7 +296,7 @@ function MovingParticles({ calm }: { calm: boolean }) {
         </div>
 
         {/* station panels: all in the DOM, only the active one visible */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-[4.5rem] md:inset-y-0 md:end-auto md:flex md:w-[42%] md:max-w-[34rem] md:items-center md:px-8 md:pb-0">
+        <div ref={panels} className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-[4.5rem] md:inset-y-0 md:end-auto md:flex md:w-[42%] md:max-w-[34rem] md:items-center md:px-8 md:pb-0">
           {/* every panel sits in the same grid cell, so swapping never moves the layout */}
           <div className="grid w-full">
             {stations.map((s, i) => (
@@ -269,6 +314,7 @@ function MovingParticles({ calm }: { calm: boolean }) {
         </div>
 
         {/* progress rail */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-10 h-1 bg-paper/10" />
         <div aria-hidden="true" className="absolute bottom-0 start-0 z-10 h-1 bg-nano" style={{ width: `${(fieldP / N) * 100}%` }} />
       </div>
       <p className="sr-only">{c.stage.lead.kanji}</p>

@@ -35,7 +35,7 @@ export function StationNav({
 }) {
   const { c } = useMotionCopy();
   return (
-    <ol className="flex flex-wrap gap-1" aria-label={c.stage.title}>
+    <ol className="grid w-full grid-cols-7 gap-0.5 md:flex md:w-auto md:flex-wrap md:gap-1" aria-label={c.stage.title}>
       {c.stage.stations.map((s, i) => (
         <li key={s.id}>
           <button
@@ -43,7 +43,7 @@ export function StationNav({
             onClick={() => onJump(i)}
             aria-current={i === active ? "step" : undefined}
             aria-label={`${c.stage.jump}: ${labelOf ? labelOf(s) : s.name}`}
-            className={`flex h-11 min-w-11 items-center justify-center gap-2 px-2 md:px-2.5 text-[14px] transition-colors ${
+            className={`flex h-11 w-full min-w-0 items-center justify-center gap-2 px-0 text-[14px] md:w-auto md:min-w-11 md:px-2.5 transition-colors ${
               i === active
                 ? "bg-nano text-ink"
                 : dark

@@ -16,7 +16,7 @@ export function MotionToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={() => setMotionPref(moving ? "still" : "full")}
       aria-pressed={!moving}
-      className={`inline-flex h-11 items-center gap-2 border border-paper/30 px-3 text-[13px] text-paper transition-colors hover:border-nano hover:text-nano ${className}`}
+      className={`inline-flex h-11 min-w-11 items-center justify-center gap-2 border border-paper/30 px-3 text-[13px] text-paper transition-colors hover:border-nano hover:text-nano ${className}`}
     >
       <span aria-hidden="true" className="relative inline-flex h-3.5 w-3.5 items-center justify-center">
         {moving ? (
@@ -28,7 +28,7 @@ export function MotionToggle({ className = "" }: { className?: string }) {
           <span className="h-0 w-0 border-y-[7px] border-s-[11px] border-y-transparent border-s-current" />
         )}
       </span>
-      <span className="whitespace-nowrap">{moving ? c.nav.motionOff : c.nav.motionOn}</span>
+      <span className="sr-only whitespace-nowrap sm:not-sr-only">{moving ? c.nav.motionOff : c.nav.motionOn}</span>
     </button>
   );
 }

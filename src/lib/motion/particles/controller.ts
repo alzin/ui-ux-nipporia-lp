@@ -40,7 +40,8 @@ export function createParticleController(
   fields: FieldId[],
   opts: { mobile: boolean; calm: boolean },
 ): ParticleController {
-  const n = opts.mobile ? 2600 : 7000;
+  // phones: fewer, larger particles, so a small shape reads as solid blocks instead of speckle
+  const n = opts.mobile ? 1800 : 7000;
   const seq: Shape[] = fields.map((f) => BUILD[f](n));
 
   const engine = new ParticleEngine(canvas, n, dots(n).data, opts.mobile ? 1.25 : 1.6);

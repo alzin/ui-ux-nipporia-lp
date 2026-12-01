@@ -288,7 +288,7 @@ export class ParticleEngine {
     gl.uniform1f(u.uTime, t);
     gl.uniform1f(u.uKindFrom, this.kinds.from);
     gl.uniform1f(u.uKindTo, this.kinds.to);
-    gl.uniform1f(u.uSize, this.canvas.width < 900 * this.dpr ? 2.6 : 3.1);
+    gl.uniform1f(u.uSize, this.canvas.width < 900 * this.dpr ? 3.3 : 3.1);
     gl.uniform1f(u.uDpr, this.dpr);
     gl.uniform1f(u.uPush, this.push);
     gl.uniform1f(u.uBurst, this.burst);
