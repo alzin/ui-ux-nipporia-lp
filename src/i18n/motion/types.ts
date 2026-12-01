@@ -18,16 +18,6 @@ export interface Station {
   district: string;
 }
 
-export interface Fact {
-  field: FieldId;
-  figure: string;
-  note: string;
-  text: string;
-  source: string;
-  url: string;
-  date: string;
-}
-
 export interface WorkItem {
   slug: "kanji-dash" | "ai-academy" | "mac-hadis";
   name: string;
@@ -84,13 +74,6 @@ export interface MotionCopy {
     visit: string;
     items: WorkItem[];
   };
-  /** sourced figures; since round 4 only the service pages show them */
-  now: {
-    label: string;
-    sourceLabel: string;
-    note: string;
-    items: Fact[];
-  };
   studio: {
     label: string;
     title: string;
@@ -126,7 +109,6 @@ export interface MotionCopy {
     back: string;
     offersLabel: string;
     worksLabel: string;
-    nowLabel: string;
     otherLabel: string;
     ctaTitle: string;
     ctaText: string;

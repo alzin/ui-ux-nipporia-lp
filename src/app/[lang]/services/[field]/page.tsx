@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getMotionCopy(l);
   const s = c.stage.stations.find((x) => x.id === field)!;
   return {
-    title: `${s.name} | Nipporia`,
+    title: s.name,
     description: c.services.pages[field].lead,
     alternates: pageAlternates(l, `/services/${field}`),
   };

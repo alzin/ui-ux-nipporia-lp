@@ -150,12 +150,12 @@ html[dir="rtl"].np-js .np-reveal.is-in .np-sticker { transform: rotate(1.5deg); 
 
 /* calm: fades only, nothing loops, nothing flies in */
 html[data-motion="calm"] .np-dotfield { animation: none; }
-html[data-motion="calm"] .np-js .np-dots-in { transition: none; --np-dot: 9px; }
-html[data-motion="calm"] .np-js .np-reveal .np-sticker,
-html[data-motion="calm"] .np-js .np-reveal.is-in .np-sticker { transition: none; transform: rotate(-1.5deg); }
-html[data-motion="calm"] .np-js .np-reveal.is-in .np-route path { animation: none; }
-html[data-motion="calm"] .np-js .np-reveal .np-stamp { transform: rotate(-6deg); }
-html[data-motion="calm"] .np-js .np-reveal.is-in .np-stamp { animation: np-fade 0.6s ease 0.3s forwards; }
+html[data-motion="calm"].np-js .np-dots-in { transition: none; --np-dot: 9px; }
+html[data-motion="calm"].np-js .np-reveal .np-sticker,
+html[data-motion="calm"].np-js .np-reveal.is-in .np-sticker { transition: none; transform: rotate(-1.5deg); }
+html[data-motion="calm"].np-js .np-reveal.is-in .np-route path { animation: none; }
+html[data-motion="calm"].np-js .np-reveal .np-stamp { transform: rotate(-6deg); }
+html[data-motion="calm"].np-js .np-reveal.is-in .np-stamp { animation: np-fade 0.6s ease 0.3s forwards; }
 html[data-motion="calm"] .np-faq[open] .np-faq-body { animation: np-fade-in 0.3s ease both; }
 html[data-motion="calm"] .np-faq[open] .np-faq-stamp { animation: np-fade-in 0.3s ease both; }
 @keyframes np-fade-in { from { opacity: 0; } }
@@ -165,10 +165,10 @@ html[data-motion="calm"] .np-faq[open] .np-faq-stamp { animation: np-fade-in 0.3
 
 /* still: everything in its final place */
 html[data-motion="still"] .np-dotfield { animation: none; }
-html[data-motion="still"] .np-js .np-dots-in { --np-dot: 9px; transition: none; }
-html[data-motion="still"] .np-js .np-reveal .np-sticker { transform: rotate(-1.5deg); transition: none; }
-html[data-motion="still"] .np-js .np-reveal .np-route path { opacity: 1; animation: none; transition: none; }
-html[data-motion="still"] .np-js .np-reveal .np-stamp { opacity: 1; transform: rotate(-6deg); animation: none; }
+html[data-motion="still"].np-js .np-dots-in { --np-dot: 9px; transition: none; }
+html[data-motion="still"].np-js .np-reveal .np-sticker { transform: rotate(-1.5deg); transition: none; }
+html[data-motion="still"].np-js .np-reveal .np-route path { opacity: 1; animation: none; transition: none; }
+html[data-motion="still"].np-js .np-reveal .np-stamp { opacity: 1; transform: rotate(-6deg); animation: none; }
 html[data-motion="still"] .np-faq[open] .np-faq-body,
 html[data-motion="still"] .np-faq[open] .np-faq-stamp { animation: none; }
 
@@ -196,7 +196,7 @@ html[data-motion="calm"] .np-rise > span {
 }
 @keyframes np-fade { to { opacity: 1; } }
 html[data-motion="calm"] { scroll-behavior: auto; }
-html[data-motion="calm"] .np-js .np-reveal { transform: none; transition: opacity 0.9s ease; }
+html[data-motion="calm"].np-js .np-reveal { transform: none; transition: opacity 0.9s ease; }
 html[data-motion="calm"] .np-panel,
 html[data-motion="calm"] .np-swap { transition: opacity 0.3s ease; transform: none !important; }
 html[data-motion="calm"] .np-panel[data-on="true"],
@@ -210,7 +210,7 @@ html[data-motion="still"] .np-rise > span { animation: none; transform: none; op
 html[data-motion="still"] a:hover .np-dot { animation: none; }
 html[data-motion="still"] .np-panel,
 html[data-motion="still"] .np-swap { transition: none; }
-html[data-motion="still"] .np-js .np-reveal { opacity: 1; transform: none; transition: none; }
+html[data-motion="still"].np-js .np-reveal { opacity: 1; transform: none; transition: none; }
 html[data-motion="still"] *,
 html[data-motion="still"] *::before,
 html[data-motion="still"] *::after {

@@ -14,7 +14,7 @@ const WORK_IMG: Record<string, string> = {
   "mac-hadis": "/images/motion/work-mac-hadis.webp",
 };
 
-/** One page per field: what we build, a sourced figure, related work, then contact. */
+/** One page per field: what we build, related work, the process, then contact. */
 export default function ServicePage({ field }: { field: FieldId }) {
   useReveal();
   const { c, localizePath, rtl } = useMotionCopy();
@@ -22,7 +22,6 @@ export default function ServicePage({ field }: { field: FieldId }) {
   const index = stations.findIndex((s) => s.id === field);
   const s = stations[index];
   const page = c.services.pages[field];
-  const fact = c.now.items.find((f) => f.field === field);
   const works = c.works.items.filter((w) => w.fields.includes(field));
 
   return (
@@ -63,9 +62,16 @@ export default function ServicePage({ field }: { field: FieldId }) {
           <h2 id="offers-title" className="mt-4 font-zen text-[clamp(1.8rem,4vw,3rem)] font-black leading-tight">
             {c.services.offersLabel}
           </h2>
-          <ol className="mt-12 grid gap-px border-2 border-ink bg-ink md:grid-cols-2">
+          {/* cards are ruled with borders (not a dark gap), so a card fading in never shows black behind it;
+              with an odd count the last card spans both columns */}
+          <ol className="mt-12 grid border-s-2 border-t-2 border-ink md:grid-cols-2">
             {page.offers.map((o, i) => (
-              <li key={o.title} className="np-reveal bg-paper p-6 md:p-8">
+              <li
+                key={o.title}
+                className={`np-reveal border-b-2 border-e-2 border-ink bg-paper p-6 md:p-8 ${
+                  page.offers.length % 2 === 1 && i === page.offers.length - 1 ? "md:col-span-2" : ""
+                }`}
+              >
                 <span className="font-unb text-sm text-mute">0{i + 1}</span>
                 <h3 className="mt-3 text-xl font-bold">{o.title}</h3>
                 <p className="mt-3 text-[15px] leading-[1.85]">{o.text}</p>
@@ -74,33 +80,6 @@ export default function ServicePage({ field }: { field: FieldId }) {
           </ol>
         </div>
       </section>
-
-      {/* a sourced figure from this field */}
-      {fact && (
-        <section aria-labelledby="fact-title" className="border-y-2 border-ink bg-paper-2">
-          <div className="mx-auto grid max-w-[1280px] gap-8 px-5 py-16 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:px-8 md:py-20">
-            <div>
-              <Eyebrow>{c.now.label}</Eyebrow>
-              <h2 id="fact-title" className="mt-4 text-lg font-bold">
-                {c.services.nowLabel}
-              </h2>
-              <p className="mt-4 font-zen text-[clamp(2.4rem,6vw,4rem)] font-black leading-none">{fact.figure}</p>
-              <p className="mt-3 text-[14px] font-bold leading-relaxed">{fact.note}</p>
-            </div>
-            <div className="self-end">
-              <p className="text-[16px] leading-[1.9]">{fact.text}</p>
-              <p className="mt-5 text-[13px] text-mute">
-                {c.now.sourceLabel}:{" "}
-                <a href={fact.url} target="_blank" rel="noopener noreferrer" className="underline decoration-1 underline-offset-4 hover:text-ink">
-                  {fact.source}
-                </a>{" "}
-                ({fact.date})
-              </p>
-              <p className="mt-2 text-[13px] text-mute">{c.now.note}</p>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* related work */}
       {works.length > 0 && (

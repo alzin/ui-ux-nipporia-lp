@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = resolveSiteLanguage((await params).lang);
   const c = getMotionCopy(lang);
   return {
-    title: `${c.concepts.titles.map} · ${c.meta.title}`,
+    title: { absolute: `${c.concepts.titles.map} · ${c.meta.title}` },
     description: c.meta.description,
     alternates: pageAlternates(lang, "/concept/map", "/"),
   };

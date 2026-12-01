@@ -37,11 +37,26 @@ Since round 4, A, B and C are a visitor feature, not a comparison: 「表示ス�
 
 ---
 
+## 0c. Round 5 (2026-12-01): no figures on service pages, odd grids, palette scrollbars, a new blog cover, the 7-field business overview
+
+What the owner asked for after checking round 4 (`f05876d`), and what changed:
+
+- **The 「NOW / いまの数字」 block is gone from all 21 service pages** (7 fields × ja/en/ar). The now-unused copy and types went with it: `now` (label, sourceLabel, note, items), the `Fact` type and `services.nowLabel` in `src/i18n/motion/{types,ja,en,ar}.ts`. No page shows a market figure any more (§4).
+- **「できること」 with an odd number of cards** (drone and robotics have 5): the last card now spans both columns on desktop, so there is no empty black cell. The grid is ruled with borders instead of a 1px ink gap behind the cards, so a card that is still fading in shows paper behind it, never grey.
+- **Cards stuck half-revealed:** the calm and still rules for `.np-reveal` never matched (they were written `html[data-motion] .np-js …`, but `np-js` sits on `<html>` itself). Fixed to `html[data-motion].np-js …` for all 12 rules, so 「動きを止める」 now shows every card at once and calm mode fades without sliding. `useReveal` also runs again on every route change, so moving from one service page to another by link never leaves cards hidden.
+- **Purple scrollbars:** `globals.css` had purple/cyan scrollbar rules for every element. They are now ink on paper-2 (`scrollbar-color: #121212 #E8E3D7`, plus matching `::-webkit-scrollbar` rules), which also covers the blog table of contents. A computed-style scan of 15 page types at 1440 and 390 px found no other purple, indigo or violet on screen. The legacy Tailwind keys that still said purple (`primary`, `primary-dark`, `secondary`, `lavender`, two glow keyframes) and `loader.css` were retuned to the palette, so no leftover class can bring it back.
+- **Blog cover** for 「開発会社に相談するとき…」: a new illustration in the site's ink/paper/one-yellow style (§5), with no text in the image; the title stays in HTML. One 1200×630 JPG (`development-inquiry-estimate-checklist-cover.jpg`, 88 KB) is the article hero, the blog card (Next re-encodes it) and the OG/Twitter image. The old cyan/navy `development-inquiry-estimate-checklist.webp` was used nowhere else and is deleted.
+- **事業概要:** the intro and 事業内容 now describe the seven fields (game, AI, web, mobile apps, digital marketing, drone software, robot software) in ja, en and ar. The name, founding date (2024年4月), representative and address are unchanged. The site-wide default title, description, OG text and keywords were updated to the same seven fields.
+- **Doubled titles** (「事業概要 | Nipporia | Nipporia」): the layout template already adds ` | Nipporia`, but several page titles carried it too (business overview, privacy, terms, commerce, templates, and the service pages). The suffix is gone from those strings; the concept pages use an absolute title. Every page now has `Nipporia` once in its title.
+- The changed Japanese went through /humanizer-ja; nothing needed rewriting.
+
+**Checks** (`redesign/after/round5/checks.json`, 50/50): titles on 17 pages; all 21 service pages (no figure, odd grid spans, every card revealed after scrolling, no page errors); phone without sideways scroll; still and calm modes; client navigation between service pages; scrollbar colours on the page and the TOC; the cover in hero, card, og:image and twitter:image; the old cover gone; the overview copy in ja/en/ar. Screenshots are in `redesign/after/round5/`.
+
 ## 0b. Round 4 (2026-12-01): About and FAQ, a real style switcher, every page in the new design
 
 **Home page order** is now hero → fields → works → **Nipporiaについて** → 進め方 → **よくある質問** → contact, in all three styles and in ja, en and ar.
 
-- **Removed: 「NOW / いま、それぞれの分野で起きていること」.** The home section, its nav link 「いま」, the `Now` component and the `now.title` / `now.lead` / `nav.now` copy keys are gone. The seven sourced figures (`now.items`, with `now.label`, `sourceLabel` and `note`) stay, because each service page still shows its field's figure; their sources are in §4.
+- **Removed: 「NOW / いま、それぞれの分野で起きていること」.** The home section, its nav link 「いま」, the `Now` component and the `now.title` / `now.lead` / `nav.now` copy keys are gone. The seven sourced figures stayed on the service pages until round 5, which removed them too (§0c).
 - **Nipporiaについて** (`src/components/motion/sections/AboutFaq.tsx`, copy `studio` in `src/i18n/motion/*.ts`).
   - It uses only facts already on the site: founded April 2024, based in 久喜市, 埼玉県 (事業概要), Japanese and English, a small team from planning to post-launch improvement (hero and 進め方), and AI in our own development plus the Nipporia AI Academy course (Works).
   - There is no team size, award, client count or staff photo.
@@ -334,7 +349,7 @@ Copy is in `src/i18n/motion/{ja,en,ar}.ts`. The Japanese was reviewed with /huma
 - **Nipporia AI Academy** (https://academy.nipporia.com/claude-code). It has 4 courses with 56 lessons, about 30% of each course free without sign-up, subtitles on every lesson, a community, and a ¥4,980/month membership (the price is not quoted on our site). The LMS internals were not viewed.
 - **Hadis** (https://mac-hadis.com). A buyback site for used machinery and power tools: an item list, the buyback steps, and quotes by phone, email or LINE.
 
-**Trend figures:** each one was opened and checked on its source page on 2026-12-01.
+**Trend figures (removed in round 5, kept here for the record):** each one was opened and checked on its source page on 2026-12-01. None of them is on the site any more.
 
 | On the site | Source | Date |
 |---|---|---|
@@ -345,7 +360,7 @@ Copy is in `src/i18n/motion/{ja,en,ar}.ts`. The Japanese was reviewed with /huma
 | 91.8% of households own a smartphone, and TV ownership is now below it. | 総務省「令和7年 通信利用動向調査」 https://www.soumu.go.jp/menu_news/s-news/01tsushin02_02000183.html (PDF 001074767) | 2026-05-29 |
 | Internet ads were 50.2% of Japan's total ad spend in 2025, the first time over half. | 電通「2025年 日本の広告費」 https://www.dentsu.co.jp/news/release/2026/0305-011003.html | 2026-03-05 |
 
-Since round 4 the home page no longer has a "Now" section; each service page shows its own field's figure, with the note that these are the sources' figures, not Nipporia results. There are no guarantees, no "No.1" claims and no invented numbers. 「相談は無料」 matches the free consultation already offered on the live site.
+Round 4 removed the home page's "Now" section and round 5 removed the figure from each service page, so the site shows no market figures. There are no guarantees, no "No.1" claims and no invented numbers. 「相談は無料」 matches the free consultation already offered on the live site.
 
 ## 5. Images: source and licence
 
@@ -353,6 +368,7 @@ Since round 4 the home page no longer has a "Now" section; each service page sho
 |---|---|---|
 | `public/images/motion/district-*.webp` (7: five from round 1, plus `district-drone` and `district-robotics` from round 2 in the same chat and style) | Generated with ChatGPT on the owner's account, in a new chat ("Write District Illustrations") in a new tab I opened and closed. The prompts asked for an original isometric flat-vector style: ink outlines, paper ground, one yellow accent, no text, no people, not based on any existing game, brand or artist. | AI output belongs to the account holder under OpenAI's terms. The 1254 px PNGs were saved from the chat, the flat beige background was removed (flood fill from the edges) so each district sits on the map grid, and they were downscaled to 900 px WebP (about 90 KB each). A sixth image, a first style test (a plaza with a fountain), was not used. |
 | `public/images/motion/studio.webp` (round 4, the 「Nipporiaについて」 picture) | Generated with ChatGPT on the owner's account on 2026-12-01, in a new chat ("Create Isometric Studio Illustration") in a new tab I opened and closed. The prompt asked for an original isometric cut-away of a small studio room in the same ink/paper/one-yellow style: desks, monitors, a laptop, a phone, a drone on a shelf, a robot arm on a workbench; **no people**, no text, no logos. | AI output belongs to the account holder under OpenAI's terms. The 1536×1024 PNG was downscaled to 1400×933 WebP (145 KB). It is captioned on the site as an illustration, not the real office. |
+| `public/images/blogs/development-inquiry-estimate-checklist-cover.jpg` (round 5, the blog cover, hero and OG image) | Generated with ChatGPT on the owner's account on 2026-12-01, in a new chat ("Generate Blog Illustration") in a new tab I opened and closed. The prompt asked for an original isometric flat-vector desk scene in the same ink/paper/one-yellow style: a clipboard checklist with yellow ticks, a laptop and a phone showing wireframe blocks, sticky notes, a pencil, a ruler and a calculator; **no text, letters or numbers**, no people, no logos. | AI output belongs to the account holder under OpenAI's terms. The 1536×1024 PNG was widened with its own paper colour (not cropped) to 1200×630 and saved as an 88 KB JPG. It replaces the old cyan/navy cover, which is deleted. |
 | `public/images/motion/work-kanji-dash.webp` | Headless screenshot of https://kanji.nipporia.com as a public visitor | Nipporia's own product |
 | `public/images/motion/work-ai-academy.webp` | Headless screenshot of https://academy.nipporia.com/claude-code as a public visitor | Nipporia's own product |
 | `public/images/motion/work-mac-hadis.webp` | Headless screenshot of https://mac-hadis.com as a public visitor | Client site; see owner checks |
@@ -416,7 +432,7 @@ Uses a pattern pack from designmark (XECIN Inc.), CC BY 4.0.
 5. **Drone and robotics: can we really do this?** The site now offers drone software (flight control and mission apps, ground-control dashboards, autonomous waypoint missions, aerial data processing, simulation) and robotics software (ROS 2, control and monitoring apps, computer vision, simulation, AI integration). Please confirm the team can deliver each item. Remove any you would not take on today; the lists are in `src/i18n/motion/*.ts` under `services.pages.drone` / `.robotics` and `stage.stations`.
 6. **Drone and robotics: legal and safety wording.** The drone page says flying is governed by rules such as 航空法 and that operating conditions are confirmed together first. The robotics page says safety procedures are decided before anything runs on real hardware. Please check this is how you want to work, and whether you need to mention who holds flight permits or does on-site work (we do not claim to fly drones or install robots ourselves).
 7. **The seven particle shapes** (§0a): please check each one reads as its field at a glance on your own screen, especially the bar chart for marketing (a megaphone was the alternative) and the front-view drone. Try it in calm mode too (Windows "Animation effects" off).
-8. **The two new figures** (¥4,973億 drone market FY2025; ¥9,258億 robot orders 2025, JARA member basis) are the sources' numbers. Please check you are comfortable showing them next to services we have no published work in yet.
+8. **Market figures are gone** (round 5). If you want any back on a service page, the sources are kept in §4.
 9. **Service pages:** 21 new pages (`/[lang]/services/*`) go into the sitemap. Please read at least the ja pages for drone and robotics.
 10. **The motion toggle and calm mode:** please try `/ja` on your own PC (with Windows "Animation effects" off). The hero should now move gently; 「動かす」 switches to full motion and 「動きを止める」 stops everything. Your choice is remembered in this browser.
 11. **New district images** (The Launch Pad, The Workshop) came from the same ChatGPT chat and style. Please look at them before publishing.
@@ -427,5 +443,7 @@ Uses a pattern pack from designmark (XECIN Inc.), CC BY 4.0.
 16. **Legal pages** (privacy, terms, commercial disclosure) were restyled only; their wording was not rewritten for the new services.
 17. **ChatGPT district images (round 1):** check they are acceptable to publish. The arcade's pixel creature is an original prompt, but please look at it yourself.
 18. **Analytics from test visits.** The site's Google Tag Manager runs on every page, including localhost, so the test browsers in rounds 1 to 3 sent page views to Clarity, Google Analytics and the Google Ads tag (which sends a request marked `en=conversion` on page load). From round 4 on, the test scripts block those hosts. You may want to filter localhost traffic in those tools, and check whether that Ads conversion should really fire on every page view.
-19. **Old home components** (`src/components/pages/home/**`, `common/sections/Header|Footer`, FloatingSocial, StickyCTA) are no longer imported by any page and still carry the old purple; they can be deleted in a clean-up.
-20. **Screenshots to look at:** `redesign/after/round4/home-{A,B,C}_{ja,ar}_{desktop,phone}_{top,about,faq}.jpg` and one full-page shot per page type (`blogs`, `blog-post`, `service-web`, `business-overview`, `website-care`, `privacy`, `terms`, `commerce`, `templates`, `404`) at desktop and phone.
+19. **Old home components** (`src/components/pages/home/**`, `common/sections/Header|Footer`, FloatingSocial, StickyCTA) are no longer imported by any page and still carry the old purple in their own class names and SVG icons; nothing on screen uses them (round 5 scan). They can be deleted in a clean-up.
+20. **Screenshots to look at:** round 5 adds `redesign/after/round5/` (service offer grids, blog post and list, business overview). `redesign/after/round4/home-{A,B,C}_{ja,ar}_{desktop,phone}_{top,about,faq}.jpg` and one full-page shot per page type (`blogs`, `blog-post`, `service-web`, `business-overview`, `website-care`, `privacy`, `terms`, `commerce`, `templates`, `404`) at desktop and phone.
+21. **The new blog cover** (§5): please look at it before publishing; it shows no text.
+22. **Unknown URLs return status 200.** Any path that does not exist (for example `/ja/nope` or a deleted image such as the old blog cover) gets the 404 page with HTTP status 200, a "soft 404". This comes from the existing `[...catchAll]` route and was not changed on this branch; search engines may index such URLs. Worth fixing in its own change.

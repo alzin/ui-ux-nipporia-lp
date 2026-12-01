@@ -70,26 +70,32 @@ body {
   animation: marquee 60s linear infinite;
 }
 
-/* Custom scrollbar */
+/* Scrollbars in the site palette: ink thumb on paper-2 (no purple) */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 12px;
+  height: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(139, 92, 246, 0.1);
+  background: #E8E3D7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #8B5CF6 0%, #06B6D4 100%);
-  border-radius: 5px;
+  background: #121212;
+  border: 3px solid #E8E3D7;
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #7C3AED 0%, #0891B2 100%);
+  background: #5C5850;
 }
 
-/* Firefox scrollbar */
+::-webkit-scrollbar-corner {
+  background: #E8E3D7;
+}
+
+/* Standard properties (Firefox, and Chrome 121+, which then ignores the rules above) */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #8B5CF6 rgba(139, 92, 246, 0.1);
+  scrollbar-color: #121212 #E8E3D7;
 }

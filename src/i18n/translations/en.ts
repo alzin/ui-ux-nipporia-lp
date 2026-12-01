@@ -414,7 +414,7 @@ const en: Translations = {
   businessOverview: {
     pageTitle: "Business Overview",
     heroDescription:
-      "Founded in 2024. We provide end-to-end support for AI, Web, App, and SaaS development — from strategic planning to operational improvement. Accelerating business growth through the power of technology.",
+      "A studio set up in Saitama, Japan, in April 2024. A small team takes on games, AI, web, mobile apps, digital marketing, and software for drones and robots, from planning through to improvements after launch.",
     breadcrumbHome: "Home",
     breadcrumbBusinessOverview: "Business Overview",
     companyName: { label: "Business Name", value: "Nipporia" },
@@ -428,15 +428,13 @@ const en: Translations = {
     business: {
       label: "Business Activities",
       values: [
-        "UI/UX Design",
-        "Mobile App Development",
-        "SaaS Application Development",
-        "AI Solution Implementation",
-        "Digital Marketing",
-        "SEO Optimization",
-        "Google Ads Management",
-        "Blog Management",
-        "Website, App, SaaS & AI Design, Development & Engineering",
+        "Game development",
+        "AI development (AI agents, workflow automation, generative AI in products)",
+        "Websites and web apps (including 3D and interactive work)",
+        "Mobile app development (iOS and Android)",
+        "Digital marketing (SEO, advertising, content)",
+        "Software for drones",
+        "Software for robots",
       ],
     },
     address: {
@@ -454,26 +452,25 @@ const en: Translations = {
 export const enPageContent: LocalizedPageContent = {
   layout: {
     titleDefault:
-      "Nipporia | Software Development, Apps, SaaS, AI & Digital Marketing",
+      "Nipporia | A studio for games, AI, web, apps, marketing, drones and robots",
     titleTemplate: "%s | Nipporia",
     description:
-      "Websites, mobile apps, SaaS, AI solutions, SEO, and digital marketing — all in one place. Fast, high-quality development to grow your business.",
+      "Nipporia is a Japanese studio for game development, AI agents and generative AI, websites including 3D, mobile apps, digital marketing, and software for drones and robots.",
     applicationName: "Nipporia",
     keywords: [
-      "software development",
-      "UI UX improvement",
-      "Next.js development",
-      "SEO",
-      "Google Ads",
-      "SaaS development",
-      "AI solutions",
-      "digital marketing",
+      "game development",
+      "AI development",
+      "generative AI",
+      "web development",
       "mobile app development",
+      "digital marketing",
+      "drone software",
+      "robotics software",
+      "Next.js",
     ],
-    ogTitle:
-      "Nipporia | Software Development, Apps, SaaS, AI & Digital Marketing",
+    ogTitle: "Nipporia | A studio for games, AI, web, apps, marketing, drones and robots",
     ogDescription:
-      "Websites, apps, SaaS, and AI solutions — all in one place. Fast, quality development for business growth.",
+      "Games, AI, web, apps, digital marketing, and software for drones and robots, from planning to improvements after launch.",
     ogImageAlt: "Nipporia OG image",
   },
   notFound: {
@@ -490,15 +487,15 @@ export const enPageContent: LocalizedPageContent = {
     description: "This blog post does not exist.",
   },
   templates: {
-    title: "Templates | Nipporia",
+    title: "Templates",
     description: "Explore premium website templates crafted by Nipporia. Modern design, cutting-edge technology.",
   },
   businessOverview: {
-    metadataTitle: "Business Overview | Nipporia",
-    metadataDescription: "Business overview for Nipporia. Providing UI/UX design, mobile app development, SaaS development, AI solutions, and digital marketing.",
+    metadataTitle: "Business Overview",
+    metadataDescription: "Business overview of Nipporia: game, AI, web and mobile app development, digital marketing, and software for drones and robots.",
   },
   privacyPolicy: {
-    metadataTitle: "Privacy Policy | Nipporia",
+    metadataTitle: "Privacy Policy",
     metadataDescription:
       "Learn how Nipporia collects, uses, and protects your personal information.",
     pageTitle: "Privacy Policy",
@@ -556,7 +553,7 @@ export const enPageContent: LocalizedPageContent = {
     updatedDate: "Last updated: February 1, 2025",
   },
   termsOfService: {
-    metadataTitle: "Terms of Service | Nipporia",
+    metadataTitle: "Terms of Service",
     metadataDescription:
       "Read the terms governing the use of Nipporia services.",
     pageTitle: "Terms of Service",
@@ -643,7 +640,7 @@ export const enPageContent: LocalizedPageContent = {
     updatedDate: "Last updated: February 1, 2025",
   },
   commerceDisclosure: {
-    metadataTitle: "Commercial Disclosure | Nipporia",
+    metadataTitle: "Commercial Disclosure",
     metadataDescription:
       "Information provided in accordance with Japan's Act on Specified Commercial Transactions.",
     pageTitle: "Commercial Disclosure (Specified Commercial Transactions Act)",
