@@ -26,6 +26,18 @@ export default {
         mint: '#4ECDC4',
         lavender: '#E8D5F2',
         gold: '#FFD93D',
+        /* Motion redesign tokens */
+        paper: '#F4F1EA',
+        'paper-2': '#E8E3D7',
+        ink: '#121212',
+        'ink-2': '#24221F',
+        nano: '#FFD21F',
+        mute: '#5C5850',
+        'mute-dark': '#A8A398',
+      },
+      fontFamily: {
+        zen: ['var(--font-zen)', 'var(--font-noto-sans-jp)', 'sans-serif'],
+        unb: ['var(--font-unbounded)', 'var(--font-noto-sans-jp)', 'sans-serif'],
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.6s ease-out forwards',

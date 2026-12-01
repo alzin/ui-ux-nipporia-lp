@@ -1,0 +1,87 @@
+/* ───────── Motion redesign: shared motion utilities ───────── */
+
+.np-link {
+  background-image: linear-gradient(#FFD21F, #FFD21F);
+  background-size: 0 2px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.3s ease;
+}
+[dir="rtl"] .np-link { background-position: 100% 100%; }
+.np-link:hover,
+.np-link:focus-visible { background-size: 100% 2px; }
+
+:focus-visible {
+  outline: 3px solid #FFD21F;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #121212;
+}
+
+/* Kinetic headline: each character rises out of a mask, one after another. */
+.np-rise {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+}
+.np-rise > span {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: np-rise 0.9s cubic-bezier(0.2, 0.9, 0.1, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 38ms + 120ms);
+}
+@keyframes np-rise {
+  to { transform: translateY(0); }
+}
+
+/* The wordmark's two pixels blink once on load, then hop on hover. */
+.np-dot { transform-box: fill-box; transform-origin: center; }
+a:hover .np-dot { animation: np-hop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+a:hover .np-dot:last-of-type { animation-delay: 0.08s; }
+@keyframes np-hop {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-6px) rotate(8deg); }
+  100% { transform: translateY(0); }
+}
+
+/* Station text panels fade and slide. */
+.np-panel {
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+
+/* Sticker pop for arrivals (concept B) */
+@keyframes np-pop {
+  0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+  80% { transform: scale(0.96) rotate(-1deg); }
+  100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+}
+@keyframes np-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8%); }
+}
+@keyframes np-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes np-ring {
+  0% { transform: scale(0.3); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Reveal-on-scroll for ordinary sections */
+.np-js .np-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.1, 1); }
+.np-js .np-reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-scroll-behavior="smooth"] { scroll-behavior: auto; }
+  .np-rise > span { animation: none; transform: none; }
+  a:hover .np-dot { animation: none; }
+  .np-panel { transition: none; }
+  .np-js .np-reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

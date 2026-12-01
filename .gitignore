@@ -46,3 +46,7 @@ next-env.d.ts
 /data
 /.workflow
 nipporia-audit-report.docx
+# redesign research (public repo: keep reference captures out)
+/redesign/references/
+/.playwright-mcp/
+/redesign/after/motion/*.webm
