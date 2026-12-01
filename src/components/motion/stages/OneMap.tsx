@@ -131,6 +131,11 @@ function MovingMap({ calm }: { calm: boolean }) {
   const paths = useRef<(SVGPathElement | null)[]>([]);
   const { progress } = useStageProgress(section, STEPS);
   const [size, setSize] = useState({ w: 1280, h: 720 });
+  // phones: the free band above the headline card, and between the tabs and the field card
+  const [bands, setBands] = useState<{ hero: [number, number]; field: [number, number] } | null>(null);
+  const heroCard = useRef<HTMLDivElement>(null);
+  const stageHead = useRef<HTMLDivElement>(null);
+  const panels = useRef<HTMLDivElement>(null);
   const [token, setToken] = useState({ x: SPOTS[0].x, y: SPOTS[0].y });
   const [awake, setAwake] = useState(false); // the town has come alive
   const fieldP = Math.max(0, progress - 1);
@@ -140,8 +145,23 @@ function MovingMap({ calm }: { calm: boolean }) {
   useEffect(() => {
     const el = view.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
-    ro.observe(el);
+    const measure = () => {
+      setSize({ w: el.clientWidth, h: el.clientHeight });
+      const card = heroCard.current;
+      const head = stageHead.current;
+      const wrap = panels.current;
+      if (!card || !head || !wrap) return;
+      // offsetTop ignores the fade/slide transforms, so hidden layers measure the same as shown ones
+      const cardTop = ((card.offsetParent as HTMLElement | null)?.offsetTop ?? 0) + card.offsetTop;
+      const firstCard = Math.min(...Array.from(wrap.querySelectorAll("article")).map((a) => a.offsetTop));
+      setBands({
+        hero: [12, cardTop - 12],
+        field: [head.offsetTop + head.offsetHeight + 8, wrap.offsetTop + firstCard - 8],
+      });
+    };
+    const ro = new ResizeObserver(measure);
+    [el, heroCard.current, panels.current].forEach((n) => n && ro.observe(n));
+    document.fonts?.ready.then(measure);
     return () => ro.disconnect();
   }, []);
 
@@ -187,14 +207,18 @@ function MovingMap({ calm }: { calm: boolean }) {
   }, [cam.seg, cam.t, onHero]);
 
   const narrow = size.w < 768;
+  // phones: use the measured free bands (fallback: fixed shares of the screen)
+  const heroBand = narrow && bands && bands.hero[1] - bands.hero[0] > 40 ? bands.hero : [0, size.h * 0.44];
+  const fieldBand = narrow && bands && bands.field[1] - bands.field[0] > 80 ? bands.field : [size.h * 0.09, size.h * 0.51];
   // overview: fits the free area beside the text (desktop) or above it (phone)
-  const fit = narrow ? Math.min((size.w * 0.96) / W, (size.h * 0.4) / H) : Math.min((size.w * 0.56) / W, (size.h - 120) / H);
-  const landed = narrow ? Math.min(size.w / (TILE * 1.05), (size.h * 0.42) / TILE) : (size.h * 0.86) / TILE;
+  const fit = narrow ? Math.min((size.w * 0.96) / W, (heroBand[1] - heroBand[0]) / H) : Math.min((size.w * 0.56) / W, (size.h - 120) / H);
+  // a tile's picture fills about 90% of its square, so a phone shows one district edge to edge
+  const landed = narrow ? Math.min(size.w / (TILE * 1.02), (fieldBand[1] - fieldBand[0]) / (TILE * 0.92)) : (size.h * 0.86) / TILE;
   const z = cam.z <= 0 ? fit : fit + (landed - fit) * cam.z;
   const ax = narrow ? size.w / 2 : rtl ? size.w * 0.3 : size.w * 0.66;
-  const ay = narrow ? size.h * 0.3 : size.h * 0.52;
+  const ay = narrow ? (fieldBand[0] + fieldBand[1]) / 2 : size.h * 0.52;
   const ox = narrow ? size.w / 2 : rtl ? size.w * 0.3 : size.w * 0.7;
-  const oy = narrow ? size.h * 0.22 : size.h * 0.53;
+  const oy = narrow ? (heroBand[0] + heroBand[1]) / 2 : size.h * 0.53;
   const kz = Math.max(0, cam.z);
   const anchorX = ox + (ax - ox) * kz;
   const anchorY = oy + (ay - oy) * kz;
@@ -270,7 +294,9 @@ function MovingMap({ calm }: { calm: boolean }) {
                   height={TILE}
                   sizes="(max-width: 767px) 90vw, 50vw"
                   priority={i === 0}
-                  className={`h-full w-full object-contain ${calm ? "" : "transition-transform duration-700"} ${here ? "scale-105" : "scale-95"}`}
+                  className={`h-full w-full object-contain ${calm ? "transition-opacity duration-500" : "transition-[transform,opacity] duration-700"} ${here ? "scale-105" : "scale-95"} ${
+                    narrow && !onHero && i !== active ? "opacity-20" : ""
+                  }`}
                 />
                 {here && (
                   <>
@@ -281,7 +307,7 @@ function MovingMap({ calm }: { calm: boolean }) {
                       <span className="text-2xl font-black leading-tight text-ink">{station.district}</span>
                     </div>
                     <div
-                      className="absolute bottom-[10%] right-[6%] h-24 w-24 border-[3px] border-ink bg-paper p-2 shadow-[6px_6px_0_#121212]"
+                      className="absolute bottom-[10%] right-[6%] hidden h-24 w-24 border-[3px] md:block border-ink bg-paper p-2 shadow-[6px_6px_0_#121212]"
                       style={{ animation: calm ? "np-fade 0.6s 0.15s ease both" : "np-pop 0.55s 0.15s cubic-bezier(.3,1.5,.5,1) both" }}
                     >
                       <div
@@ -322,20 +348,21 @@ function MovingMap({ calm }: { calm: boolean }) {
           data-on={onHero}
           className="np-swap absolute inset-x-0 bottom-0 z-10 px-3 pb-[4.5rem] md:inset-y-0 md:end-auto md:flex md:w-[44%] md:max-w-[38rem] md:items-center md:px-8 md:pb-0"
         >
-          <div className="w-full border-2 border-ink bg-paper p-5 shadow-[6px_6px_0_#121212] md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+          <div ref={heroCard} className="w-full border-2 border-ink bg-paper p-5 shadow-[6px_6px_0_#121212] md:border-0 md:bg-transparent md:p-0 md:shadow-none">
             <HeroCopy tone="light" size="column" />
           </div>
         </div>
 
         {/* stage header */}
         <div
+          ref={stageHead}
           data-on={!onHero}
           className="np-swap absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 px-5 pt-5 md:px-8 md:pt-7"
         >
           <h2 id="fields-title" className="sr-only font-unb text-[11px] uppercase tracking-[0.24em] text-mute 2xl:not-sr-only">
             {c.stage.label} · {c.stage.title}
           </h2>
-          <div className="border-2 border-ink bg-paper">
+          <div className="w-full border-2 border-ink bg-paper md:w-auto">
             <StationNav
               active={onHero ? -1 : active}
               dark={false}
@@ -346,7 +373,7 @@ function MovingMap({ calm }: { calm: boolean }) {
         </div>
 
         {/* station panels */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-3 pb-[4.5rem] md:inset-y-0 md:end-auto md:flex md:w-[40%] md:max-w-[32rem] md:items-center md:px-8 md:pb-0">
+        <div ref={panels} className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-3 pb-[4.5rem] md:inset-y-0 md:end-auto md:flex md:w-[40%] md:max-w-[32rem] md:items-center md:px-8 md:pb-0">
           <div className="grid w-full">
             {c.stage.stations.map((s, i) => (
               <article
@@ -364,6 +391,8 @@ function MovingMap({ calm }: { calm: boolean }) {
             ))}
           </div>
         </div>
+        {/* progress rail, on a faint track so a short bar reads as progress */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-10 h-1 bg-ink/10" />
         <div aria-hidden="true" className="absolute bottom-0 start-0 z-10 h-1 bg-ink" style={{ width: `${(fieldP / N) * 100}%` }} />
       </div>
       <p className="sr-only">{c.stage.lead.map}</p>

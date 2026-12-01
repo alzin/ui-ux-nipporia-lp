@@ -62,7 +62,7 @@ export function StyleSwitcher({ current, variant }: { current?: ConceptId; varia
       inert={float && away ? true : undefined}
       className={
         float
-          ? `np-style-float fixed bottom-3 start-1/2 z-40 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-1 border-2 border-ink bg-paper p-1 text-ink shadow-[4px_4px_0_#121212] transition-[opacity,transform] duration-300 rtl:translate-x-1/2 md:bottom-5 md:start-5 md:translate-x-0 md:rtl:translate-x-0 ${
+          ? `np-style-float fixed bottom-4 start-5 z-40 flex max-w-[calc(100vw-2.5rem)] items-center gap-1 border-2 border-ink bg-paper p-1 text-ink shadow-[4px_4px_0_#121212] transition-[opacity,transform] duration-300 md:bottom-5 ${
               away ? "pointer-events-none translate-y-[160%] opacity-0" : ""
             }`
           : "flex flex-wrap items-center gap-x-4 gap-y-2"
@@ -70,7 +70,7 @@ export function StyleSwitcher({ current, variant }: { current?: ConceptId; varia
     >
       <span
         id={labelId}
-        className={float ? "whitespace-nowrap px-2 text-[11px] font-bold text-mute sm:text-[12px]" : "font-unb text-[11px] uppercase tracking-[0.2em] text-nano"}
+        className={float ? "sr-only whitespace-nowrap px-2 text-[12px] font-bold text-mute sm:not-sr-only" : "font-unb text-[11px] uppercase tracking-[0.2em] text-nano"}
       >
         {c.concepts.label}
       </span>

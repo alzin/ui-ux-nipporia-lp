@@ -12,8 +12,8 @@ import { FieldGlyph } from "../FieldGlyph";
 
 export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
-    <p className={`flex items-center gap-3 font-unb text-[11px] uppercase tracking-[0.24em] ${dark ? "text-nano" : "text-mute"}`}>
-      <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-nano ring-1 ring-ink" />
+    <p className={`flex items-center gap-2.5 font-unb text-[11px] uppercase tracking-[0.06em] text-balance sm:gap-3 sm:tracking-[0.24em] ${dark ? "text-nano" : "text-mute"}`}>
+      <span aria-hidden="true" className="inline-block h-2.5 w-2.5 shrink-0 bg-nano ring-1 ring-ink" />
       {children}
     </p>
   );
