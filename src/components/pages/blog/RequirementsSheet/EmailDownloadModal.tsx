@@ -130,7 +130,7 @@ export const EmailDownloadModal: React.FC<EmailDownloadModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-ink/70 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="requirements-modal-title"
@@ -140,13 +140,13 @@ export const EmailDownloadModal: React.FC<EmailDownloadModalProps> = ({
     >
       <div
         ref={dialogRef}
-        className="relative w-full max-w-md rounded-2xl bg-white shadow-2xl border border-purple-100 overflow-hidden"
+        className="relative w-full max-w-md border-2 border-ink bg-paper text-ink shadow-[6px_6px_0_#121212]"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label={labels.close}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition flex items-center justify-center z-10"
+          className="absolute end-2 top-2 z-10 flex h-11 w-11 items-center justify-center text-ink transition-colors hover:bg-nano"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -165,12 +165,12 @@ export const EmailDownloadModal: React.FC<EmailDownloadModalProps> = ({
           </svg>
         </button>
 
-        <div className="h-1.5 w-full bg-gradient-to-r from-purple-600 to-cyan-500" />
+        <div className="h-2 w-full border-b-2 border-ink bg-nano" />
 
         <div className="p-6 md:p-8">
           {status === "success" ? (
-            <div className="text-center py-4">
-              <div className="mx-auto mb-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-purple-100 to-cyan-100 text-purple-600">
+            <div className="py-4 text-center">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center border-2 border-ink bg-nano text-ink">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="28"
@@ -188,17 +188,17 @@ export const EmailDownloadModal: React.FC<EmailDownloadModalProps> = ({
               </div>
               <h3
                 id="requirements-modal-title"
-                className="text-xl font-bold text-gray-800 mb-2"
+                className="mb-2 font-zen text-xl font-black"
               >
                 {labels.successTitle}
               </h3>
-              <p className="text-sm text-gray-600 mb-6">
+              <p className="mb-6 text-sm leading-relaxed text-mute">
                 {labels.successMessage}
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-sm font-semibold hover:opacity-95 transition shadow-lg shadow-purple-200"
+                className="inline-flex h-12 items-center justify-center bg-ink px-6 font-bold text-paper transition-transform hover:-translate-y-0.5"
               >
                 {labels.close}
               </button>
@@ -208,7 +208,7 @@ export const EmailDownloadModal: React.FC<EmailDownloadModalProps> = ({
               <form onSubmit={handleSubmit} noValidate>
                 <label
                   htmlFor="requirements-email"
-                  className="block text-sm font-medium text-gray-700 mb-1.5"
+                  className="mb-2 block text-[15px] font-bold"
                 >
                   {labels.emailLabel}
                 </label>
@@ -228,7 +228,7 @@ export const EmailDownloadModal: React.FC<EmailDownloadModalProps> = ({
                   placeholder={labels.emailPlaceholder}
                   disabled={status === "submitting"}
                   autoComplete="email"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition text-gray-800 placeholder:text-gray-400 disabled:bg-gray-100"
+                  className="w-full border-2 border-ink bg-paper px-4 py-3 text-[16px] text-ink outline-none transition-shadow placeholder:text-mute/70 focus:shadow-[6px_6px_0_#FFD21F] disabled:opacity-50"
                   aria-invalid={status === "error"}
                   aria-describedby={
                     errorMsg ? "requirements-email-error" : undefined
@@ -237,14 +237,14 @@ export const EmailDownloadModal: React.FC<EmailDownloadModalProps> = ({
                 {errorMsg && (
                   <p
                     id="requirements-email-error"
-                    className="mt-2 text-sm text-red-600"
+                    className="mt-2 text-sm font-bold text-[#B42318]"
                     role="alert"
                   >
                     {errorMsg}
                   </p>
                 )}
 
-                <p className="mt-3 text-xs text-gray-500 leading-relaxed">
+                <p className="mt-3 text-xs leading-relaxed text-mute">
                   {labels.privacyNote}
                 </p>
 
@@ -253,19 +253,19 @@ export const EmailDownloadModal: React.FC<EmailDownloadModalProps> = ({
                     type="button"
                     onClick={onClose}
                     disabled={status === "submitting"}
-                    className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-gray-300 bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50 transition disabled:opacity-50"
+                    className="inline-flex h-12 items-center justify-center border-2 border-ink bg-paper px-5 font-bold text-ink transition-colors hover:bg-paper-2 disabled:opacity-50"
                   >
                     {labels.cancel}
                   </button>
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-sm font-semibold hover:opacity-95 transition shadow-lg shadow-purple-200 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="inline-flex h-12 items-center justify-center gap-2 border-2 border-ink bg-nano px-6 font-bold text-ink transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     {status === "submitting" ? (
                       <>
                         <svg
-                          className="animate-spin"
+                          className="animate-spin [html[data-motion=calm]_&]:animate-none"
                           xmlns="http://www.w3.org/2000/svg"
                           width="16"
                           height="16"

@@ -14,7 +14,13 @@ export async function generateLayoutMetadata({
 
   return {
     metadataBase: new URL(baseUrl),
-    icons: "/favicon.ico",
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
     title: {
       default: localized.titleDefault,
       template: localized.titleTemplate,
@@ -42,7 +48,7 @@ export async function generateLayoutMetadata({
       siteName: localized.applicationName,
       images: [
         {
-          url: `/images/og-image.jpg`,
+          url: `/brand/og-image.jpg`,
           width: 1200,
           height: 630,
           alt: localized.ogImageAlt,
@@ -53,7 +59,7 @@ export async function generateLayoutMetadata({
       card: "summary_large_image",
       title: localized.ogTitle,
       description: localized.ogDescription,
-      images: [`/images/og-image.jpg`],
+      images: [`/brand/og-image.jpg`],
     },
     verification: {
       google: "YlRJy02oscYlTbYz8nzaNfv9e-a_bAHNPKfkC4iBZHg",

@@ -1,0 +1,80 @@
+[
+  {
+    "toggle": "A-kanji",
+    "before": {
+      "mode": "calm",
+      "label": "動きを止める",
+      "pressed": "false"
+    },
+    "stopped": {
+      "mode": "still",
+      "stored": "still",
+      "label": "動かす"
+    },
+    "reloaded": {
+      "mode": "still",
+      "label": "動かす"
+    },
+    "resumed": {
+      "mode": "full",
+      "stored": "full"
+    }
+  },
+  {
+    "file": "A-kanji_ja_phone_still.jpg",
+    "hscroll": false,
+    "mode": "still"
+  },
+  {
+    "toggle": "B-map",
+    "before": {
+      "mode": "calm",
+      "label": "動きを止める",
+      "pressed": "false"
+    },
+    "stopped": {
+      "mode": "still",
+      "stored": "still",
+      "label": "動かす"
+    },
+    "reloaded": {
+      "mode": "still",
+      "label": "動かす"
+    },
+    "resumed": {
+      "mode": "full",
+      "stored": "full"
+    }
+  },
+  {
+    "file": "B-map_ja_phone_still.jpg",
+    "hscroll": false,
+    "mode": "still"
+  },
+  {
+    "toggle": "C-seal",
+    "before": {
+      "mode": "calm",
+      "label": "動きを止める",
+      "pressed": "false"
+    },
+    "stopped": {
+      "mode": "still",
+      "stored": "still",
+      "label": "動かす"
+    },
+    "reloaded": {
+      "mode": "still",
+      "label": "動かす"
+    },
+    "resumed": {
+      "mode": "full",
+      "stored": "full"
+    }
+  },
+  {
+    "file": "C-seal_ja_phone_still.jpg",
+    "hscroll": false,
+    "mode": "still"
+  }
+]

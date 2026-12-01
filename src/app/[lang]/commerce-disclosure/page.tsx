@@ -1,7 +1,7 @@
 import { getLocalizedPageContent } from "@/content/localizedPages";
-import { isRTL, resolveSiteLanguage } from "@/i18n/serverLanguage";
+import { resolveSiteLanguage } from "@/i18n/serverLanguage";
 import { LegalPageLayout } from "@/components/pages/legal/sections/LegalPageLayout";
-import { CommerceTable } from "@/components/pages/legal/components/CommerceTable";
+import { CommerceList } from "@/components/pages/legal/components/CommerceTable";
 import { SchemaInjector } from "@/components/common/components/SchemaInjector";
 import { buildCommerceDisclosureSchemas } from "@/lib/schemas/commerceDisclosureSchemas";
 import { generateCommerceDisclosureMetadata } from "@/lib/metadata/commerceDisclosureMetadata";
@@ -22,7 +22,7 @@ export default async function CommerceDisclosurePage({
     <>
       <SchemaInjector schemas={schemas} />
       <LegalPageLayout content={content} lang={lang}>
-        <CommerceTable rows={content.rows} rtl={isRTL(lang)} />
+        <CommerceList rows={content.rows} />
       </LegalPageLayout>
     </>
   );

@@ -1,0 +1,240 @@
+/* ───────── Motion redesign: shared motion utilities ───────── */
+
+.np-link {
+  background-image: linear-gradient(#FFD21F, #FFD21F);
+  background-size: 0 2px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.3s ease;
+}
+[dir="rtl"] .np-link { background-position: 100% 100%; }
+.np-link:hover,
+.np-link:focus-visible { background-size: 100% 2px; }
+
+:focus-visible {
+  outline: 3px solid #FFD21F;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #121212;
+}
+
+/* Kinetic headline: each character rises out of a mask, one after another. */
+.np-rise {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+}
+.np-rise > span {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: np-rise 0.9s cubic-bezier(0.2, 0.9, 0.1, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 38ms + 120ms);
+}
+@keyframes np-rise {
+  to { transform: translateY(0); }
+}
+
+/* The wordmark's two pixels blink once on load, then hop on hover. */
+.np-dot { transform-box: fill-box; transform-origin: center; }
+a:hover .np-dot { animation: np-hop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+a:hover .np-dot:last-of-type { animation-delay: 0.08s; }
+@keyframes np-hop {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-6px) rotate(8deg); }
+  100% { transform: translateY(0); }
+}
+
+/* Station text panels fade and slide. */
+/* Swapping text in a stage: the old text fades out first, then the new one comes in. */
+.np-panel,
+.np-swap {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.np-panel { transform: translateY(1rem); }
+.np-panel[data-on="true"],
+.np-swap[data-on="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 0.45s ease 0.2s, transform 0.6s cubic-bezier(0.2, 0.9, 0.1, 1) 0.2s;
+}
+
+/* Sticker pop for arrivals (concept B) */
+@keyframes np-pop {
+  0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+  80% { transform: scale(0.96) rotate(-1deg); }
+  100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+}
+@keyframes np-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8%); }
+}
+@keyframes np-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes np-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes np-ring {
+  0% { transform: scale(0.3); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Reveal-on-scroll for ordinary sections */
+.np-js .np-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.1, 1); }
+.np-js .np-reveal.is-in { opacity: 1; transform: none; }
+
+/* ── About + FAQ (round 4) ────────────────────────────── */
+
+/* A: a faint field of yellow dots that drifts slowly */
+.np-dotfield {
+  background-image: radial-gradient(#ffd21f 1px, transparent 1.6px);
+  background-size: 24px 24px;
+  opacity: 0.16;
+  -webkit-mask-image: linear-gradient(120deg, transparent 10%, #000 60%, transparent 100%);
+  mask-image: linear-gradient(120deg, transparent 10%, #000 60%, transparent 100%);
+  animation: np-drift 60s linear infinite;
+}
+@keyframes np-drift { to { background-position: 240px 120px; } }
+
+/* A: the picture assembles from dots as it scrolls in */
+@property --np-dot { syntax: "<length>"; inherits: false; initial-value: 9px; }
+.np-js .np-dots-in {
+  --np-dot: 0px;
+  -webkit-mask-image: radial-gradient(circle at center, #000 var(--np-dot), transparent calc(var(--np-dot) + 0.6px));
+  mask-image: radial-gradient(circle at center, #000 var(--np-dot), transparent calc(var(--np-dot) + 0.6px));
+  -webkit-mask-size: 12px 12px;
+  mask-size: 12px 12px;
+  transition: --np-dot 1.6s cubic-bezier(0.2, 0.9, 0.1, 1) 0.2s;
+}
+.np-js .is-in .np-dots-in { --np-dot: 9px; }
+
+/* B: a map grid, a sticker that lands, a route that draws */
+.np-mapgrid {
+  background-image:
+    linear-gradient(rgba(18, 18, 18, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 18, 18, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.np-sticker { transform: rotate(-1.5deg); }
+[dir="rtl"] .np-sticker { transform: rotate(1.5deg); }
+.np-js .np-reveal .np-sticker { transform: rotate(-6deg) scale(0.94); transition: transform 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s; }
+.np-js .np-reveal.is-in .np-sticker { transform: rotate(-1.5deg); }
+html[dir="rtl"].np-js .np-reveal.is-in .np-sticker { transform: rotate(1.5deg); }
+.np-route path { stroke-dashoffset: 0; }
+.np-js .np-reveal .np-route path { stroke-dasharray: 6 6; animation: none; opacity: 0; transition: opacity 0.6s ease 0.6s; }
+.np-js .np-reveal.is-in .np-route path { opacity: 1; animation: np-march 2.4s linear 3; }
+@keyframes np-march { to { stroke-dashoffset: -24; } }
+
+/* C: the seal is stamped onto the picture */
+.np-stamp { transform: rotate(-6deg); }
+.np-js .np-reveal .np-stamp { opacity: 0; transform: rotate(-18deg) scale(1.7); }
+.np-js .np-reveal.is-in .np-stamp { animation: np-stamp 0.5s cubic-bezier(0.5, 0, 0.6, 1.4) 0.5s forwards; }
+@keyframes np-stamp {
+  0% { opacity: 0; transform: rotate(-18deg) scale(1.7); }
+  70% { opacity: 1; transform: rotate(-5deg) scale(0.94); }
+  100% { opacity: 1; transform: rotate(-6deg) scale(1); }
+}
+
+/* FAQ: the answer slides in; in C the small seal is stamped */
+.np-faq[open] .np-faq-body { animation: np-faq-in 0.35s ease both; }
+@keyframes np-faq-in { from { opacity: 0; transform: translateY(-6px); } }
+.np-faq[open] .np-faq-stamp { animation: np-faq-stamp 0.3s cubic-bezier(0.5, 0, 0.6, 1.5) both; }
+@keyframes np-faq-stamp { from { opacity: 0; transform: scale(1.8) rotate(-12deg); } }
+.np-faq summary:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+/* calm: fades only, nothing loops, nothing flies in */
+html[data-motion="calm"] .np-dotfield { animation: none; }
+html[data-motion="calm"].np-js .np-dots-in { transition: none; --np-dot: 9px; }
+html[data-motion="calm"].np-js .np-reveal .np-sticker,
+html[data-motion="calm"].np-js .np-reveal.is-in .np-sticker { transition: none; transform: rotate(-1.5deg); }
+html[data-motion="calm"].np-js .np-reveal.is-in .np-route path { animation: none; }
+html[data-motion="calm"].np-js .np-reveal .np-stamp { transform: rotate(-6deg); }
+html[data-motion="calm"].np-js .np-reveal.is-in .np-stamp { animation: np-fade 0.6s ease 0.3s forwards; }
+html[data-motion="calm"] .np-faq[open] .np-faq-body { animation: np-fade-in 0.3s ease both; }
+html[data-motion="calm"] .np-faq[open] .np-faq-stamp { animation: np-fade-in 0.3s ease both; }
+@keyframes np-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion]) .np-dotfield { animation: none; }
+}
+
+/* still: everything in its final place */
+html[data-motion="still"] .np-dotfield { animation: none; }
+html[data-motion="still"].np-js .np-dots-in { --np-dot: 9px; transition: none; }
+html[data-motion="still"].np-js .np-reveal .np-sticker { transform: rotate(-1.5deg); transition: none; }
+html[data-motion="still"].np-js .np-reveal .np-route path { opacity: 1; animation: none; transition: none; }
+html[data-motion="still"].np-js .np-reveal .np-stamp { opacity: 1; transform: rotate(-6deg); animation: none; }
+html[data-motion="still"] .np-faq[open] .np-faq-body,
+html[data-motion="still"] .np-faq[open] .np-faq-stamp { animation: none; }
+
+/*
+ * Motion modes. <html data-motion> is set before first paint (motionMode.ts):
+ *   full  – everything moves
+ *   calm  – OS asks for less motion: fades instead of slides, no loops
+ *   still – the visitor pressed 「動きを止める」: nothing moves
+ * Without JS, the OS setting alone decides (calm rules).
+ */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion]) .np-rise > span,
+  html[data-motion="calm"] .np-rise > span {
+    transform: none;
+    opacity: 0;
+    animation: np-fade 0.9s ease forwards;
+    animation-delay: calc(var(--i, 0) * 30ms + 100ms);
+  }
+}
+html[data-motion="calm"] .np-rise > span {
+  transform: none;
+  opacity: 0;
+  animation: np-fade 0.9s ease forwards;
+  animation-delay: calc(var(--i, 0) * 30ms + 100ms);
+}
+@keyframes np-fade { to { opacity: 1; } }
+html[data-motion="calm"] { scroll-behavior: auto; }
+html[data-motion="calm"].np-js .np-reveal { transform: none; transition: opacity 0.9s ease; }
+html[data-motion="calm"] .np-panel,
+html[data-motion="calm"] .np-swap { transition: opacity 0.3s ease; transform: none !important; }
+html[data-motion="calm"] .np-panel[data-on="true"],
+html[data-motion="calm"] .np-swap[data-on="true"] { transition: opacity 0.6s ease 0.3s; }
+html[data-motion="calm"] a:hover .np-dot { animation: none; }
+html[data-motion="calm"] .np-loop { animation-iteration-count: 2 !important; }
+html[data-motion="calm"] .animate-pulse { animation: none; }
+
+html[data-motion="still"] { scroll-behavior: auto; }
+html[data-motion="still"] .np-rise > span { animation: none; transform: none; opacity: 1; }
+html[data-motion="still"] a:hover .np-dot { animation: none; }
+html[data-motion="still"] .np-panel,
+html[data-motion="still"] .np-swap { transition: none; }
+html[data-motion="still"].np-js .np-reveal { opacity: 1; transform: none; transition: none; }
+html[data-motion="still"] *,
+html[data-motion="still"] *::before,
+html[data-motion="still"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Japanese: break lines between phrases, not inside words (Chrome/Edge 119+; others ignore it). */
+html:lang(ja) body {
+  word-break: auto-phrase;
+}
+
+/* ── Print (round 7): legal and company pages print as plain black on white ── */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html, body { background: #fff !important; color: #121212 !important; }
+  .np-style-float { display: none !important; }
+  .np-print-hero { background: #fff !important; color: #121212 !important; }
+  .np-print-hero > div { padding-top: 0 !important; padding-bottom: 8mm !important; }
+  .np-print-hero p, .np-print-hero li, .np-print-hero h1 { color: #121212 !important; }
+  .np-print-hero ul { border-color: #121212 !important; }
+  .bg-paper, .bg-paper-2 { background: #fff !important; }
+  .np-info-row, .np-price-block, .np-legal-section { break-inside: avoid; }
+  .np-legal-section h2 { break-after: avoid; }
+  a { color: inherit !important; text-decoration: none !important; }
+}

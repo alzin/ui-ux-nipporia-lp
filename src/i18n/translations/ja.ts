@@ -415,7 +415,7 @@ const ja: Translations = {
   businessOverview: {
     pageTitle: "事業概要",
     heroDescription:
-      "2024年設立。AI・Web・アプリ・SaaS開発を、戦略設計から運用改善まで一貫支援。テクノロジーの力でお客様の事業成長を加速させます。",
+      "2024年4月に埼玉県で始めたスタジオです。ゲーム、AI、Web、モバイルアプリ、デジタルマーケティング、ドローンとロボットのソフトウェアを、企画から公開後の改善まで少人数のチームで手がけています。",
     breadcrumbHome: "トップ",
     breadcrumbBusinessOverview: "事業概要",
     companyName: { label: "事業者名", value: "Nipporia" },
@@ -426,15 +426,13 @@ const ja: Translations = {
     business: {
       label: "事業内容",
       values: [
-        "UI/UXデザイン",
-        "モバイルアプリ開発",
-        "SaaSアプリケーション開発",
-        "AIソリューション導入",
-        "デジタルマーケティング",
-        "SEO最適化",
-        "Google広告運用",
-        "ブログ運用",
-        "Webサイト・アプリ・SaaS・AI機能の設計、デザイン、開発",
+        "ゲーム開発",
+        "AIの活用・開発（AIエージェント、業務の自動化、生成AIの組み込み）",
+        "Webサイト・Webアプリの制作（3D・インタラクティブな表現を含む）",
+        "モバイルアプリ開発（iOS・Android）",
+        "デジタルマーケティング（SEO、広告運用、コンテンツ）",
+        "ドローン向けソフトウェア開発",
+        "ロボット向けソフトウェア開発",
       ],
     },
     address: {
@@ -452,25 +450,25 @@ const ja: Translations = {
 export const jaPageContent: LocalizedPageContent = {
   layout: {
     titleDefault:
-      "Nipporia | ソフトウェア開発・アプリ・SaaS・AI・デジタルマーケティング",
+      "Nipporia｜ゲーム・AI・Web・アプリ・集客・ドローン・ロボットのスタジオ",
     titleTemplate: "%s | Nipporia",
     description:
-      "ウェブサイト・モバイルアプリ・SaaS・AIソリューション・SEO・デジタルマーケティングをワンストップで提供。スピードと品質を両立した開発で事業成長を支えます。",
+      "Nipporiaは、ゲーム開発、AIエージェントと生成AIの活用、3Dを含むWeb制作、モバイルアプリ開発、デジタルマーケティング、ドローンとロボットのソフトウェア開発を手がける日本のスタジオです。",
     applicationName: "Nipporia",
     keywords: [
-      "ソフトウェア開発",
-      "UI/UX改善",
-      "Next.js開発",
-      "SEO対策",
-      "Google広告",
-      "SaaS開発",
-      "AIソリューション",
-      "デジタルマーケティング",
+      "ゲーム開発",
+      "AI開発",
+      "生成AI",
+      "Web制作",
       "モバイルアプリ開発",
+      "デジタルマーケティング",
+      "ドローン ソフトウェア開発",
+      "ロボット ソフトウェア開発",
+      "Next.js",
     ],
-    ogTitle: "Nipporia | ソフトウェア開発・アプリ・SaaS・AI・マーケティング",
+    ogTitle: "Nipporia｜ゲーム・AI・Web・アプリ・集客・ドローン・ロボットのスタジオ",
     ogDescription:
-      "ウェブ・アプリ・SaaS・AIをワンストップで。スピードと品質を両立した開発で事業成長を支えます",
+      "ゲーム、AI、Web、アプリ、デジタルマーケティング、ドローンとロボットのソフトウェア。企画から公開後の改善まで、少人数のチームで手がけています。",
     ogImageAlt: "NipporiaのOG画像",
   },
   notFound: {
@@ -487,15 +485,15 @@ export const jaPageContent: LocalizedPageContent = {
     description: "指定されたブログ記事は存在しません。",
   },
   templates: {
-    title: "テンプレート | Nipporia",
+    title: "テンプレート",
     description: "Nipporiaが制作したプレミアムWebサイトテンプレートをご覧ください。モダンなデザインと最新技術。",
   },
   businessOverview: {
-    metadataTitle: "事業概要 | Nipporia",
-    metadataDescription: "Nipporiaの事業概要。UI/UXデザイン、モバイルアプリ開発、SaaS開発、AIソリューション、デジタルマーケティングを提供。",
+    metadataTitle: "事業概要",
+    metadataDescription: "Nipporiaの事業概要。ゲーム、AI、Web、モバイルアプリ、デジタルマーケティング、ドローンとロボットのソフトウェア開発を手がけています。",
   },
   privacyPolicy: {
-    metadataTitle: "プライバシーポリシー | Nipporia",
+    metadataTitle: "プライバシーポリシー",
     metadataDescription: "Nipporiaのプライバシーポリシーについてご説明します。",
     pageTitle: "プライバシーポリシー",
     sections: [
@@ -550,7 +548,7 @@ export const jaPageContent: LocalizedPageContent = {
     updatedDate: "最終更新日：2025年2月1日",
   },
   termsOfService: {
-    metadataTitle: "利用規約 | Nipporia",
+    metadataTitle: "利用規約",
     metadataDescription: "Nipporiaのサービス利用規約についてご説明します。",
     pageTitle: "利用規約",
     sections: [
@@ -564,10 +562,13 @@ export const jaPageContent: LocalizedPageContent = {
         title: "第2条（サービス内容）",
         paragraphs: ["当社は以下のサービスを提供します："],
         listItems: [
-          "Webサイトの企画・デザイン・開発",
-          "SEO対策およびWebマーケティング支援",
-          "Webサイトの保守・運用サポート",
-          "Google広告運用代行",
+          "ゲームの企画・開発",
+          "AIの活用・開発（AIエージェント、業務の自動化、生成AIの組み込み）",
+          "Webサイト・Webアプリの企画・デザイン・開発",
+          "モバイルアプリの開発",
+          "デジタルマーケティング（SEO、広告運用、コンテンツ）",
+          "ドローン・ロボット向けソフトウェアの開発",
+          "保守・運用サポート",
           "その他付随するサービス",
         ],
       },
@@ -633,10 +634,10 @@ export const jaPageContent: LocalizedPageContent = {
       },
     ],
     establishedDate: "制定日：2025年1月1日",
-    updatedDate: "最終更新日：2025年2月1日",
+    updatedDate: "最終更新日：2026年12月1日",
   },
   commerceDisclosure: {
-    metadataTitle: "特定商取引法に基づく表記 | Nipporia",
+    metadataTitle: "特定商取引法に基づく表記",
     metadataDescription: "特定商取引法に基づく表記についてご説明します。",
     pageTitle: "特定商取引法に基づく表記",
     rows: [
@@ -657,6 +658,10 @@ export const jaPageContent: LocalizedPageContent = {
           "Basic: ¥250,000/月（税込）",
           "Growth: ¥350,000/月（税込）",
           "Enterprise: ¥500,000/月（税込）",
+          "【Website Care（LP向け保守プラン）】",
+          "US$199/月",
+          "【ゲーム・AI・ドローン・ロボットなどのソフトウェア開発】",
+          "内容に応じて個別にお見積りします（見積書に税込金額を記載）",
         ],
       },
       {
@@ -708,10 +713,11 @@ export const jaPageContent: LocalizedPageContent = {
           "Firefox（最新版）",
           "Microsoft Edge（最新版）",
         ],
+        linesAfter: ["アプリや機器向けのソフトウェアは、契約時に対応する環境を定めます。"],
       },
     ],
     establishedDate: "制定日：2025年1月1日",
-    updatedDate: "最終更新日：2025年2月1日",
+    updatedDate: "最終更新日：2026年12月1日",
   },
 };
 

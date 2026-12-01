@@ -267,6 +267,8 @@ export type DisclosureRow = {
   label: string;
   lines?: string[];
   listItems?: string[];
+  /** lines shown after the list */
+  linesAfter?: string[];
 };
 
 export type CommerceContent = {

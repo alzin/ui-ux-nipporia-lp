@@ -4,7 +4,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { TFormData } from "@/types/formData.type";
 
 const inputClass =
-  "w-full p-4 bg-gray-50 border border-gray-200 rounded-xl text-gray-800 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed";
+  "w-full border-2 border-ink bg-paper p-4 text-[16px] text-ink outline-none transition-shadow duration-200 focus:shadow-[6px_6px_0_#FFD21F] disabled:cursor-not-allowed disabled:opacity-50";
 
 type Props = {
   formData: TFormData;
@@ -27,7 +27,7 @@ export default function ContactFormFields({
   return (
     <>
       <div className="mb-4 md:mb-6">
-        <label htmlFor="company" className="block mb-2 text-gray-700 font-medium">
+        <label htmlFor="company" className="mb-2 block font-bold text-ink">
           {c.companyLabel}
         </label>
         <input
@@ -43,7 +43,7 @@ export default function ContactFormFields({
       </div>
 
       <div className="mb-4 md:mb-6">
-        <label htmlFor="name" className="block mb-2 text-gray-700 font-medium">
+        <label htmlFor="name" className="mb-2 block font-bold text-ink">
           {c.nameLabel}
         </label>
         <input
@@ -59,7 +59,7 @@ export default function ContactFormFields({
       </div>
 
       <div className="mb-6">
-        <label htmlFor="email" className="block mb-2 text-gray-700 font-medium">
+        <label htmlFor="email" className="mb-2 block font-bold text-ink">
           {c.emailLabel}
         </label>
         <input
@@ -75,7 +75,7 @@ export default function ContactFormFields({
       </div>
 
       <div className="mb-4 md:mb-6">
-        <label htmlFor="website" className="block mb-2 text-gray-700 font-medium">
+        <label htmlFor="website" className="mb-2 block font-bold text-ink">
           {c.websiteLabel}
         </label>
         <input
@@ -90,7 +90,7 @@ export default function ContactFormFields({
       </div>
 
       <div className="mb-4 md:mb-6">
-        <label htmlFor="message" className="block mb-2 text-gray-700 font-medium">
+        <label htmlFor="message" className="mb-2 block font-bold text-ink">
           {c.messageLabel}
         </label>
         <textarea
@@ -108,7 +108,7 @@ export default function ContactFormFields({
         type="submit"
         disabled={isSubmitting}
         onClick={onSubmitClick}
-        className="w-full py-4 bg-gradient-to-r from-purple-600 to-pink-500 text-white rounded-xl font-bold text-lg hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/30 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none"
+        className="w-full border-2 border-ink bg-ink py-4 text-lg font-bold text-paper transition-transform duration-200 hover:-translate-y-0.5 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isSubmitting ? c.submitting : c.submitButton}
       </button>

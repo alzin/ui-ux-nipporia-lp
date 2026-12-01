@@ -1,0 +1,213 @@
+[
+  {
+    "check": "style boot script inlined in head",
+    "pass": true
+  },
+  {
+    "check": "NOW section gone from /ja",
+    "pass": true
+  },
+  {
+    "check": "About and FAQ present",
+    "pass": true
+  },
+  {
+    "check": "canonical /ja/concept/map",
+    "pass": true,
+    "info": {
+      "canonical": "https://nipporia.com/ja",
+      "noindex": false
+    }
+  },
+  {
+    "check": "canonical /en/concept/seal",
+    "pass": true,
+    "info": {
+      "canonical": "https://nipporia.com/en",
+      "noindex": false
+    }
+  },
+  {
+    "check": "canonical /ja/services/web",
+    "pass": true,
+    "info": {
+      "canonical": "https://nipporia.com/ja/services/web",
+      "noindex": false
+    }
+  },
+  {
+    "check": "canonical /ar/privacy-policy",
+    "pass": true,
+    "info": {
+      "canonical": "https://nipporia.com/ar/privacy-policy",
+      "noindex": false
+    }
+  },
+  {
+    "check": "canonical /ja/blogs",
+    "pass": true,
+    "info": {
+      "canonical": "https://nipporia.com/ja/blogs",
+      "noindex": false
+    }
+  },
+  {
+    "check": "canonical /ja/website-care",
+    "pass": true,
+    "info": {
+      "canonical": "https://nipporia.com/en/website-care",
+      "noindex": false
+    }
+  },
+  {
+    "check": "/website-care.html redirects to /en/website-care",
+    "pass": true,
+    "info": {
+      "status": 307,
+      "location": "/en/website-care"
+    }
+  },
+  {
+    "check": "sitemap: website-care in, concept routes out",
+    "pass": true
+  },
+  {
+    "check": "switcher has an accessible name",
+    "pass": true
+  },
+  {
+    "check": "switcher options",
+    "pass": true,
+    "info": [
+      "粒",
+      "地図",
+      "判子"
+    ]
+  },
+  {
+    "check": "current style marked",
+    "pass": true
+  },
+  {
+    "check": "keyboard Enter switches to map",
+    "pass": true
+  },
+  {
+    "check": "choice stored",
+    "pass": true
+  },
+  {
+    "redirectMs": 2375
+  },
+  {
+    "check": "bare /ja goes to remembered style, keeps hash",
+    "pass": true,
+    "info": "http://localhost:3104/ja/concept/map#works"
+  },
+  {
+    "check": "header home link follows remembered style",
+    "pass": true,
+    "info": "/ja/concept/map"
+  },
+  {
+    "check": "footer switcher on other pages",
+    "pass": true
+  },
+  {
+    "check": "footer marks remembered style",
+    "pass": true
+  },
+  {
+    "check": "footer anchors use remembered style",
+    "pass": true,
+    "info": "/ja/concept/map#works"
+  },
+  {
+    "check": "choosing 粒 clears the choice",
+    "pass": true
+  },
+  {
+    "check": "bare /ja stays on A after clearing",
+    "pass": true,
+    "info": "http://localhost:3104/ja"
+  },
+  {
+    "check": "floating switcher hidden and inert further down",
+    "pass": true
+  },
+  {
+    "check": "floating switcher back at the top",
+    "pass": true
+  },
+  {
+    "check": "FAQ opens with Enter",
+    "pass": true
+  },
+  {
+    "check": "FAQ closes with Space",
+    "pass": true
+  },
+  {
+    "check": "FAQ has 6 questions",
+    "pass": true,
+    "info": 6
+  },
+  {
+    "check": "switcher works with storage blocked (phone)",
+    "pass": true,
+    "info": []
+  },
+  {
+    "check": "toggle works on /ja/blogs",
+    "pass": true,
+    "info": {
+      "has": true,
+      "mode": "still"
+    }
+  },
+  {
+    "check": "toggle works on /ja/blogs/development-inquiry-estimate-checklist",
+    "pass": true,
+    "info": {
+      "has": true,
+      "mode": "still"
+    }
+  },
+  {
+    "check": "toggle works on /ja/privacy-policy",
+    "pass": true,
+    "info": {
+      "has": true,
+      "mode": "still"
+    }
+  },
+  {
+    "check": "toggle works on /ja/website-care",
+    "pass": true,
+    "info": {
+      "has": true,
+      "mode": "still"
+    }
+  },
+  {
+    "check": "toggle works on /ja/business-overview",
+    "pass": true,
+    "info": {
+      "has": true,
+      "mode": "still"
+    }
+  },
+  {
+    "check": "toggle works on /ja/nope-404",
+    "pass": true,
+    "info": {
+      "has": true,
+      "mode": "still"
+    }
+  },
+  {
+    "check": "no page errors in function checks",
+    "pass": true,
+    "info": []
+  }
+]

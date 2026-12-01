@@ -10,9 +10,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#8B5CF6',
-        'primary-dark': '#7C3AED',
-        secondary: '#06B6D4',
+        /* legacy keys, retuned to the new palette so nothing renders purple/cyan */
+        primary: '#121212',
+        'primary-dark': '#000000',
+        secondary: '#5C5850',
         dark: '#1a1a2e',
         'dark-lighter': '#16213e',
         gray: '#94a3b8',
@@ -24,8 +25,20 @@ export default {
         peach: '#FFECD2',
         coral: '#FF6B6B',
         mint: '#4ECDC4',
-        lavender: '#E8D5F2',
+        lavender: '#E8E3D7',
         gold: '#FFD93D',
+        /* Motion redesign tokens */
+        paper: '#F4F1EA',
+        'paper-2': '#E8E3D7',
+        ink: '#121212',
+        'ink-2': '#24221F',
+        nano: '#FFD21F',
+        mute: '#5C5850',
+        'mute-dark': '#A8A398',
+      },
+      fontFamily: {
+        zen: ['var(--font-zen)', 'var(--font-noto-sans-jp)', 'sans-serif'],
+        unb: ['var(--font-unbounded)', 'var(--font-noto-sans-jp)', 'sans-serif'],
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
@@ -64,8 +77,8 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         ctaPulse: {
-          '0%, 100%': { boxShadow: '0 10px 30px rgba(139,92,246,0.3)' },
-          '50%': { boxShadow: '0 15px 40px rgba(139,92,246,0.5)' },
+          '0%, 100%': { boxShadow: '0 10px 30px rgba(18,18,18,0.25)' },
+          '50%': { boxShadow: '0 15px 40px rgba(18,18,18,0.4)' },
         },
         iconShake: {
           '0%, 90%, 100%': { transform: 'rotate(0deg)' },
@@ -111,8 +124,8 @@ export default {
           '50%': { width: "150px" }
         },
         titleGlow: {
-          '0%, 100%': { textShadow: '0 0 20px rgba(139, 92, 246, 0.3);' },
-          '50%': { textShadow: '0 0 40px rgba(139, 92, 246, 0.5);' },
+          '0%, 100%': { textShadow: '0 0 20px rgba(255, 210, 31, 0.3);' },
+          '50%': { textShadow: '0 0 40px rgba(255, 210, 31, 0.5);' },
         },
         problemPulse: {
           '0%, 100%': { opacity: '0' },

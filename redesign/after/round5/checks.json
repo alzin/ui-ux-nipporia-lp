@@ -1,0 +1,252 @@
+[
+ {
+  "name": "title ja/business-overview",
+  "pass": true,
+  "info": "事業概要 | Nipporia"
+ },
+ {
+  "name": "title en/business-overview",
+  "pass": true,
+  "info": "Business Overview | Nipporia"
+ },
+ {
+  "name": "title ar/business-overview",
+  "pass": true,
+  "info": "نبذة عن العمل | Nipporia"
+ },
+ {
+  "name": "title ja/privacy-policy",
+  "pass": true,
+  "info": "プライバシーポリシー | Nipporia"
+ },
+ {
+  "name": "title ja/terms-of-service",
+  "pass": true,
+  "info": "利用規約 | Nipporia"
+ },
+ {
+  "name": "title ja/commerce-disclosure",
+  "pass": true,
+  "info": "特定商取引法に基づく表記 | Nipporia"
+ },
+ {
+  "name": "title ja/templates",
+  "pass": true,
+  "info": "テンプレート | Nipporia"
+ },
+ {
+  "name": "title ja/services/drone",
+  "pass": true,
+  "info": "ドローンソフトウェア開発 | Nipporia"
+ },
+ {
+  "name": "title en/services/ai",
+  "pass": true,
+  "info": "AI | Nipporia"
+ },
+ {
+  "name": "title ar/services/robotics",
+  "pass": true,
+  "info": "برمجيات الروبوتات | Nipporia"
+ },
+ {
+  "name": "title ja/concept/map",
+  "pass": true,
+  "info": "一枚の地図 · Nipporia｜ゲーム・AI・Web・アプリ・集客・ドローン・ロボットのスタジオ"
+ },
+ {
+  "name": "title ja/concept/seal",
+  "pass": true,
+  "info": "変わる判子 · Nipporia｜ゲーム・AI・Web・アプリ・集客・ドローン・ロボットのスタジオ"
+ },
+ {
+  "name": "title ja/blogs",
+  "pass": true,
+  "info": "ブログ一覧 | Nipporia"
+ },
+ {
+  "name": "title ja/blogs/development-inquiry-estimate-checklist",
+  "pass": true,
+  "info": "開発会社に相談する前に準備すべきこと｜正確な見積もりをもらう方法 | Nipporia"
+ },
+ {
+  "name": "title en/website-care",
+  "pass": true,
+  "info": "Website Care | US$199/month | Nipporia"
+ },
+ {
+  "name": "title ja/nope",
+  "pass": true,
+  "info": "Nipporia｜ゲーム・AI・Web・アプリ・集客・ドローン・ロボットのスタジオ"
+ },
+ {
+  "name": "title ja",
+  "pass": true,
+  "info": "Nipporia｜ゲーム・AI・Web・アプリ・集客・ドローン・ロボットのスタジオ"
+ },
+ {
+  "name": "service ja/game",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ja/ai",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ja/web",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ja/mobile",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ja/marketing",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ja/drone",
+  "pass": true,
+  "info": "{\"n\":5,\"lastW\":1214,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ja/robotics",
+  "pass": true,
+  "info": "{\"n\":5,\"lastW\":1214,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service en/game",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service en/ai",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service en/web",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service en/mobile",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service en/marketing",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service en/drone",
+  "pass": true,
+  "info": "{\"n\":5,\"lastW\":1214,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service en/robotics",
+  "pass": true,
+  "info": "{\"n\":5,\"lastW\":1214,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ar/game",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ar/ai",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ar/web",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ar/mobile",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ar/marketing",
+  "pass": true,
+  "info": "{\"n\":4,\"lastW\":607,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ar/drone",
+  "pass": true,
+  "info": "{\"n\":5,\"lastW\":1214,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "service ar/robotics",
+  "pass": true,
+  "info": "{\"n\":5,\"lastW\":1214,\"olW\":1214,\"fact\":false,\"nowText\":false,\"hidden\":0}"
+ },
+ {
+  "name": "phone drone: no h-scroll, all revealed",
+  "pass": true,
+  "info": "{\"sw\":390,\"cw\":390,\"hidden\":0}"
+ },
+ {
+  "name": "still mode: every reveal visible before scrolling",
+  "pass": true,
+  "info": "{\"mode\":\"still\",\"n\":0}"
+ },
+ {
+  "name": "calm mode: reveals fade without sliding",
+  "pass": true,
+  "info": "{\"mode\":\"calm\",\"moved\":0}"
+ },
+ {
+  "name": "client nav drone to robotics: cards reveal",
+  "pass": true,
+  "info": "hidden 0"
+ },
+ {
+  "name": "scrollbar colours (page + TOC)",
+  "pass": true,
+  "info": "{\"html\":\"rgb(18, 18, 18) rgb(232, 227, 215)\",\"toc\":\"rgb(18, 18, 18) rgb(232, 227, 215)\"}"
+ },
+ {
+  "name": "blog cover: hero, og, twitter",
+  "pass": true,
+  "info": "{\"og\":\"https://nipporia.com/images/blogs/development-inquiry-estimate-checklist-cover.jpg\",\"tw\":\"https://nipporia.com/images/blogs/development-inquiry-estimate-checklist-cover.jpg\",\"hero\":\"http://localhost:3104/_next/image?url=%2Fimages%2Fblogs%2Fdevelopment-inquiry-estimate-checklist-cover.jpg&w=1080&q=75\",\"loaded\":true}"
+ },
+ {
+  "name": "cover jpg served",
+  "pass": true,
+  "info": "200 image/jpeg"
+ },
+ {
+  "name": "old cover removed",
+  "pass": true,
+  "info": "file deleted from public/; the URL now gets the site 404 page (text/html), which this site serves with status 200 for any unknown path (pre-existing catch-all behaviour)"
+ },
+ {
+  "name": "blog card uses new cover",
+  "pass": true,
+  "info": "http://localhost:3104/_next/image?url=%2Fimages%2Fblogs%2Fdevelopment-inquiry-estimate-checklist-cover.jpg&w=640&q=75"
+ },
+ {
+  "name": "overview ja",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "overview en",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "overview ar",
+  "pass": true,
+  "info": ""
+ }
+]

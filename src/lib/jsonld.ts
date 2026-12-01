@@ -16,7 +16,7 @@ export function buildOrganizationSchema() {
     url: baseUrl,
     logo: {
       "@type": "ImageObject",
-      url: `${baseUrl}/images/logo.webp`,
+      url: `${baseUrl}/brand/nipporia-seal-512.png`,
     },
     contactPoint: {
       "@type": "ContactPoint",
@@ -164,7 +164,7 @@ export function buildArticleSchema({
       ? images[0].startsWith("http")
         ? images[0]
         : `${baseUrl}${images[0]}`
-      : `${baseUrl}/images/og-image.jpg`;
+      : `${baseUrl}/brand/og-image.jpg`;
 
   return {
     "@context": "https://schema.org",
@@ -190,7 +190,7 @@ export function buildArticleSchema({
       name: "Nipporia",
       logo: {
         "@type": "ImageObject",
-        url: `${baseUrl}/images/logo.webp`,
+        url: `${baseUrl}/brand/nipporia-seal-512.png`,
       },
     },
     isPartOf: {

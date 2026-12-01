@@ -1,4 +1,4 @@
-import { Noto_Sans_JP, Noto_Sans_Arabic, JetBrains_Mono } from "next/font/google";
+import { Noto_Sans_JP, Noto_Sans_Arabic, JetBrains_Mono, Zen_Kaku_Gothic_New, Unbounded } from "next/font/google";
 
 export const notoSansJP = Noto_Sans_JP({
   subsets: ["latin"],
@@ -38,3 +38,21 @@ export function resolveFontConfig(rtl: boolean): {
       fontFamily: 'var(--font-noto-sans-jp), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     };
 }
+
+/* ── Motion redesign: display faces (OFL) ── */
+
+export const zenKaku = Zen_Kaku_Gothic_New({
+  subsets: ["latin"],
+  weight: ["400", "700", "900"],
+  display: "swap",
+  variable: "--font-zen",
+  preload: false,
+});
+
+export const unbounded = Unbounded({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  display: "swap",
+  variable: "--font-unbounded",
+  preload: true,
+});

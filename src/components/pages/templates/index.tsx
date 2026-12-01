@@ -1,6 +1,9 @@
 "use client";
+import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageContext";
-import SectionTitle from "@/components/common/components/SectionTitle";
+import { useMotionCopy } from "@/i18n/motion/useMotionCopy";
+import { useReveal } from "@/lib/motion/useReveal";
+import { Eyebrow } from "@/components/motion/sections/Sections";
 import TemplateCard, { type TemplateItem } from "./components/TemplateCard";
 
 /** Static config per template (not translated) */
@@ -20,8 +23,9 @@ const templateMeta = [
 ];
 
 export default function TemplatesPage() {
-  const { t, lang } = useLanguage();
-  const isRTL = lang === "ar";
+  useReveal();
+  const { t } = useLanguage();
+  const { c, localizePath, rtl } = useMotionCopy();
 
   // Merge translated content with static config
   const templates: TemplateItem[] = t.templatesPage.items.map((item, i) => ({
@@ -30,55 +34,39 @@ export default function TemplatesPage() {
   }));
 
   return (
-    <section
-      className="py-24 pt-32 bg-gradient-to-br from-cream via-white to-lavender/30 relative overflow-hidden min-h-screen"
-      id="templates"
-    >
-      {/* Decorative shapes — same as homepage sections */}
-      <div
-        className={`absolute top-40 w-72 h-72 bg-purple-200/30 rounded-full blur-3xl ${isRTL ? "right-10" : "left-10"
-          }`}
-      />
-      <div
-        className={`absolute bottom-40 w-80 h-80 bg-cyan-200/30 rounded-full blur-3xl ${isRTL ? "left-10" : "right-10"
-          }`}
-      />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-100/20 rounded-full blur-[120px]" />
-
-      <div className="max-w-[1200px] mx-auto px-8 relative z-10">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <SectionTitle title={t.templatesPage.title} />
-
-          <p className="max-w-2xl mx-auto text-base md:text-lg text-gray-500 leading-relaxed mt-4">
-            {t.templatesPage.subtitle}
-          </p>
-
-          {/* Template count badge */}
-          <div className="flex items-center justify-center mt-6">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200/50">
-              <span className="w-2 h-2 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 animate-pulse" />
-              <span className="text-xs font-semibold text-purple-600 tracking-wider">
-                {templates.length} Templates
-              </span>
-            </span>
+    <>
+      {/* header band */}
+      <section className="bg-ink text-paper">
+        <div className="mx-auto max-w-[1280px] px-5 pb-16 pt-10 md:px-8 md:pb-24 md:pt-14">
+          <Link href={localizePath("/")} className="np-link inline-flex items-center gap-2 py-2 text-sm text-mute-dark hover:text-paper">
+            <span aria-hidden="true">{rtl ? "→" : "←"}</span>
+            {c.nav.home}
+          </Link>
+          <div className="mt-8">
+            <Eyebrow dark>{templates.length} Templates</Eyebrow>
           </div>
+          <h1 className="mt-6 font-zen text-[clamp(2rem,5vw,3.8rem)] font-black leading-tight">{t.templatesPage.title}</h1>
+          <p className="mt-6 max-w-2xl text-[16px] leading-[1.9] text-paper/85">{t.templatesPage.subtitle}</p>
         </div>
+      </section>
 
-        {/* Templates grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {templates.map((template) => (
-            <TemplateCard key={template.liveUrl} template={template} />
-          ))}
-        </div>
+      <section id="templates" className="bg-paper">
+        <div className="mx-auto max-w-[1280px] px-5 py-16 md:px-8 md:py-24">
+          <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {templates.map((template) => (
+              <li key={template.liveUrl} className="np-reveal min-w-0">
+                <TemplateCard template={template} />
+              </li>
+            ))}
+          </ul>
 
-        {/* Bottom note */}
-        <div className="text-center mt-16">
-          <p className="text-gray-400 text-sm">
+          {/* Bottom note */}
+          <p className="mt-12 flex items-center gap-3 text-sm text-mute">
+            <span aria-hidden="true" className="inline-block h-2 w-2 bg-ink" />
             More templates coming soon...
           </p>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

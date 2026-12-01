@@ -3,6 +3,7 @@ import { baseUrl } from '@/utils/baseUrl';
 import { getAllBlogSlugs } from '@/utils/getBlog';
 import { SUPPORTED_LANGUAGES } from '@/i18n/languageConfig';
 import { localizePath } from '@/i18n/localizedPath';
+import { FIELD_IDS } from '@/i18n/motion/types';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const blogsData = getAllBlogSlugs();
@@ -11,9 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const staticPaths = [
         { path: '/', changeFrequency: 'daily' as const, priority: 1.0 },
         { path: '/blogs', changeFrequency: 'daily' as const, priority: 0.8 },
+        ...FIELD_IDS.map((f) => ({ path: `/services/${f}`, changeFrequency: 'monthly' as const, priority: 0.8 })),
         { path: '/privacy-policy', changeFrequency: 'monthly' as const, priority: 0.4 },
         { path: '/terms-of-service', changeFrequency: 'monthly' as const, priority: 0.4 },
         { path: '/commerce-disclosure', changeFrequency: 'monthly' as const, priority: 0.4 },
+        { path: '/business-overview', changeFrequency: 'monthly' as const, priority: 0.5 },
     ];
 
     const localizedStaticUrls: MetadataRoute.Sitemap = SUPPORTED_LANGUAGES.flatMap((lang) =>
@@ -34,8 +37,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         }))
     );
 
+    // Website Care is one English page (canonical /en/website-care). The B and C
+    // home styles point their canonical at the home page, so they are not listed.
+    const careUrl: MetadataRoute.Sitemap = [
+        { url: `${baseUrl}/en/website-care`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    ];
+
     return [
         ...localizedStaticUrls,
+        ...careUrl,
         ...localizedBlogUrls,
     ];
 }

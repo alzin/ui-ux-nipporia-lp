@@ -25,6 +25,16 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
+  async redirects() {
+    return [
+      {
+        // the old static Website Care page now lives in the app, in the site design
+        source: "/website-care.html",
+        destination: "/en/website-care",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     if (process.env.NODE_ENV !== "production") return [];
     return [

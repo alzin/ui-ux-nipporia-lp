@@ -48,7 +48,7 @@ export const DocxViewer: React.FC<DocxViewerProps> = ({
           onClick={goPrev}
           disabled={pageIndex === 0}
           aria-label="Previous page"
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-white/80 hover:bg-white text-purple-700 shadow-md transition disabled:opacity-0 disabled:pointer-events-none -translate-x-1/2 md:-translate-x-1/2"
+          className="absolute start-0 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center border-2 border-ink bg-paper text-ink transition-colors hover:bg-nano disabled:pointer-events-none disabled:opacity-0 md:h-12 md:w-12"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -61,6 +61,7 @@ export const DocxViewer: React.FC<DocxViewerProps> = ({
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
+            className="rtl:rotate-180"
           >
             <polyline points="15 18 9 12 15 6" />
           </svg>
@@ -72,7 +73,7 @@ export const DocxViewer: React.FC<DocxViewerProps> = ({
           onClick={goNext}
           disabled={pageIndex === pages.length - 1}
           aria-label="Next page"
-          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-white/80 hover:bg-white text-purple-700 shadow-md transition disabled:opacity-0 disabled:pointer-events-none translate-x-1/2 md:translate-x-1/2"
+          className="absolute end-0 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center border-2 border-ink bg-paper text-ink transition-colors hover:bg-nano disabled:pointer-events-none disabled:opacity-0 md:h-12 md:w-12"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -85,6 +86,7 @@ export const DocxViewer: React.FC<DocxViewerProps> = ({
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
+            className="rtl:rotate-180"
           >
             <polyline points="9 18 15 12 9 6" />
           </svg>
@@ -93,7 +95,7 @@ export const DocxViewer: React.FC<DocxViewerProps> = ({
         {/* Page image */}
         <div className="relative select-none">
           <div className="flex items-start justify-center">
-            <div className="relative bg-white rounded-sm">
+            <div className="relative border-2 border-ink bg-white">
               <Image
                 src={pages[pageIndex]}
                 alt={`${title} - ${pageLabel} ${pageIndex + 1}`}
@@ -106,7 +108,7 @@ export const DocxViewer: React.FC<DocxViewerProps> = ({
               />
               {/* Lock overlay for pages beyond free preview */}
               {isLocked && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/60 backdrop-blur-sm rounded-sm">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-paper/70">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="48"
@@ -117,7 +119,7 @@ export const DocxViewer: React.FC<DocxViewerProps> = ({
                     strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="text-purple-600"
+                    className="text-ink"
                     aria-hidden="true"
                   >
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -138,19 +140,19 @@ export const DocxViewer: React.FC<DocxViewerProps> = ({
       </div>
 
       {/* Page dots */}
-      <div className="flex items-center gap-1.5 justify-center mt-4">
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-1">
         {pages.map((_, i) => (
           <button
             key={i}
             type="button"
             onClick={() => setPageIndex(i)}
             aria-label={`${pageLabel} ${i + 1}`}
-            className={`w-2.5 h-2.5 rounded-full transition ${
+            className={`relative h-6 w-6 before:absolute before:border before:content-[''] before:transition-colors ${
               i === pageIndex
-                ? "bg-gradient-to-r from-purple-600 to-cyan-500 scale-125"
+                ? "before:inset-[5px] before:border-ink before:bg-nano"
                 : i >= FREE_PAGES
-                  ? "bg-gray-300 hover:bg-gray-400"
-                  : "bg-purple-200 hover:bg-purple-300"
+                  ? "before:inset-[7px] before:border-mute before:bg-paper-2 hover:before:bg-mute"
+                  : "before:inset-[7px] before:border-ink before:bg-paper hover:before:bg-ink"
             }`}
           />
         ))}
