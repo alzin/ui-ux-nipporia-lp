@@ -49,6 +49,11 @@ What the owner asked for after checking round 4 (`f05876d`), and what changed:
 - **事業概要:** the intro and 事業内容 now describe the seven fields (game, AI, web, mobile apps, digital marketing, drone software, robot software) in ja, en and ar. The name, founding date (2024年4月), representative and address are unchanged. The site-wide default title, description, OG text and keywords were updated to the same seven fields.
 - **Doubled titles** (「事業概要 | Nipporia | Nipporia」): the layout template already adds ` | Nipporia`, but several page titles carried it too (business overview, privacy, terms, commerce, templates, and the service pages). The suffix is gone from those strings; the concept pages use an absolute title. Every page now has `Nipporia` once in its title.
 - The changed Japanese went through /humanizer-ja; nothing needed rewriting.
+- **Legal text (owner-approved wording, applied verbatim in ja and translated faithfully in en/ar):**
+  - 特定商取引法 → サービス提供価格: every existing line stays; added 【Website Care（LP向け保守プラン）】 US$199/月 (matches the Website Care page, $199 USD / month) and 【ゲーム・AI・ドローン・ロボットなどのソフトウェア開発】 内容に応じて個別にお見積りします（見積書に税込金額を記載）.
+  - 特定商取引法 → 動作環境: the browser list stays; added 「アプリや機器向けのソフトウェアは、契約時に対応する環境を定めます。」 below it (a new optional `linesAfter` field on the row, rendered by `CommerceTable`).
+  - 利用規約 第2条: the list now has the seven fields plus 保守・運用サポート and その他付随するサービス.
+  - 最終更新日 on both pages: 2026年12月1日 (§8 #16). Nothing else in the legal text changed, and the privacy policy is untouched.
 
 **Checks** (`redesign/after/round5/checks.json`, 50/50): titles on 17 pages; all 21 service pages (no figure, odd grid spans, every card revealed after scrolling, no page errors); phone without sideways scroll; still and calm modes; client navigation between service pages; scrollbar colours on the page and the TOC; the cover in hero, card, og:image and twitter:image; the old cover gone; the overview copy in ja/en/ar. Screenshots are in `redesign/after/round5/`.
 
@@ -440,7 +445,8 @@ Uses a pattern pack from designmark (XECIN Inc.), CC BY 4.0.
 13. **Hadis:** please confirm the client is happy to have a screenshot shown, and that "website" is the right description of Nipporia's role.
 14. **Kanji Dash naming:** the live site says "Kanji Dash", and so does our copy.
 15. **"相談は無料":** kept from the live site. Remove it if it no longer applies.
-16. **Legal pages** (privacy, terms, commercial disclosure) were restyled only; their wording was not rewritten for the new services.
+16. **Legal pages.** The privacy policy was restyled only. The 特定商取引法 page and the terms of service got the owner-approved wording in round 5 (§0c): the Website Care and software-development price blocks, one line under 動作環境, and the new 第2条 list. Payment timing, refunds and cancellation, prohibited acts, IP, jurisdiction and 制定日 are unchanged.
+    - **最終更新日 is set to 2026年12月1日** on both pages (ja/en/ar). If the site launches later, change it to the actual launch date: `updatedDate` under `termsOfService` and `commerceDisclosure` in `src/i18n/translations/{ja,en,ar}.ts`.
 17. **ChatGPT district images (round 1):** check they are acceptable to publish. The arcade's pixel creature is an original prompt, but please look at it yourself.
 18. **Analytics from test visits.** The site's Google Tag Manager runs on every page, including localhost, so the test browsers in rounds 1 to 3 sent page views to Clarity, Google Analytics and the Google Ads tag (which sends a request marked `en=conversion` on page load). From round 4 on, the test scripts block those hosts. You may want to filter localhost traffic in those tools, and check whether that Ads conversion should really fire on every page view.
 19. **Old home components** (`src/components/pages/home/**`, `common/sections/Header|Footer`, FloatingSocial, StickyCTA) are no longer imported by any page and still carry the old purple in their own class names and SVG icons; nothing on screen uses them (round 5 scan). They can be deleted in a clean-up.

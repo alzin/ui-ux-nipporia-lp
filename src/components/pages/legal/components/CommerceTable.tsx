@@ -38,6 +38,12 @@ export function CommerceTable({ rows, rtl }: CommerceTableProps) {
                   ))}
                 </ul>
               ) : null}
+
+              {row.linesAfter?.map((line, lineIndex) => (
+                <p key={`${row.label}-after-${lineIndex}`} className={lineIndex === 0 ? "mt-3" : "mt-2"}>
+                  {line}
+                </p>
+              ))}
             </td>
           </tr>
         ))}
