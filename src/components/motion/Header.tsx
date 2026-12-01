@@ -8,21 +8,24 @@ import { useMotionCopy } from "@/i18n/motion/useMotionCopy";
 import { languageOptions } from "@/content/header/languageOptions";
 import { Wordmark } from "./Brand";
 import { MotionToggle } from "./MotionToggle";
+import { StyleSwitcher } from "./StyleSwitcher";
+import { useHomePath } from "@/lib/motion/stylePref";
 
 export default function Header() {
   const { c, localizePath, lang } = useMotionCopy();
   const { setLang } = useLanguage();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const home = useHomePath();
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // anchors point at the current concept page when on one, else the home page
-  const base = /\/concept\/(map|seal)/.test(pathname ?? "") ? pathname!.replace(/^\/(ja|en|ar)/, "") : "/";
+  // anchors point at the current style page when on one, else the home page in the remembered style
+  const base = /\/concept\/(map|seal)/.test(pathname ?? "") ? pathname!.replace(/^\/(ja|en|ar)/, "") : home;
   const links = [
     { href: localizePath(`${base}#fields`), label: c.nav.fields },
     { href: localizePath(`${base}#works`), label: c.nav.works },
-    { href: localizePath(`${base}#now`), label: c.nav.now },
+    { href: localizePath(`${base}#about`), label: c.nav.about },
     { href: localizePath("/blogs"), label: c.footer.blog },
   ];
 
@@ -35,7 +38,7 @@ export default function Header() {
         {c.nav.skip}
       </a>
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 md:px-8">
-        <Link href={localizePath("/")} aria-label={c.nav.home} className="flex h-11 items-center">
+        <Link href={localizePath(home)} aria-label={c.nav.home} className="flex h-11 items-center">
           <Wordmark tone="onDark" className="h-[22px] w-auto md:h-6" title="Nipporia" />
         </Link>
 
@@ -108,9 +111,12 @@ export default function Header() {
             </button>
           ))}
         </div>
+        <div className="mt-6">
+          <StyleSwitcher variant="inline" />
+        </div>
         <Link
           href={localizePath(`${base}#contact`)}
-          className="mt-4 flex h-12 items-center justify-center bg-nano font-bold text-ink"
+          className="mt-6 flex h-12 items-center justify-center bg-nano font-bold text-ink"
         >
           {c.nav.cta}
         </Link>

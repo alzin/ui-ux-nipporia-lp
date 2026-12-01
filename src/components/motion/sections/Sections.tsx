@@ -176,44 +176,6 @@ export function Works() {
   );
 }
 
-/* ── Now (sourced facts) ─────────────────────────────── */
-
-export function Now() {
-  const { c } = useMotionCopy();
-  return (
-    <section id="now" aria-labelledby="now-title" className="scroll-mt-16 border-t-2 border-ink bg-paper-2">
-      <div className="mx-auto max-w-[1280px] px-5 py-24 md:px-8 md:py-32">
-        <Eyebrow>{c.now.label}</Eyebrow>
-        <h2 id="now-title" className="mt-4 font-zen text-[clamp(2rem,5vw,3.6rem)] font-black leading-tight">
-          {c.now.title}
-        </h2>
-        <p className="mt-4 max-w-2xl text-[16px] leading-[1.9] text-mute">{c.now.lead}</p>
-        <ul className="mt-14 grid gap-px border-2 border-ink bg-ink md:grid-cols-2 lg:grid-cols-3">
-          {c.now.items.map((f) => (
-            <li key={f.field} className="np-reveal flex flex-col bg-paper p-6 md:p-8">
-              <div className="flex items-center gap-2 text-sm text-mute">
-                <FieldGlyph field={f.field} className="h-5 w-5 text-ink" />
-                {c.stage.stations.find((s) => s.id === f.field)?.name}
-              </div>
-              <p className="mt-5 font-zen text-[clamp(2rem,4vw,2.8rem)] font-black leading-none">{f.figure}</p>
-              <p className="mt-3 text-[14px] font-bold leading-relaxed">{f.note}</p>
-              <p className="mt-4 flex-1 text-[15px] leading-[1.85]">{f.text}</p>
-              <p className="mt-6 text-[13px] text-mute">
-                {c.now.sourceLabel}:{" "}
-                <a href={f.url} target="_blank" rel="noopener noreferrer" className="underline decoration-1 underline-offset-4 hover:text-ink">
-                  {f.source}
-                </a>{" "}
-                ({f.date})
-              </p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-[13px] text-mute">{c.now.note}</p>
-      </div>
-    </section>
-  );
-}
-
 /* ── Process ──────────────────────────────────────────── */
 
 export function Process() {

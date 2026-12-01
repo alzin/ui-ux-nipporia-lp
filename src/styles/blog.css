@@ -1,222 +1,310 @@
-:root {
-  --primary-gradient: linear-gradient(135deg, #8B5CF6 0%, #06B6D4 100%);
-  --secondary-gradient: linear-gradient(135deg, #EC4899 0%, #F43F5E 100%);
-  --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  --card-bg: rgba(255, 255, 255, 0.9);
-  --text-primary: #1f2937;
-  --text-secondary: #6b7280;
-  --text-accent: #8B5CF6;
-  --border-color: rgba(139, 92, 246, 0.2);
+/*
+ * Blog article prose — paper & ink.
+ * Scoped to .article-prose (the rendered Markdown) so the components placed
+ * inside <article> (e.g. RequirementsSheet) keep their own Tailwind styles.
+ */
+
+.article-prose {
+  --bp-ink: #121212;
+  --bp-paper: #F4F1EA;
+  --bp-paper-2: #E8E3D7;
+  --bp-nano: #FFD21F;
+  --bp-mute: #5C5850;
+  --bp-display: var(--font-zen), var(--font-noto-sans-jp), sans-serif;
+  --bp-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  max-width: 40em;
+  font-size: 17px;
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  color: var(--bp-ink);
+  overflow-wrap: break-word;
+  text-align: start;
 }
 
-.container {
-  font-family: "Noto Sans JP", sans-serif;
-  line-height: 1.7;
-  color: var(--text-primary);
+/* vertical rhythm */
+.article-prose > * {
+  margin-block: 0 1.5em;
+}
+.article-prose > :last-child {
+  margin-block-end: 0;
 }
 
-.reading-time {
-  background: var(--accent-gradient);
-  color: white;
-  padding: 8px 16px;
-  border-radius: 20px;
-  display: inline-block;
-  font-size: 0.9rem;
-  margin-bottom: 2rem;
-  backdrop-filter: blur(10px);
+/* ── headings ─────────────────────────────── */
+.article-prose h2,
+.article-prose h3,
+.article-prose h4 {
+  font-family: var(--bp-display);
+  color: var(--bp-ink);
+  letter-spacing: 0.01em;
+  scroll-margin-top: 6rem;
 }
 
-.article h1 {
-  background: var(--primary-gradient);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-size: clamp(2rem, 4vw, 3rem);
+.article-prose h2 {
+  margin-block: 3.2em 1em;
+  padding-block-start: 1.1em;
+  border-block-start: 2px solid var(--bp-ink);
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.85rem);
   font-weight: 900;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
-  text-align: center;
+  line-height: 1.45;
+}
+.article-prose h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-inline-end: 0.55em;
+  vertical-align: 0.18em;
+  background: var(--bp-nano);
+  box-shadow: 0 0 0 1px var(--bp-ink);
 }
 
-.article h2 {
-  font-size: 2rem;
+.article-prose h3 {
+  margin-block: 2.4em 0.8em;
+  padding-inline-start: 0.75em;
+  border-inline-start: 4px solid var(--bp-nano);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.35rem);
   font-weight: 700;
-  margin: 3rem 0 1.5rem 0;
-  padding-left: 20px;
-  border-left: 4px solid;
-  border-image: var(--primary-gradient) 1;
-  color: var(--text-primary);
+  line-height: 1.55;
 }
 
-.article h3 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin: 2rem 0 1rem 0;
-  color: var(--text-accent);
+.article-prose h4 {
+  margin-block: 2em 0.6em;
+  font-size: 1.05em;
+  font-weight: 700;
+  line-height: 1.6;
 }
 
-.trend-highlight {
-  background: var(--primary-gradient);
-  color: white;
-  padding: 1rem 1.5rem;
-  border-radius: 12px;
-  margin: 1rem 0;
+.article-prose > :first-child {
+  margin-block-start: 0;
+}
+
+/* a horizontal rule already separates sections, so the h2 after it drops its own rule */
+.article-prose hr {
+  height: 0;
+  margin-block: 3.2em 1.3em;
+  border: 0;
+  border-block-start: 2px solid var(--bp-ink);
+}
+.article-prose hr + h2 {
+  margin-block-start: 0;
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+/* ── inline ───────────────────────────────── */
+.article-prose strong,
+.article-prose b {
+  font-weight: 700;
+}
+.article-prose :is(p, li, td, blockquote) strong {
+  background: linear-gradient(transparent 62%, rgba(255, 210, 31, 0.6) 62%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.article-prose em {
+  font-style: normal;
+  font-weight: 700;
+}
+.article-prose mark {
+  background: var(--bp-nano);
+  color: var(--bp-ink);
+  padding-inline: 0.15em;
+}
+
+.article-prose a {
+  color: var(--bp-ink);
   font-weight: 500;
-}
-
-.stats-box {
-  background: var(--secondary-gradient);
-  color: white;
-  padding: 1rem 1.5rem;
-  border-radius: 12px;
-  margin: 1rem 0;
-  font-weight: 500;
-}
-
-.warning-box {
-  background: rgba(251, 191, 36, 0.1);
-  border: 1px solid rgba(251, 191, 36, 0.3);
-  color: #d97706;
-  padding: 1rem 1.5rem;
-  border-radius: 12px;
-  margin: 1rem 0;
-}
-
-.article pre {
-  background: #1f2937;
-  border-radius: 12px;
-  padding: 1.5rem;
-  overflow-x: auto;
-  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
-  font-size: 0.9rem;
-  border: 1px solid var(--border-color);
-}
-
-.article code {
-  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
-  background: rgba(139, 92, 246, 0.1);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.9em;
-  color: var(--text-accent);
-}
-
-.article table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 2rem 0;
-  background: var(--card-bg);
-  border-radius: 12px;
-  overflow: hidden;
-  backdrop-filter: blur(20px);
-}
-
-.article th,
-.article td {
-  padding: 12px 16px;
-  text-align: left;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.article th {
-  background: var(--primary-gradient);
-  color: white;
-  font-weight: 600;
-}
-
-.article tr:hover {
-  background: rgba(139, 92, 246, 0.05);
-}
-
-.comparison-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin: 2rem 0;
-}
-
-.google-section,
-.yahoo-section {
-  padding: 1.5rem;
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
-}
-
-.google-section {
-  background: rgba(139, 92, 246, 0.1);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-}
-
-.yahoo-section {
-  background: rgba(236, 72, 153, 0.1);
-  border: 1px solid rgba(236, 72, 153, 0.3);
-}
-
-.article ul {
-  margin: 1rem 0;
-  padding-left: 1.5rem;
-  list-style: disc;
-}
-
-.article ol {
-  margin: 1rem 0;
-  padding-left: 1.5rem;
-  list-style: decimal;
-}
-
-.article li {
-  margin-bottom: 0.5rem;
-  color: var(--text-secondary);
-}
-
-.article blockquote {
-  border-left: 4px solid var(--text-accent);
-  padding-left: 1rem;
-  margin: 1.5rem 0;
-  color: var(--text-secondary);
-  font-style: italic;
-}
-
-.article a {
-  color: var(--text-accent);
-  cursor: pointer;
-  background: rgba(139, 92, 246, 0.1);
-  border-radius: 9px;
-  padding: 0 6px;
-  font-size: 12px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.article a:hover {
-  background: rgba(139, 92, 246, 0.2);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: background-color 0.15s ease;
+}
+.article-prose a:hover {
+  background: var(--bp-nano);
+  text-decoration-thickness: 2px;
 }
 
-.article p {
-  color: var(--text-secondary);
-  line-height: 1.8;
+.article-prose kbd {
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--bp-ink);
+  font-family: var(--bp-mono);
+  font-size: 0.85em;
 }
 
-@media (max-width: 768px) {
-  .article h1 {
-    font-size: 2rem;
-  }
+/* ── lists ────────────────────────────────── */
+.article-prose ul,
+.article-prose ol {
+  padding-inline-start: 1.6em;
+  list-style: none;
+}
+.article-prose li {
+  position: relative;
+  margin-block: 0 0.5em;
+}
+.article-prose li > :is(ul, ol) {
+  margin-block: 0.5em 0;
+}
+.article-prose li > p {
+  margin: 0;
+}
 
-  .article h2 {
-    font-size: 1.5rem;
-  }
+.article-prose ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1.1em;
+  top: 0.82em;
+  width: 0.38em;
+  height: 0.38em;
+  background: var(--bp-ink);
+}
 
-  .comparison-grid {
-    grid-template-columns: 1fr;
-  }
+.article-prose ol {
+  counter-reset: np-ol;
+}
+.article-prose ol > li {
+  counter-increment: np-ol;
+}
+.article-prose ol > li::before {
+  content: counter(np-ol, decimal-leading-zero);
+  position: absolute;
+  inset-inline-start: -1.9em;
+  top: 0;
+  font-family: var(--font-unbounded), sans-serif;
+  font-size: 0.68em;
+  font-weight: 700;
+  line-height: 2.87; /* = one body line (1.95 × 17px) at this size */
+  color: var(--bp-mute);
+}
 
-  .article table {
-    font-size: 0.9rem;
-  }
+/* task lists (GFM) */
+.article-prose li:has(> input[type="checkbox"])::before {
+  content: none;
+}
+.article-prose input[type="checkbox"] {
+  margin-inline-end: 0.5em;
+  accent-color: var(--bp-ink);
+}
 
-  .article th,
-  .article td {
-    padding: 8px 12px;
+/* ── blockquote ───────────────────────────── */
+.article-prose blockquote {
+  margin-block: 2em;
+  padding: 1.2em 1.4em;
+  background: var(--bp-paper-2);
+  border-inline-start: 4px solid var(--bp-ink);
+  color: var(--bp-ink);
+  font-style: normal;
+}
+.article-prose blockquote > :last-child {
+  margin-block-end: 0;
+}
+.article-prose blockquote > * {
+  margin-block: 0 0.9em;
+}
+
+/* ── tables: scroll sideways on phones instead of the page ── */
+.article-prose table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 2em;
+  border-collapse: collapse;
+  border: 2px solid var(--bp-ink);
+  font-size: 0.9em;
+  line-height: 1.7;
+  -webkit-overflow-scrolling: touch;
+}
+.article-prose th,
+.article-prose td {
+  min-width: 7em;
+  padding: 0.7em 1em;
+  border: 1px solid var(--bp-ink);
+  text-align: start;
+  vertical-align: top;
+}
+.article-prose th {
+  background: var(--bp-ink);
+  color: var(--bp-paper);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.article-prose tbody tr:nth-child(even) td {
+  background: var(--bp-paper-2);
+}
+
+/* ── code ─────────────────────────────────── */
+.article-prose code {
+  padding: 0.1em 0.35em;
+  background: var(--bp-paper-2);
+  border: 1px solid rgba(18, 18, 18, 0.18);
+  font-family: var(--bp-mono);
+  font-size: 0.86em;
+  letter-spacing: 0;
+  color: var(--bp-ink);
+}
+
+.article-prose pre {
+  direction: ltr;
+  margin-block: 2em;
+  padding: 1.2em 1.4em;
+  overflow-x: auto;
+  background: var(--bp-ink);
+  border-block-start: 4px solid var(--bp-nano);
+  color: var(--bp-paper);
+  font-size: 0.86em;
+  line-height: 1.75;
+  text-align: left;
+  -webkit-overflow-scrolling: touch;
+}
+/* highlight.js (github-dark) keeps its token colours; the block itself sits on ink */
+.article-prose pre code,
+.article-prose pre code.hljs {
+  display: block;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  font-size: 1em;
+  color: inherit;
+}
+
+/* ── media ────────────────────────────────── */
+.article-prose img,
+.article-prose video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: 2em;
+  border: 2px solid var(--bp-ink);
+}
+.article-prose p > img:only-child {
+  margin-block: 0;
+}
+.article-prose figure {
+  margin-block: 2em;
+}
+.article-prose figure img {
+  margin: 0;
+}
+.article-prose figcaption {
+  margin-block-start: 0.6em;
+  font-size: 0.82em;
+  color: var(--bp-mute);
+}
+.article-prose iframe {
+  display: block;
+  max-width: 100%;
+  border: 2px solid var(--bp-ink);
+}
+
+@media (max-width: 767px) {
+  .article-prose {
+    font-size: 16.5px;
+    line-height: 1.9;
+  }
+  .article-prose pre {
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
   }
 }

@@ -1,0 +1,224 @@
+[
+  {
+    "file": "blogs_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "blog-post_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "blog-post_ar_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "service-web_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "business-overview_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "website-care_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "privacy_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "terms_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "commerce_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "commerce_en_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "templates_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "404_desktop.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "home-A_ja_desktop",
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "home-A_ar_desktop",
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "home-B_ja_desktop",
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "home-B_ar_desktop",
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "home-C_ja_desktop",
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "home-C_ar_desktop",
+    "hscroll": false,
+    "sw": 1920,
+    "cw": 1920
+  },
+  {
+    "file": "blogs_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "blog-post_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "blog-post_ar_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "service-web_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "business-overview_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "website-care_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "privacy_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "terms_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "commerce_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "commerce_en_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "templates_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "404_phone.jpg",
+    "status": 200,
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "home-A_ja_phone",
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "home-B_ja_phone",
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  },
+  {
+    "file": "home-C_ja_phone",
+    "hscroll": false,
+    "sw": 390,
+    "cw": 390
+  }
+]

@@ -89,6 +89,89 @@ a:hover .np-dot:last-of-type { animation-delay: 0.08s; }
 .np-js .np-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.1, 1); }
 .np-js .np-reveal.is-in { opacity: 1; transform: none; }
 
+/* ── About + FAQ (round 4) ────────────────────────────── */
+
+/* A: a faint field of yellow dots that drifts slowly */
+.np-dotfield {
+  background-image: radial-gradient(#ffd21f 1px, transparent 1.6px);
+  background-size: 24px 24px;
+  opacity: 0.16;
+  -webkit-mask-image: linear-gradient(120deg, transparent 10%, #000 60%, transparent 100%);
+  mask-image: linear-gradient(120deg, transparent 10%, #000 60%, transparent 100%);
+  animation: np-drift 60s linear infinite;
+}
+@keyframes np-drift { to { background-position: 240px 120px; } }
+
+/* A: the picture assembles from dots as it scrolls in */
+@property --np-dot { syntax: "<length>"; inherits: false; initial-value: 9px; }
+.np-js .np-dots-in {
+  --np-dot: 0px;
+  -webkit-mask-image: radial-gradient(circle at center, #000 var(--np-dot), transparent calc(var(--np-dot) + 0.6px));
+  mask-image: radial-gradient(circle at center, #000 var(--np-dot), transparent calc(var(--np-dot) + 0.6px));
+  -webkit-mask-size: 12px 12px;
+  mask-size: 12px 12px;
+  transition: --np-dot 1.6s cubic-bezier(0.2, 0.9, 0.1, 1) 0.2s;
+}
+.np-js .is-in .np-dots-in { --np-dot: 9px; }
+
+/* B: a map grid, a sticker that lands, a route that draws */
+.np-mapgrid {
+  background-image:
+    linear-gradient(rgba(18, 18, 18, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 18, 18, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.np-sticker { transform: rotate(-1.5deg); }
+[dir="rtl"] .np-sticker { transform: rotate(1.5deg); }
+.np-js .np-reveal .np-sticker { transform: rotate(-6deg) scale(0.94); transition: transform 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s; }
+.np-js .np-reveal.is-in .np-sticker { transform: rotate(-1.5deg); }
+html[dir="rtl"].np-js .np-reveal.is-in .np-sticker { transform: rotate(1.5deg); }
+.np-route path { stroke-dashoffset: 0; }
+.np-js .np-reveal .np-route path { stroke-dasharray: 6 6; animation: none; opacity: 0; transition: opacity 0.6s ease 0.6s; }
+.np-js .np-reveal.is-in .np-route path { opacity: 1; animation: np-march 2.4s linear 3; }
+@keyframes np-march { to { stroke-dashoffset: -24; } }
+
+/* C: the seal is stamped onto the picture */
+.np-stamp { transform: rotate(-6deg); }
+.np-js .np-reveal .np-stamp { opacity: 0; transform: rotate(-18deg) scale(1.7); }
+.np-js .np-reveal.is-in .np-stamp { animation: np-stamp 0.5s cubic-bezier(0.5, 0, 0.6, 1.4) 0.5s forwards; }
+@keyframes np-stamp {
+  0% { opacity: 0; transform: rotate(-18deg) scale(1.7); }
+  70% { opacity: 1; transform: rotate(-5deg) scale(0.94); }
+  100% { opacity: 1; transform: rotate(-6deg) scale(1); }
+}
+
+/* FAQ: the answer slides in; in C the small seal is stamped */
+.np-faq[open] .np-faq-body { animation: np-faq-in 0.35s ease both; }
+@keyframes np-faq-in { from { opacity: 0; transform: translateY(-6px); } }
+.np-faq[open] .np-faq-stamp { animation: np-faq-stamp 0.3s cubic-bezier(0.5, 0, 0.6, 1.5) both; }
+@keyframes np-faq-stamp { from { opacity: 0; transform: scale(1.8) rotate(-12deg); } }
+.np-faq summary:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+/* calm: fades only, nothing loops, nothing flies in */
+html[data-motion="calm"] .np-dotfield { animation: none; }
+html[data-motion="calm"] .np-js .np-dots-in { transition: none; --np-dot: 9px; }
+html[data-motion="calm"] .np-js .np-reveal .np-sticker,
+html[data-motion="calm"] .np-js .np-reveal.is-in .np-sticker { transition: none; transform: rotate(-1.5deg); }
+html[data-motion="calm"] .np-js .np-reveal.is-in .np-route path { animation: none; }
+html[data-motion="calm"] .np-js .np-reveal .np-stamp { transform: rotate(-6deg); }
+html[data-motion="calm"] .np-js .np-reveal.is-in .np-stamp { animation: np-fade 0.6s ease 0.3s forwards; }
+html[data-motion="calm"] .np-faq[open] .np-faq-body { animation: np-fade-in 0.3s ease both; }
+html[data-motion="calm"] .np-faq[open] .np-faq-stamp { animation: np-fade-in 0.3s ease both; }
+@keyframes np-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion]) .np-dotfield { animation: none; }
+}
+
+/* still: everything in its final place */
+html[data-motion="still"] .np-dotfield { animation: none; }
+html[data-motion="still"] .np-js .np-dots-in { --np-dot: 9px; transition: none; }
+html[data-motion="still"] .np-js .np-reveal .np-sticker { transform: rotate(-1.5deg); transition: none; }
+html[data-motion="still"] .np-js .np-reveal .np-route path { opacity: 1; animation: none; transition: none; }
+html[data-motion="still"] .np-js .np-reveal .np-stamp { opacity: 1; transform: rotate(-6deg); animation: none; }
+html[data-motion="still"] .np-faq[open] .np-faq-body,
+html[data-motion="still"] .np-faq[open] .np-faq-stamp { animation: none; }
+
 /*
  * Motion modes. <html data-motion> is set before first paint (motionMode.ts):
  *   full  – everything moves

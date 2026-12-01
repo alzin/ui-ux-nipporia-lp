@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocalizedPageContent } from "@/content/localizedPages";
 import { resolveSiteLanguage } from "@/i18n/serverLanguage";
+import { pageAlternates } from "@/lib/metadata/pageAlternates";
 
 export async function generateCommerceDisclosureMetadata({
   params,
@@ -10,5 +11,5 @@ export async function generateCommerceDisclosureMetadata({
   const lang = resolveSiteLanguage((await params).lang);
   const { metadataTitle: title, metadataDescription: description } =
     getLocalizedPageContent(lang).commerceDisclosure;
-  return { title, description };
+  return { title, description, alternates: pageAlternates(lang, "/commerce-disclosure") };
 }

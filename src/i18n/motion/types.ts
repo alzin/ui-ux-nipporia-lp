@@ -45,7 +45,8 @@ export interface MotionCopy {
   nav: {
     fields: string;
     works: string;
-    now: string;
+    about: string;
+    faq: string;
     contact: string;
     cta: string;
     menu: string;
@@ -83,13 +84,27 @@ export interface MotionCopy {
     visit: string;
     items: WorkItem[];
   };
+  /** sourced figures; since round 4 only the service pages show them */
   now: {
     label: string;
-    title: string;
-    lead: string;
     sourceLabel: string;
     note: string;
     items: Fact[];
+  };
+  studio: {
+    label: string;
+    title: string;
+    paragraphs: string[];
+    facts: { label: string; value: string }[];
+    more: string;
+    imageAlt: string;
+    imageNote: string;
+  };
+  faq: {
+    label: string;
+    title: string;
+    lead: string;
+    items: { q: string; a: string; link?: { label: string; href: string } }[];
   };
   process: {
     label: string;
@@ -131,6 +146,9 @@ export interface MotionCopy {
   concepts: {
     label: string;
     note: string;
+    /** short option names (粒 / 地図 / 判子) */
     names: Record<ConceptId, string>;
+    /** full concept titles, used in page titles */
+    titles: Record<ConceptId, string>;
   };
 }

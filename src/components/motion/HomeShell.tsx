@@ -1,52 +1,47 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import type { ConceptId } from "@/i18n/motion/types";
 import { useMotionCopy } from "@/i18n/motion/useMotionCopy";
 import { useReveal } from "@/lib/motion/useReveal";
-import { Works, Now, Process, Contact } from "./sections/Sections";
+import { STYLE_PATHS, useStylePref } from "@/lib/motion/stylePref";
+import { Works, Process, Contact } from "./sections/Sections";
+import { About, Faq } from "./sections/AboutFaq";
+import { StyleSwitcher } from "./StyleSwitcher";
 import LivingParticles from "./stages/LivingParticles";
 import OneMap from "./stages/OneMap";
 import ShiftingSeal from "./stages/ShiftingSeal";
 
-const PATHS: Record<ConceptId, string> = { kanji: "/", map: "/concept/map", seal: "/concept/seal" };
-
-function ConceptSwitcher({ current }: { current: ConceptId }) {
-  const { c, localizePath } = useMotionCopy();
-  return (
-    <nav
-      aria-label={c.concepts.label}
-      className="fixed bottom-3 start-1/2 z-40 flex -translate-x-1/2 items-center gap-1 border-2 border-ink bg-paper p-1 shadow-[4px_4px_0_#121212] rtl:translate-x-1/2 md:bottom-5 md:start-5 md:translate-x-0 md:rtl:translate-x-0"
-    >
-      <span className="hidden px-2 text-[12px] text-mute md:inline">{c.concepts.label}</span>
-      {(Object.keys(PATHS) as ConceptId[]).map((id) => (
-        <Link
-          key={id}
-          href={localizePath(PATHS[id])}
-          aria-current={id === current ? "page" : undefined}
-          className={`flex h-10 items-center whitespace-nowrap px-3 text-[13px] font-bold ${
-            id === current ? "bg-ink text-paper" : "hover:bg-paper-2"
-          }`}
-        >
-          {c.concepts.names[id]}
-        </Link>
-      ))}
-    </nav>
-  );
+/**
+ * Sends a visitor who chose B or C to their style when they reach the bare
+ * home page by an in-app navigation (STYLE_BOOT covers full page loads).
+ */
+function useRememberedStyle(concept: ConceptId) {
+  const pref = useStylePref();
+  const router = useRouter();
+  const { localizePath } = useMotionCopy();
+  useEffect(() => {
+    if (concept === "kanji" && pref !== "kanji") {
+      router.replace(localizePath(STYLE_PATHS[pref]) + window.location.hash);
+    }
+  }, [concept, pref, router, localizePath]);
 }
 
 export default function HomeShell({ concept }: { concept: ConceptId }) {
   useReveal();
+  useRememberedStyle(concept);
   return (
     <>
       {concept === "kanji" && <LivingParticles />}
       {concept === "map" && <OneMap />}
       {concept === "seal" && <ShiftingSeal />}
       <Works />
-      <Now />
+      <About concept={concept} />
       <Process />
+      <Faq concept={concept} />
       <Contact />
-      <ConceptSwitcher current={concept} />
+      <StyleSwitcher current={concept} variant="float" />
     </>
   );
 }

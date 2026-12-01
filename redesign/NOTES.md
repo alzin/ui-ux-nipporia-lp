@@ -17,10 +17,10 @@ The three concepts are:
 | Concept | URL | Notes |
 |---|---|---|
 | **A · 粒のかたち / Living Particles** (was 粒の漢字 / Living Kanji until round 3) | `/ja` (also `/en`, `/ar`) | Default home |
-| **B · 一枚の地図 / One Map** | `/ja/concept/map` | `noindex` comparison page |
-| **C · 変わる判子 / The Shifting Seal** | `/ja/concept/seal` | `noindex` comparison page |
+| **B · 一枚の地図 / One Map** | `/ja/concept/map` | Display style 「地図」; canonical points at `/ja` (see §0b) |
+| **C · 変わる判子 / The Shifting Seal** | `/ja/concept/seal` | Display style 「判子」; canonical points at `/ja` (see §0b) |
 
-A small "デザイン案 A / B / C" pill at the bottom of each home page switches between them. It is there for the owner's comparison only and should be removed when one concept is chosen.
+Since round 4, A, B and C are a visitor feature, not a comparison: 「表示スタイル: 粒 / 地図 / 判子」 sits at the bottom of each home page and in the footer of every page, and the choice is remembered (§0b).
 
 **Screenshots** are in `redesign/after/` (84 JPEGs, taken from the production build on 2026-12-01). File names follow `{concept}_{lang}_{desktop|phone}[_reduced]_{place}.jpg`.
 
@@ -36,6 +36,93 @@ A small "デザイン案 A / B / C" pill at the bottom of each home page switche
 - **Screen recordings** of the same scroll, ending with a tap, are in `redesign/after/motion/*.webm`. They are about 21 MB in total, so they are git-ignored and kept only in this worktree.
 
 ---
+
+## 0b. Round 4 (2026-12-01): About and FAQ, a real style switcher, every page in the new design
+
+**Home page order** is now hero → fields → works → **Nipporiaについて** → 進め方 → **よくある質問** → contact, in all three styles and in ja, en and ar.
+
+- **Removed: 「NOW / いま、それぞれの分野で起きていること」.** The home section, its nav link 「いま」, the `Now` component and the `now.title` / `now.lead` / `nav.now` copy keys are gone. The seven sourced figures (`now.items`, with `now.label`, `sourceLabel` and `note`) stay, because each service page still shows its field's figure; their sources are in §4.
+- **Nipporiaについて** (`src/components/motion/sections/AboutFaq.tsx`, copy `studio` in `src/i18n/motion/*.ts`).
+  - It uses only facts already on the site: founded April 2024, based in 久喜市, 埼玉県 (事業概要), Japanese and English, a small team from planning to post-launch improvement (hero and 進め方), and AI in our own development plus the Nipporia AI Academy course (Works).
+  - There is no team size, award, client count or staff photo.
+  - It shows a facts list and links to 事業概要.
+  - The studio picture is a ChatGPT illustration (§5) with the caption 「イメージイラストです。実際のオフィスではありません。」
+- **よくある質問**: six questions, each answer taken from content the site already has.
+
+  | Question | Where the answer comes from |
+  |---|---|
+  | Small project / just an idea? | 「相談は無料」 (進め方) and Website Care (US$199/月) |
+  | Estimates and pricing | 進め方 step 2, plus the 特定商取引法 page (price ranges, 50% at contract / 50% at delivery), linked |
+  | Timeline | 特定商取引法 page: 通常1〜3ヶ月程度 |
+  | Japanese and English | business overview and the Website Care page |
+  | NDA | Website Care: confidentiality arranged before access; no confidential code or data to outside AI tools without agreement. **Owner check (§8 #2).** |
+  | After launch | the monthly plans (Basic / Growth / Enterprise; prices on the 特定商取引法 page), cancellation by the end of the month before, and Website Care |
+
+  - It is a native `<details>/<summary>` accordion, so Tab, Enter and Space work and screen readers announce expanded or collapsed without any script.
+- **Each style draws both sections its own way:**
+  - **A 粒 (ink):** a slowly drifting field of yellow dots, and the picture assembles from dots as it scrolls in (a CSS mask). The FAQ marker is a 3×3 dot plus that becomes a minus.
+  - **B 地図 (paper and map grid):** the picture is a pinned sticker that lands, with a dashed route marching to it. The facts are a numbered map legend, and the FAQ questions are numbered stops on a dashed route whose pin turns yellow when opened.
+  - **C 判子 (paper and registry):** an "EST. 2024" seal is stamped onto the picture, and the facts read like a register. Each FAQ question has a faint, tilted seal (the logo's square-in-square, so it does not read as a checkbox) that is stamped yellow when it opens.
+  - In calm mode the dots don't drift, the picture and sticker appear by fading, the route doesn't march, the stamp fades in, and answers fade. In still mode everything is in its final place.
+
+**Display style switcher** (`src/components/motion/StyleSwitcher.tsx`, `src/lib/motion/stylePref.ts`)
+
+- **Label and options:** 「表示スタイル: 粒 / 地図 / 判子」 (en *Display style: Particles / Map / Seal*, ar *نمط العرض: جزيئات / خريطة / ختم*). Each option has a small icon and the full concept name as its tooltip.
+- **Where it appears:**
+  - fixed at the bottom of the home pages while the first screen is in view, on phones too (further down it moves out of the way so it never covers the text, and is made `inert` so Tab skips it)
+  - in the footer of every page
+  - in the phone menu
+- **Accessibility:** it is a `<nav>` named by its visible label, holding a list of links. Each style has its own URL, so it works without script and by keyboard. The style shown carries `aria-current="page"`; in the footer of other pages, the remembered style carries `aria-current="true"`.
+- **Remembering the choice:**
+  - Picking a style saves it in localStorage `np-style` (in try/catch); picking 粒 clears it. Tested with storage blocked: the switcher still navigates.
+  - A small head script (`STYLE_BOOT`) sends a visitor who chose 地図 or 判子 from the bare `/{lang}` URL to their style before anything is drawn, keeping the `#hash`. Visitors without a choice, and search engines, which keep no storage, always get A.
+  - Header and footer links, including the wordmark and 実績 / Nipporiaについて / 相談する, point at the remembered style, so moving around the site doesn't bounce.
+
+**Search engines: the safe option.**
+
+- **What I did:**
+  - `/[lang]/concept/map` and `/seal` no longer carry `noindex`. Each sets `<link rel="canonical">` to its language's home page (`/ja`, `/en`, `/ar`), and its hreflang links point at the home pages.
+  - The concept routes are not in the sitemap.
+- **Why:**
+  - The three URLs are the same page in three looks. A canonical to the home tells Google to index the home once and fold any links to B or C into it, without duplicate content.
+  - `noindex` together with a canonical sends mixed signals, so I dropped `noindex`.
+  - Pages stay crawlable, so the canonical can be seen.
+- **The layout's default canonical:** this pointed every page, including the service, legal and blog-index pages, at the language home. Each page now sets its own canonical with `src/lib/metadata/pageAlternates.ts`. This existed before this branch; it is fixed here because the new service pages had it too.
+
+**Every page is now in the new design.** Blog index and posts, business overview, privacy, terms, 特定商取引法, templates, 404 (both the `[lang]` and the global one) and the loading state use the same paper, ink and yellow, the same type, header, footer, eyebrow and section bands. All of them have the 「動きを止める」 toggle, which was tested on each.
+
+- **Blog:** an ink header band with the date and tags, and the cover in an ink frame (a title block when a post has no cover).
+  - Japanese body at 17px with a line height of 1.95 and a 40em measure.
+  - h2 with a rule and a yellow square, h3 with a yellow bar, square bullets, and numbered lists in Unbounded.
+  - Tables scroll sideways inside themselves on phones; code blocks are dark and stay left-to-right on `/ar`.
+  - The contents list is a sticky box on desktop and a collapsible bar on phones.
+  - OG images are unchanged: posts keep theirs, other pages use the site default.
+- **Legal pages:** restyled only. Their text comes from the unchanged `src/i18n/translations/*` and `src/content` files, so the wording and meaning are the same.
+- **Contact:** there is no separate contact page; contact is the `#contact` section of the home page (unchanged handler, never submitted in tests).
+- **Phone fixes found in the screenshots:** the templates grid was 479 px wide on a 390 px phone (a long URL inside a grid item); C's stamp, while waiting to land, poked 10 px past the edge. Both fixed.
+- **No purple left** on any rendered page. The purple classes that remain are in the old home components (`src/components/pages/home/**`, `common/sections/Header|Footer`, FloatingSocial, StickyCTA), which no route imports. They can be deleted in a clean-up.
+
+**Website Care** moved from the static `public/website-care.html` into the app as `/[lang]/website-care`, in the new design.
+
+- The wording is the same, sentence for sentence.
+- The main text is English on every language route (marked `lang="en"`) and keeps its Japanese section (`lang="ja"`).
+- The canonical is `/en/website-care`, which is in the sitemap.
+- `/website-care.html` now redirects there (307, `next.config.ts`, so any link already shared keeps working), and the static file is deleted.
+- The footer and the FAQ link to it.
+
+**Checks** (production build, `redesign/after/round4/checks*.json`):
+
+- the switcher, by mouse, keyboard and with storage blocked
+- the remembered style, header and footer links, and the redirect with its hash
+- FAQ keyboard open and close
+- canonicals and the sitemap
+- the `.html` redirect
+- the toggle on blog, post, legal, Website Care, overview and 404
+- no page errors and no sideways scroll on any page at 1920×957 or 390×844
+
+Screenshots are in `redesign/after/round4/` (§8 lists what to look at).
+
+**Analytics during tests:** the site's Google Tag Manager also runs on localhost. Earlier rounds' test visits therefore reached Clarity, Google Analytics and the Google Ads tag, which fires a request with `en=conversion` on page load. From round 4 on, the test scripts block those hosts. See §8 #18.
 
 ## 0a. Round 3 (2026-12-01): no kanji; the particles form the work itself
 
@@ -258,13 +345,14 @@ Copy is in `src/i18n/motion/{ja,en,ar}.ts`. The Japanese was reviewed with /huma
 | 91.8% of households own a smartphone, and TV ownership is now below it. | 総務省「令和7年 通信利用動向調査」 https://www.soumu.go.jp/menu_news/s-news/01tsushin02_02000183.html (PDF 001074767) | 2026-05-29 |
 | Internet ads were 50.2% of Japan's total ad spend in 2025, the first time over half. | 電通「2025年 日本の広告費」 https://www.dentsu.co.jp/news/release/2026/0305-011003.html | 2026-03-05 |
 
-The "Now" section carries a note that these are the sources' figures, not Nipporia results. There are no guarantees, no "No.1" claims and no invented numbers. 「相談は無料」 matches the free consultation already offered on the live site.
+Since round 4 the home page no longer has a "Now" section; each service page shows its own field's figure, with the note that these are the sources' figures, not Nipporia results. There are no guarantees, no "No.1" claims and no invented numbers. 「相談は無料」 matches the free consultation already offered on the live site.
 
 ## 5. Images: source and licence
 
 | File | Source | Licence / rights |
 |---|---|---|
 | `public/images/motion/district-*.webp` (7: five from round 1, plus `district-drone` and `district-robotics` from round 2 in the same chat and style) | Generated with ChatGPT on the owner's account, in a new chat ("Write District Illustrations") in a new tab I opened and closed. The prompts asked for an original isometric flat-vector style: ink outlines, paper ground, one yellow accent, no text, no people, not based on any existing game, brand or artist. | AI output belongs to the account holder under OpenAI's terms. The 1254 px PNGs were saved from the chat, the flat beige background was removed (flood fill from the edges) so each district sits on the map grid, and they were downscaled to 900 px WebP (about 90 KB each). A sixth image, a first style test (a plaza with a fountain), was not used. |
+| `public/images/motion/studio.webp` (round 4, the 「Nipporiaについて」 picture) | Generated with ChatGPT on the owner's account on 2026-12-01, in a new chat ("Create Isometric Studio Illustration") in a new tab I opened and closed. The prompt asked for an original isometric cut-away of a small studio room in the same ink/paper/one-yellow style: desks, monitors, a laptop, a phone, a drone on a shelf, a robot arm on a workbench; **no people**, no text, no logos. | AI output belongs to the account holder under OpenAI's terms. The 1536×1024 PNG was downscaled to 1400×933 WebP (145 KB). It is captioned on the site as an illustration, not the real office. |
 | `public/images/motion/work-kanji-dash.webp` | Headless screenshot of https://kanji.nipporia.com as a public visitor | Nipporia's own product |
 | `public/images/motion/work-ai-academy.webp` | Headless screenshot of https://academy.nipporia.com/claude-code as a public visitor | Nipporia's own product |
 | `public/images/motion/work-mac-hadis.webp` | Headless screenshot of https://mac-hadis.com as a public visitor | Client site; see owner checks |
@@ -293,8 +381,15 @@ Uses a pattern pack from designmark (XECIN Inc.), CC BY 4.0.
   - `public/brand/` (the wordmark for light and dark grounds, and the seal, as SVG)
   - `public/images/motion/` (the 7 district illustrations and the 3 Works screenshots)
   - round 2: `src/lib/motion/motionMode.ts`, `src/components/motion/MotionToggle.tsx`, `src/components/motion/ServicePage.tsx`, `src/app/[lang]/services/[field]/page.tsx`
+  - round 4:
+    - `src/components/motion/sections/AboutFaq.tsx`, `src/components/motion/StyleSwitcher.tsx` and `src/lib/motion/stylePref.ts`
+    - `src/components/motion/WebsiteCarePage.tsx` and `src/app/[lang]/website-care/page.tsx`
+    - `src/lib/metadata/pageAlternates.ts`
+    - `public/images/motion/studio.webp`
+  - round 4 restyles: blog index and post (`src/components/pages/blog*`, `src/styles/blog.css`), business overview, the legal layout and commerce table, templates, both 404s, loading, and `ContactFormFields` (classes only)
+  - round 4 removals: `public/website-care.html` (now a redirect) and the home `Now` component
 - **Checks:** `npm run build` and `tsc --noEmit` pass. The production preview runs with `npx next start -p 3104`.
-- **Routes:** `/[lang]` now renders concept A. `/[lang]/concept/map` and `/[lang]/concept/seal` are new and set to `noindex`.
+- **Routes:** `/[lang]` renders style A. `/[lang]/concept/map` and `/[lang]/concept/seal` render B and C. Since round 4 they are indexable, with the canonical pointing at `/[lang]` (§0b).
 - **Layout:**
   - The new header and footer replace the old ones on every page.
   - FloatingSocial and StickyCTA are removed from the layout; the social links are in the footer.
@@ -306,19 +401,31 @@ Uses a pattern pack from designmark (XECIN Inc.), CC BY 4.0.
 
 ## 8. Owner checks
 
-1. **Pick a concept:** A, B or C. After that, delete the other two stages, the `/concept/*` routes and the switcher pill.
-2. **Drone and robotics: can we really do this?** The site now offers drone software (flight control and mission apps, ground-control dashboards, autonomous waypoint missions, aerial data processing, simulation) and robotics software (ROS 2, control and monitoring apps, computer vision, simulation, AI integration). Please confirm the team can deliver each item. Remove any you would not take on today; the lists are in `src/i18n/motion/*.ts` under `services.pages.drone` / `.robotics` and `stage.stations`.
-3. **Drone and robotics: legal and safety wording.** The drone page says flying is governed by rules such as 航空法 and that operating conditions are confirmed together first. The robotics page says safety procedures are decided before anything runs on real hardware. Please check this is how you want to work, and whether you need to mention who holds flight permits or does on-site work (we do not claim to fly drones or install robots ourselves).
-4. **The seven particle shapes** (§0a): please check each one reads as its field at a glance on your own screen, especially the bar chart for marketing (a megaphone was the alternative) and the front-view drone. Try it in calm mode too (Windows "Animation effects" off).
-5. **The two new figures** (¥4,973億 drone market FY2025; ¥9,258億 robot orders 2025, JARA member basis) are the sources' numbers. Please check you are comfortable showing them next to services we have no published work in yet.
-6. **Service pages:** 21 new pages (`/[lang]/services/*`) go into the sitemap. Please read at least the ja pages for drone and robotics.
-7. **The motion toggle and calm mode:** please try `/ja` on your own PC (with Windows "Animation effects" off). The hero should now move gently; 「動かす」 switches to full motion and 「動きを止める」 stops everything. Your choice is remembered in this browser.
-8. **New district images** (The Launch Pad, The Workshop) came from the same ChatGPT chat and style. Please look at them before publishing.
-9. **Arabic copy**, including all the new drone, robotics and service-page text, was written for this branch; please have a native reader check it.
-10. **Hadis:** please confirm the client is happy to have a screenshot shown, and that "website" is the right description of Nipporia's role.
-11. **Kanji Dash naming:** the live site says "Kanji Dash", and so does our copy.
-12. **"相談は無料":** kept from the live site. Remove it if it no longer applies.
-13. **Legal pages** (privacy, terms, commercial disclosure) were not rewritten for the new services.
-14. **Old pages** (blogs, business overview, legal, templates) keep their old layouts with the new header and footer. Some still use purple accents.
-15. **ChatGPT district images (round 1):** check they are acceptable to publish. The arcade's pixel creature is an original prompt, but please look at it yourself.
-16. The **concept switcher pill** is for comparison only.
+1. **Display styles A, B and C stay as a visitor feature** (round 4).
+   - **Which style is the default?** It is A 粒 today. To make B or C the default, render it in `src/app/[lang]/page.tsx` and swap it with A's route.
+   - **The switcher:** try 「表示スタイル」 on your phone and PC. It sits at the bottom of the home pages and in every footer, and your choice is remembered in this browser.
+   - **Search engines:** they index only the home URL; B and C point their canonical at it (§0b).
+2. **FAQ wording.** All six answers come from text already on the site (§0b table), but please read them as promises.
+   - **NDA:** 「はい。コードやデータをお預かりする前に、秘密保持の取り決めを交わします。」 generalises what the Website Care page says to all work. Please confirm you sign NDAs for normal projects, or soften it.
+   - **Prices:** the 特定商取引法 page is the only place prices appear. The FAQ points there and quotes only the 50% / 50% split and 1〜3ヶ月.
+3. **「Nipporiaについて」.** Check the four facts (2024年4月設立, 埼玉県久喜市, 日本語・英語, 企画・設計・開発・公開後の改善) and the line 「少人数なので、話の行き違いが起きにくいと思っています。」, which is an opinion, not a promise. Please also look at the studio illustration (§5): it shows no people and is captioned as an illustration.
+4. **Website Care moved** from `/website-care.html` to `/en/website-care` (also `/ja/…` and `/ar/…`, same English page).
+   - The old URL redirects (307), so emails and ads already sent keep working.
+   - Once you are happy, the redirect can be made permanent (308) in `next.config.ts`.
+   - The page's wording is unchanged, including the "prepared September 30, 2026" line.
+5. **Drone and robotics: can we really do this?** The site now offers drone software (flight control and mission apps, ground-control dashboards, autonomous waypoint missions, aerial data processing, simulation) and robotics software (ROS 2, control and monitoring apps, computer vision, simulation, AI integration). Please confirm the team can deliver each item. Remove any you would not take on today; the lists are in `src/i18n/motion/*.ts` under `services.pages.drone` / `.robotics` and `stage.stations`.
+6. **Drone and robotics: legal and safety wording.** The drone page says flying is governed by rules such as 航空法 and that operating conditions are confirmed together first. The robotics page says safety procedures are decided before anything runs on real hardware. Please check this is how you want to work, and whether you need to mention who holds flight permits or does on-site work (we do not claim to fly drones or install robots ourselves).
+7. **The seven particle shapes** (§0a): please check each one reads as its field at a glance on your own screen, especially the bar chart for marketing (a megaphone was the alternative) and the front-view drone. Try it in calm mode too (Windows "Animation effects" off).
+8. **The two new figures** (¥4,973億 drone market FY2025; ¥9,258億 robot orders 2025, JARA member basis) are the sources' numbers. Please check you are comfortable showing them next to services we have no published work in yet.
+9. **Service pages:** 21 new pages (`/[lang]/services/*`) go into the sitemap. Please read at least the ja pages for drone and robotics.
+10. **The motion toggle and calm mode:** please try `/ja` on your own PC (with Windows "Animation effects" off). The hero should now move gently; 「動かす」 switches to full motion and 「動きを止める」 stops everything. Your choice is remembered in this browser.
+11. **New district images** (The Launch Pad, The Workshop) came from the same ChatGPT chat and style. Please look at them before publishing.
+12. **Arabic copy**, including all the new drone, robotics and service-page text and the round-4 About, FAQ and switcher text, was written for this branch; please have a native reader check it.
+13. **Hadis:** please confirm the client is happy to have a screenshot shown, and that "website" is the right description of Nipporia's role.
+14. **Kanji Dash naming:** the live site says "Kanji Dash", and so does our copy.
+15. **"相談は無料":** kept from the live site. Remove it if it no longer applies.
+16. **Legal pages** (privacy, terms, commercial disclosure) were restyled only; their wording was not rewritten for the new services.
+17. **ChatGPT district images (round 1):** check they are acceptable to publish. The arcade's pixel creature is an original prompt, but please look at it yourself.
+18. **Analytics from test visits.** The site's Google Tag Manager runs on every page, including localhost, so the test browsers in rounds 1 to 3 sent page views to Clarity, Google Analytics and the Google Ads tag (which sends a request marked `en=conversion` on page load). From round 4 on, the test scripts block those hosts. You may want to filter localhost traffic in those tools, and check whether that Ads conversion should really fire on every page view.
+19. **Old home components** (`src/components/pages/home/**`, `common/sections/Header|Footer`, FloatingSocial, StickyCTA) are no longer imported by any page and still carry the old purple; they can be deleted in a clean-up.
+20. **Screenshots to look at:** `redesign/after/round4/home-{A,B,C}_{ja,ar}_{desktop,phone}_{top,about,faq}.jpg` and one full-page shot per page type (`blogs`, `blog-post`, `service-web`, `business-overview`, `website-care`, `privacy`, `terms`, `commerce`, `templates`, `404`) at desktop and phone.

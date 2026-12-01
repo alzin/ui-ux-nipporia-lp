@@ -5,64 +5,43 @@ interface CommerceTableProps {
   rtl: boolean;
 }
 
+/** Ink-ruled definition table. Stacks label over value on phones, two columns from md up. */
 export function CommerceTable({ rows, rtl }: CommerceTableProps) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full">
-        <tbody className="divide-y divide-gray-200">
-          {rows.map((row, index) => (
-            <tr key={row.label}>
-              <th
-                className={`py-4 px-4 text-gray-800 font-bold bg-purple-50 w-1/3 align-top ${
-                  rtl ? "text-right" : "text-left"
-                } ${
-                  index === 0
-                    ? rtl
-                      ? "rounded-r-lg"
-                      : "rounded-l-lg"
-                    : ""
-                } ${
-                  index === rows.length - 1
-                    ? rtl
-                      ? "rounded-br-lg"
-                      : "rounded-bl-lg"
-                    : ""
-                }`}
-              >
-                {row.label}
-              </th>
-              <td
-                className={`py-4 px-4 text-gray-600 ${
-                  rtl ? "text-right" : "text-left"
-                }`}
-              >
-                {row.lines?.map((line, lineIndex) => (
-                  <p
-                    key={`${row.label}-line-${lineIndex}`}
-                    className={
-                      lineIndex < (row.lines?.length || 0) - 1 ? "mb-2" : ""
-                    }
-                  >
-                    {line}
-                  </p>
-                ))}
+    <table className="block w-full border-2 border-ink md:table md:border-collapse" dir={rtl ? "rtl" : "ltr"}>
+      <tbody className="block md:table-row-group">
+        {rows.map((row) => (
+          <tr key={row.label} className="block border-b border-ink last:border-b-0 md:table-row md:border-b">
+            <th
+              scope="row"
+              className="block bg-paper-2 px-5 py-3 text-start align-top text-[14px] font-bold leading-relaxed md:table-cell md:w-[34%] md:border-e md:border-ink md:px-6 md:py-5"
+            >
+              {row.label}
+            </th>
+            <td className="block bg-paper px-5 py-4 text-start align-top text-[15px] leading-[1.85] md:table-cell md:px-6 md:py-5">
+              {row.lines?.map((line, lineIndex) => (
+                <p
+                  key={`${row.label}-line-${lineIndex}`}
+                  className={lineIndex < (row.lines?.length || 0) - 1 ? "mb-2" : ""}
+                >
+                  {line}
+                </p>
+              ))}
 
-                {row.listItems ? (
-                  <ul
-                    className={`list-disc list-inside space-y-1 ${
-                      rtl ? "mr-2" : "ml-2"
-                    }`}
-                  >
-                    {row.listItems.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+              {row.listItems ? (
+                <ul className="space-y-1.5">
+                  {row.listItems.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-[0.7em] inline-block h-1.5 w-1.5 flex-shrink-0 bg-ink" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

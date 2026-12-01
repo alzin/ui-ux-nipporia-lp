@@ -1,32 +1,52 @@
 "use client";
 
+import Link from "next/link";
 import { TBlogType } from "@/types/blog.type";
 import BlogCard from "./components/BlogCard";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { useMotionCopy } from "@/i18n/motion/useMotionCopy";
+import { useReveal } from "@/lib/motion/useReveal";
+import { Eyebrow } from "@/components/motion/sections/Sections";
 
 interface IIndexProps {
   blogs: TBlogType[];
 }
 
 const BlogsPage: React.FC<IIndexProps> = ({ blogs }) => {
+  useReveal();
   const { t } = useLanguage();
+  const { c, localizePath, rtl } = useMotionCopy();
 
   return (
-    <main
-      className="container mx-auto px-4 py-8 mt-[80px] max-w-7xl"
-      aria-label={t.blogUi.allBlogsAria}
-    >
-      <h1
-        className="text-[clamp(2rem,4vw,3rem)] text-center font-bold mb-16 md:mb-24 relative text-gray-800 after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:-translate-x-1/2 after:w-[100px] after:h-1 after:bg-gradient-to-r after:from-purple-600 after:to-cyan-500 after:rounded"
-      >
-        {t.blogUi.allBlogsTitle}
-      </h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {blogs.map(({ slug, metadata }, index) => (
-          <BlogCard key={index} metadata={metadata} slug={slug} priority={index === 0} />
-        ))}
-      </div>
-    </main>
+    <>
+      {/* header band */}
+      <section className="bg-ink text-paper">
+        <div className="mx-auto max-w-[1280px] px-5 pb-16 pt-10 md:px-8 md:pb-24 md:pt-14">
+          <Link href={localizePath("/")} className="np-link inline-flex items-center gap-2 py-2 text-sm text-mute-dark hover:text-paper">
+            <span aria-hidden="true">{rtl ? "→" : "←"}</span>
+            {c.nav.home}
+          </Link>
+          <div className="mt-8">
+            <Eyebrow dark>
+              {c.footer.blog} · {String(blogs.length).padStart(2, "0")}
+            </Eyebrow>
+          </div>
+          <h1 className="mt-6 font-zen text-[clamp(2rem,5vw,3.8rem)] font-black leading-tight">{t.blogUi.allBlogsTitle}</h1>
+        </div>
+      </section>
+
+      <section aria-label={t.blogUi.allBlogsAria} className="bg-paper">
+        <div className="mx-auto max-w-[1280px] px-5 py-16 md:px-8 md:py-24">
+          <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {blogs.map(({ slug, metadata }, index) => (
+              <li key={slug} className="np-reveal">
+                <BlogCard metadata={metadata} slug={slug} priority={index === 0} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 };
 

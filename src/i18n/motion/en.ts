@@ -9,7 +9,8 @@ const en: MotionCopy = {
   nav: {
     fields: "Fields",
     works: "Works",
-    now: "Now",
+    about: "About",
+    faq: "FAQ",
     contact: "Contact",
     cta: "Talk to us",
     menu: "Menu",
@@ -160,8 +161,6 @@ const en: MotionCopy = {
   },
   now: {
     label: "Now",
-    title: "What is happening in each field",
-    lead: "We picked one figure per field from public surveys and industry reports, and checked each one on its source page.",
     sourceLabel: "Source",
     note: "The figures are the sources' own and are not Nipporia results.",
     items: [
@@ -229,6 +228,79 @@ const en: MotionCopy = {
         "date": "May 2026"
       },
     ],
+  },
+  studio: {
+    "label": "About",
+    "title": "About Nipporia",
+    "paragraphs": [
+      "Nipporia is a small studio set up in Saitama, Japan, in April 2024. We work in Japanese and English.",
+      "One small team handles the work, from planning and design through development and launch to the improvements after it.",
+      "We use AI in our own development too. What we learn goes into Nipporia AI Academy, our video course on Claude Code."
+    ],
+    "facts": [
+      {
+        "label": "Founded",
+        "value": "April 2024"
+      },
+      {
+        "label": "Based in",
+        "value": "Kuki, Saitama, Japan"
+      },
+      {
+        "label": "Languages",
+        "value": "Japanese, English"
+      },
+      {
+        "label": "Scope",
+        "value": "Planning, design, development, post-launch improvement"
+      }
+    ],
+    "more": "Company overview",
+    "imageAlt": "Illustration of a workspace: desks with monitors and a laptop, a drone on a shelf and a robot arm on a workbench",
+    "imageNote": "An illustration, not our actual office."
+  },
+  faq: {
+    "label": "FAQ",
+    "title": "Frequently asked questions",
+    "lead": "Something else on your mind? Ask us with the form below.",
+    "items": [
+      {
+        "q": "Can we talk about a small project, or just an idea?",
+        "a": "Yes. The first consultation is free, and we can start by sorting out the idea together. If you only need small fixes to a live site, there is also Website Care, a monthly plan at US$199.",
+        "link": {
+          "label": "Website Care",
+          "href": "/website-care"
+        }
+      },
+      {
+        "q": "How do estimates and pricing work?",
+        "a": "We listen first, agree what is in and out of scope, and then send a plan, a schedule and an estimate. The price depends on the work. Price ranges and payment terms (50% at contract, 50% at delivery) are on our commercial disclosure page.",
+        "link": {
+          "label": "Specified Commercial Transactions Act disclosure",
+          "href": "/commerce-disclosure"
+        }
+      },
+      {
+        "q": "How long does a project take?",
+        "a": "A build usually takes one to three months. It depends on the size, so we give you a concrete schedule with the estimate."
+      },
+      {
+        "q": "Can we work in English?",
+        "a": "Yes. You can talk to us in Japanese or English, by email or in meetings."
+      },
+      {
+        "q": "Will you sign an NDA?",
+        "a": "Yes. We agree confidentiality terms before we get access to your code or data, and we do not share confidential code or customer data with outside AI tools without your agreement."
+      },
+      {
+        "q": "Do you support the site after launch?",
+        "a": "Yes. Our monthly plans (Basic, Growth and Enterprise) cover maintenance, analytics and suggestions for improvement; prices are on the commercial disclosure page. To cancel, tell us by the end of the month before. For small fixes only, Website Care is another option.",
+        "link": {
+          "label": "Specified Commercial Transactions Act disclosure",
+          "href": "/commerce-disclosure"
+        }
+      }
+    ]
   },
   process: {
     label: "Process",
@@ -429,9 +501,18 @@ const en: MotionCopy = {
     commerce: "Commercial disclosure",
   },
   concepts: {
-    label: "Design concept",
-    note: "Shown for comparison",
-    names: { kanji: "A Living Particles", map: "B One Map", seal: "C Shifting Seal" },
+    "label": "Display style",
+    "note": "Only the look changes; the content stays the same.",
+    "names": {
+      "kanji": "Particles",
+      "map": "Map",
+      "seal": "Seal"
+    },
+    "titles": {
+      "kanji": "Living Particles",
+      "map": "One Map",
+      "seal": "Shifting Seal"
+    }
   },
 };
 

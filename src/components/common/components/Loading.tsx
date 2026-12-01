@@ -1,9 +1,17 @@
-// import "@/styles/loader.css"
-
+// Route loading state: three squares that fade in turn (opacity only, so calm mode
+// keeps it; motion.css stops it in still mode and limits the loop in calm mode).
 const Loading = () => {
   return (
-    <section className="w-full h-[calc(100vh-60px)] flex items-center justify-center" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, rgba(232, 213, 242, 0) 50%, #E8D5F2 100%)" }}>
-      <span className="relative inline-block w-[100px] h-[100px] rounded-full box-border border-solid border-t-[7px] border-r-[7px] border-t-[#555] border-r-transparent animate-spin after:content-[''] after:absolute after:top-0 after:left-0 after:w-full after:h-full after:rounded-full after:box-border after:border-solid after:border-l-[7px] after:border-b-[7px] after:border-l-[#8B5CF6] after:border-b-transparent after:animate-[spin_0.5s_linear_infinite_reverse]"></span>
+    <section aria-busy="true" className="flex min-h-[calc(100svh-4rem)] w-full items-center justify-center bg-paper">
+      <span aria-hidden="true" className="flex items-center gap-2">
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className={`np-loop inline-block h-3 w-3 ring-1 ring-ink ${i === 1 ? "bg-nano" : "bg-ink"}`}
+            style={{ animation: `np-blink 1.2s ease-in-out ${i * 0.2}s infinite` }}
+          />
+        ))}
+      </span>
     </section>
   );
 };

@@ -25,54 +25,42 @@ const BlogCard = ({ slug, metadata, priority = false }: IBlogCardProps) => {
       key={slug}
       href={localizePath(`/blogs/${slug}`)}
       aria-label={`${localeText.readPost}: ${title}`}
+      className="group flex h-full flex-col border-2 border-ink bg-paper transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_#121212]"
     >
-      <div
-        className="flex flex-col bg-white/90 backdrop-blur-sm p-4 rounded-2xl hover:cursor-pointer group h-full border border-gray-100 transition-all duration-500 hover:border-purple-300 hover:shadow-2xl hover:shadow-purple-500/20 hover:-translate-y-2"
-      >
-        {images[0] ? (
-          <div className="relative w-full aspect-video mb-4 rounded-xl overflow-hidden">
-            <Image
-              src={images[0]}
-              alt={title}
-              width={1200}
-              height={675}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="group-hover:scale-110 transition-transform duration-500 rounded-xl"
-              loading={priority ? "eager" : "lazy"}
-              priority={priority}
-            />
-          </div>
-        ) : (
-          <div className="w-full aspect-video bg-gradient-to-br from-purple-100 to-cyan-100 mb-4 rounded-xl" />
-        )}
-        <div className="flex flex-col flex-1 justify-between">
-          <div>
-            <h3 className="group-hover:text-purple-600 transition-colors duration-300 font-semibold text-lg text-center text-gray-800 line-clamp-2">
-              {title}
-            </h3>
-            <p className="my-2 text-center text-gray-500 text-sm max-w-[90%] mx-auto line-clamp-3">
-              {description}
-            </p>
-          </div>
-          <div className="mt-4 flex flex-col md:flex-row gap-2 justify-between md:items-end">
-            <small className="text-center text-gray-400 md:text-left">
-              {date}
-            </small>
-            <div className="flex flex-wrap gap-2 justify-center md:justify-end md:max-w-[70%]">
-              {tags.length > 0 ? (
-                tags.map((tag) => (
-                  <div
-                    key={tag}
-                    className="rounded-full bg-purple-100 text-purple-600 text-xs px-3 py-1"
-                  >
-                    {tag}
-                  </div>
-                ))
-              ) : (
-                <div className="text-gray-400 text-xs">{localeText.noTags}</div>
-              )}
-            </div>
-          </div>
+      {images[0] ? (
+        <div className="relative aspect-video w-full overflow-hidden border-b-2 border-ink bg-paper-2">
+          <Image
+            src={images[0]}
+            alt={title}
+            width={1200}
+            height={675}
+            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+            className="h-full w-full object-cover"
+            loading={priority ? "eager" : "lazy"}
+            priority={priority}
+          />
+        </div>
+      ) : (
+        <div aria-hidden="true" className="flex aspect-video w-full items-end border-b-2 border-ink bg-paper-2 p-5">
+          <span className="line-clamp-3 font-zen text-xl font-black leading-snug">{title}</span>
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <p className="font-unb text-[11px] tracking-[0.16em] text-mute">{date}</p>
+        <h2 className="mt-3 line-clamp-2 font-zen text-xl font-bold leading-snug group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+          {title}
+        </h2>
+        <p className="mt-3 line-clamp-3 text-[15px] leading-[1.8] text-mute">{description}</p>
+        <div className="mt-auto flex flex-wrap gap-2 pt-5">
+          {tags.length > 0 ? (
+            tags.map((tag) => (
+              <span key={tag} className="border border-ink px-2 py-0.5 text-[12px] leading-relaxed">
+                {tag}
+              </span>
+            ))
+          ) : (
+            <span className="text-[12px] text-mute">{localeText.noTags}</span>
+          )}
         </div>
       </div>
     </Link>

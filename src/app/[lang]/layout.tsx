@@ -11,6 +11,7 @@ import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/jsonld";
 import { resolveFontConfig, jetBrainsMono, zenKaku, unbounded } from "@/lib/fonts";
 import { generateLayoutMetadata } from "@/lib/metadata/layoutMetadata";
 import { MOTION_BOOT } from "@/lib/motion/motionMode";
+import { STYLE_BOOT } from "@/lib/motion/stylePref";
 
 export { generateLayoutMetadata as generateMetadata };
 
@@ -32,6 +33,8 @@ export default async function RootLayout({
       <head>
         {/* sets data-motion (full / calm / still) before first paint */}
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
+        {/* a visitor who chose display style B or C goes to it from the bare home URL */}
+        <script dangerouslySetInnerHTML={{ __html: STYLE_BOOT }} />
         <SchemaInjector schemas={[buildOrganizationSchema(), buildWebSiteSchema()]} />
       </head>
       <GoogleTagManager gtmId="GTM-NQGV6M9D" />

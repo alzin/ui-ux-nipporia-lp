@@ -68,9 +68,12 @@ function useTocHeadings() {
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      const offset = 100;
+      // 4rem site header, plus the sticky TOC bar on phones
+      const offset = window.innerWidth < 1024 ? 136 : 100;
       const top = el.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: "smooth" });
+      // only glide when the visitor allows full motion (html[data-motion])
+      const motion = document.documentElement.dataset.motion;
+      window.scrollTo({ top, behavior: !motion || motion === "full" ? "smooth" : "auto" });
       setActiveId(id);
     }
   };
@@ -90,7 +93,7 @@ function TocList({
   onItemClick?: () => void;
 }) {
   return (
-    <ul className="space-y-1">
+    <ul>
       {headings.map(({ id, text, level }) => (
         <li key={id}>
           <button
@@ -98,13 +101,13 @@ function TocList({
               scrollTo(id);
               onItemClick?.();
             }}
+            aria-current={activeId === id ? "location" : undefined}
             className={`
-              w-full text-left text-sm py-2 px-3 rounded-lg transition-all duration-200
-              min-h-[44px] flex items-center
-              ${level === 3 ? "pl-6" : ""}
+              flex min-h-[44px] w-full items-center border-s-4 py-2 pe-3 text-start text-[14px] transition-colors duration-150
+              ${level === 3 ? "ps-7" : "ps-3"}
               ${activeId === id
-                ? "bg-purple-100 text-purple-700 font-medium border-l-2 border-purple-600"
-                : "text-gray-500 hover:text-gray-800 hover:bg-gray-50 active:bg-gray-100"
+                ? "border-nano bg-paper-2 font-bold text-ink"
+                : "border-transparent text-mute hover:bg-paper-2 hover:text-ink"
               }
             `}
           >
@@ -125,14 +128,14 @@ export function BlogTocDesktop() {
 
   return (
     <nav
-      className="sticky top-[100px] w-full bg-white/80 backdrop-blur-md rounded-2xl border border-purple-100 shadow-lg"
+      className="sticky top-24 w-full border-2 border-ink bg-paper"
       aria-label={t.blogUi.tableOfContents}
     >
-      <div className="p-5">
-        <h2 className="text-sm font-bold text-gray-800 mb-4 flex items-center gap-2">
-          <span className="w-1 h-5 rounded-full bg-gradient-to-b from-purple-600 to-cyan-500" />
-          {t.blogUi.tableOfContents}
-        </h2>
+      <h2 className="flex items-center gap-3 border-b-2 border-ink px-4 py-3 text-[14px] font-bold">
+        <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-nano ring-1 ring-ink" />
+        {t.blogUi.tableOfContents}
+      </h2>
+      <div className="max-h-[calc(100vh-11rem)] overflow-y-auto py-2">
         <TocList headings={headings} activeId={activeId} scrollTo={scrollTo} />
       </div>
     </nav>
@@ -151,18 +154,18 @@ export function BlogTocMobile() {
 
   return (
     <nav
-      className="lg:hidden sticky top-[72px] z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-purple-100 shadow-md mb-6"
+      className="sticky top-16 z-30 mt-8 border-2 border-ink bg-paper lg:hidden"
       aria-label={t.blogUi.tableOfContents}
     >
       {/* Toggle bar: shows current section */}
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full flex items-center justify-between px-4 min-h-[48px] active:bg-purple-50 transition-colors duration-150 rounded-2xl"
+        className="flex min-h-[48px] w-full items-center justify-between gap-3 px-4 text-start transition-colors duration-150 active:bg-paper-2"
         aria-expanded={isExpanded}
       >
-        <span className="flex items-center gap-2 min-w-0">
-          <span className="w-1 h-4 rounded-full bg-gradient-to-b from-purple-600 to-cyan-500 flex-shrink-0" />
-          <span className="text-xs font-medium text-gray-800 truncate">
+        <span className="flex min-w-0 items-center gap-3">
+          <span aria-hidden="true" className="inline-block h-2.5 w-2.5 flex-shrink-0 bg-nano ring-1 ring-ink" />
+          <span className="truncate text-[13px] font-bold">
             {activeHeading?.text || t.blogUi.tableOfContents}
           </span>
         </span>
@@ -173,10 +176,9 @@ export function BlogTocMobile() {
           fill="none"
           stroke="currentColor"
           strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={`text-gray-400 flex-shrink-0 ml-2 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""
-            }`}
+          strokeLinecap="square"
+          aria-hidden="true"
+          className={`flex-shrink-0 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
         >
           <polyline points="6 8 10 12 14 8" />
         </svg>
@@ -184,7 +186,7 @@ export function BlogTocMobile() {
 
       {/* Expanded: heading list */}
       {isExpanded && (
-        <div className="px-4 pb-3 max-h-[60vh] overflow-y-auto border-t border-purple-50">
+        <div className="max-h-[60vh] overflow-y-auto border-t-2 border-ink py-2">
           <TocList
             headings={headings}
             activeId={activeId}

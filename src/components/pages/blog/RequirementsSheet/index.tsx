@@ -24,18 +24,22 @@ export const RequirementsSheet: React.FC = () => {
   const closeModal = useCallback(() => setModalOpen(false), []);
   return (
     <section
-      className="mt-10"
+      className="mt-16 border-2 border-ink bg-paper-2 p-5 md:p-8"
       aria-labelledby="requirements-sheet-heading"
     >
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+      <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="flex-1">
+          <p className="flex items-center gap-3 font-unb text-[11px] uppercase tracking-[0.24em] text-mute">
+            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-nano ring-1 ring-ink" />
+            {ui.tag}
+          </p>
           <h2
             id="requirements-sheet-heading"
-            className="text-2xl md:text-3xl font-bold text-gray-800 leading-tight"
+            className="mt-3 scroll-mt-24 font-zen text-[clamp(1.5rem,3vw,2rem)] font-black leading-snug"
           >
             {ui.title}
           </h2>
-          <p className="mt-2 text-sm md:text-base text-gray-600 leading-relaxed max-w-2xl">
+          <p className="mt-3 max-w-2xl text-[15px] leading-[1.85]">
             {ui.description}
           </p>
         </div>
@@ -43,7 +47,7 @@ export const RequirementsSheet: React.FC = () => {
         <button
           type="button"
           onClick={openModal}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-sm font-semibold hover:opacity-95 transition shadow-lg shadow-purple-200 whitespace-nowrap"
+          className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap border-2 border-ink bg-nano px-6 font-bold text-ink transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#121212]"
           aria-haspopup="dialog"
           aria-expanded={modalOpen}
         >

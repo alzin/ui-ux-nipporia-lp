@@ -1,5 +1,9 @@
+import Link from "next/link";
 import type { SiteLanguage } from "@/i18n/languageConfig";
 import { isRTL } from "@/i18n/languageConfig";
+import { localizePath } from "@/i18n/localizedPath";
+import { getMotionCopy } from "@/i18n/motion";
+import { Eyebrow } from "@/components/motion/sections/Sections";
 
 type LegalSection = {
   title: string;
@@ -22,63 +26,69 @@ interface LegalPageLayoutProps {
 
 export function LegalPageLayout({ content, lang, children }: LegalPageLayoutProps) {
   const rtl = isRTL(lang);
+  const c = getMotionCopy(lang);
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-cream via-white to-lavender pt-32 pb-20 px-4">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-purple-600 to-pink-500 text-transparent bg-clip-text">
-          {content.pageTitle}
-        </h1>
+    <>
+      {/* header band */}
+      <section className="bg-ink text-paper">
+        <div className="mx-auto max-w-[1280px] px-5 pb-16 pt-10 md:px-8 md:pb-20 md:pt-14">
+          <Link href={localizePath(lang, "/")} className="np-link inline-flex items-center gap-2 py-2 text-sm text-mute-dark hover:text-paper">
+            <span aria-hidden="true">{rtl ? "→" : "←"}</span>
+            {c.nav.home}
+          </Link>
+          <div className="mt-8">
+            <Eyebrow dark>{c.footer.legal}</Eyebrow>
+          </div>
+          <h1 className="mt-6 font-zen text-[clamp(1.9rem,4.6vw,3.4rem)] font-black leading-tight">{content.pageTitle}</h1>
+        </div>
+      </section>
 
-        <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-xl border border-purple-100 space-y-8">
-          {children ??
-            content.sections?.map((section) => (
-              <section key={section.title}>
-                <h2
-                  className={`text-2xl font-bold text-gray-800 mb-4 ${
-                    rtl
-                      ? "border-r-4 pr-4 border-purple-500 text-right"
-                      : "border-l-4 pl-4 border-purple-500 text-left"
-                  }`}
-                >
-                  {section.title}
-                </h2>
+      <section className="bg-paper">
+        <div className="mx-auto max-w-[1280px] px-5 py-16 md:px-8 md:py-24">
+          <div className="max-w-[46rem]">
+            {children ?? (
+              <ol className="border-t-2 border-ink">
+                {content.sections?.map((section) => (
+                  <li key={section.title} className="border-b border-ink/25 py-8 md:py-10">
+                    <section>
+                      <h2 className="flex items-start gap-3 font-zen text-[clamp(1.2rem,2.4vw,1.5rem)] font-black leading-snug">
+                        <span aria-hidden="true" className="inline-block h-2.5 w-2.5 mt-[0.45em] flex-shrink-0 bg-nano ring-1 ring-ink" />
+                        <span>{section.title}</span>
+                      </h2>
 
-                {section.paragraphs.map((paragraph, index) => (
-                  <p
-                    key={`${section.title}-${index}`}
-                    className={`text-gray-600 leading-relaxed ${
-                      index > 0 ? "mt-3" : ""
-                    } ${rtl ? "text-right" : "text-left"}`}
-                  >
-                    {paragraph}
-                  </p>
+                      {section.paragraphs.map((paragraph, index) => (
+                        <p
+                          key={`${section.title}-${index}`}
+                          className={`text-start text-[16px] leading-[1.95] ${index > 0 ? "mt-3" : "mt-4"}`}
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+
+                      {section.listItems ? (
+                        <ul className="mt-4 space-y-2 ps-1">
+                          {section.listItems.map((item) => (
+                            <li key={item} className="flex gap-3 text-[16px] leading-[1.85]">
+                              <span aria-hidden="true" className="mt-[0.75em] inline-block h-1.5 w-1.5 flex-shrink-0 bg-ink" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </section>
+                  </li>
                 ))}
+              </ol>
+            )}
 
-                {section.listItems ? (
-                  <ul
-                    className={`list-disc list-inside text-gray-600 space-y-2 mt-4 ${
-                      rtl ? "text-right mr-4" : "text-left ml-4"
-                    }`}
-                  >
-                    {section.listItems.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </section>
-            ))}
-
-          <div
-            className={`text-gray-500 text-sm pt-8 border-t border-gray-200 ${
-              rtl ? "text-left" : "text-right"
-            }`}
-          >
-            <p>{content.establishedDate}</p>
-            <p>{content.updatedDate}</p>
+            <div className="mt-12 border-t-2 border-ink pt-6 text-end text-[14px] text-mute">
+              <p>{content.establishedDate}</p>
+              <p>{content.updatedDate}</p>
+            </div>
           </div>
         </div>
-      </div>
-    </main>
+      </section>
+    </>
   );
 }

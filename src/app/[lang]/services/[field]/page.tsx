@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { resolveSiteLanguage } from "@/i18n/serverLanguage";
 import { getMotionCopy } from "@/i18n/motion";
 import { FIELD_IDS, type FieldId } from "@/i18n/motion/types";
+import { pageAlternates } from "@/lib/metadata/pageAlternates";
 import ServicePage from "@/components/motion/ServicePage";
 
 interface Props {
@@ -14,11 +15,13 @@ const isField = (f: string): f is FieldId => (FIELD_IDS as string[]).includes(f)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, field } = await params;
   if (!isField(field)) return {};
-  const c = getMotionCopy(resolveSiteLanguage(lang));
+  const l = resolveSiteLanguage(lang);
+  const c = getMotionCopy(l);
   const s = c.stage.stations.find((x) => x.id === field)!;
   return {
     title: `${s.name} | Nipporia`,
     description: c.services.pages[field].lead,
+    alternates: pageAlternates(l, `/services/${field}`),
   };
 }
 
