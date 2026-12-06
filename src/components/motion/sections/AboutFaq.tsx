@@ -14,7 +14,20 @@ import type { ConceptId } from "@/i18n/motion/types";
 import { useMotionCopy } from "@/i18n/motion/useMotionCopy";
 import { Eyebrow } from "./Sections";
 
-const STUDIO_IMG = "/images/motion/studio.webp";
+const STUDIO_IMG = "/images/motion/team.webp";
+
+/**
+ * The About photo. In full motion it drifts in slowly (a CSS transform, so
+ * the GPU does the work and nothing is downloaded beyond the still); calm and
+ * still modes show it at rest. The frame clips the zoom.
+ */
+function StudioPhoto({ alt, sizes, frameClass = "" }: { alt: string; sizes: string; frameClass?: string }) {
+  return (
+    <div className={`overflow-hidden ${frameClass}`}>
+      <Image src={STUDIO_IMG} alt={alt} width={1536} height={1024} sizes={sizes} className="np-pushin block h-auto w-full" />
+    </div>
+  );
+}
 
 type Copy = ReturnType<typeof useMotionCopy>["c"];
 
@@ -93,16 +106,8 @@ function AboutParticles() {
             {["start-0 top-0", "end-0 top-0", "start-0 bottom-0", "end-0 bottom-0"].map((p) => (
               <span key={p} aria-hidden="true" className={`absolute ${p} h-2.5 w-2.5 bg-nano`} />
             ))}
-            <Image
-              src={STUDIO_IMG}
-              alt={c.studio.imageAlt}
-              width={1400}
-              height={933}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="np-dots-in block h-auto w-full"
-            />
+            <StudioPhoto alt={c.studio.imageAlt} sizes="(min-width: 768px) 50vw, 100vw" frameClass="np-dots-in" />
           </div>
-          <figcaption className="mt-3 text-[12px] text-mute-dark">{c.studio.imageNote}</figcaption>
         </figure>
       </div>
     </section>
@@ -149,16 +154,8 @@ function AboutMap() {
           </svg>
           <div className="np-sticker relative border-2 border-ink bg-paper p-2 shadow-[10px_10px_0_#121212] rtl:shadow-[-10px_10px_0_#121212]">
             <span aria-hidden="true" className="absolute -top-3 start-1/2 z-10 h-6 w-6 -translate-x-1/2 rounded-full border-2 border-ink bg-nano rtl:translate-x-1/2" />
-            <Image
-              src={STUDIO_IMG}
-              alt={c.studio.imageAlt}
-              width={1400}
-              height={933}
-              sizes="(min-width: 768px) 46vw, 100vw"
-              className="block h-auto w-full"
-            />
+            <StudioPhoto alt={c.studio.imageAlt} sizes="(min-width: 768px) 46vw, 100vw" />
           </div>
-          <figcaption className="mt-5 inline-block border-2 border-ink bg-paper px-3 py-1 text-[12px]">{c.studio.imageNote}</figcaption>
         </figure>
       </div>
     </section>
@@ -187,14 +184,7 @@ function AboutSeal() {
         <div className="md:col-span-7">
           <figure className="np-reveal relative">
             <div className="border-2 border-ink p-2">
-              <Image
-                src={STUDIO_IMG}
-                alt={c.studio.imageAlt}
-                width={1400}
-                height={933}
-                sizes="(min-width: 768px) 56vw, 100vw"
-                className="block h-auto w-full"
-              />
+              <StudioPhoto alt={c.studio.imageAlt} sizes="(min-width: 768px) 56vw, 100vw" />
             </div>
             {/* the seal, stamped onto the corner of the picture */}
             <span
@@ -207,7 +197,6 @@ function AboutSeal() {
                 2024
               </span>
             </span>
-            <figcaption className="mt-3 pe-28 text-[12px] text-mute">{c.studio.imageNote}</figcaption>
           </figure>
           {/* the facts as a registry */}
           <dl className="mt-12 border-t-2 border-ink">

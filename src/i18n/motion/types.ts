@@ -81,7 +81,6 @@ export interface MotionCopy {
     facts: { label: string; value: string }[];
     more: string;
     imageAlt: string;
-    imageNote: string;
   };
   faq: {
     label: string;

@@ -114,6 +114,21 @@ a:hover .np-dot:last-of-type { animation-delay: 0.08s; }
 }
 .np-js .is-in .np-dots-in { --np-dot: 9px; }
 
+/* About photo: a slow camera push-in. Transform only, so it stays on the GPU
+   and smooth on phones. It starts once the photo is revealed and only in full
+   motion; calm and still keep the photo at rest. */
+@keyframes np-pushin {
+  from { transform: scale(1.001) translate3d(0, 0, 0); }
+  to { transform: scale(1.07) translate3d(-1.5%, 0, 0); }
+}
+html[data-motion="full"].np-js .np-reveal.is-in .np-pushin {
+  animation: np-pushin 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .np-pushin { animation: none; }
+}
+
 /* B: a map grid, a sticker that lands, a route that draws */
 .np-mapgrid {
   background-image:
