@@ -186,8 +186,7 @@ const en: MotionCopy = {
       }
     ],
     "more": "Company overview",
-    "imageAlt": "Illustration of a workspace: desks with monitors and a laptop, a drone on a shelf and a robot arm on a workbench",
-    "imageNote": "An illustration, not our actual office."
+    "imageAlt": "Three people reviewing code on a laptop together, with a robot arm and a drone on the table"
   },
   faq: {
     "label": "FAQ",
