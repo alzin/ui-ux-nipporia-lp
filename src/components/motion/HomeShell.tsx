@@ -28,9 +28,27 @@ function useRememberedStyle(concept: ConceptId) {
   }, [concept, pref, router, localizePath]);
 }
 
+/**
+ * Jumps to the section named in the URL hash (e.g. /ja#contact) once the
+ * home page is really on screen. Coming from another page, Next.js runs its
+ * own hash scroll while [lang]/loading.tsx is still showing, finds no
+ * #contact there and stays at the top; this runs after the real sections exist.
+ */
+function useHashTarget() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    let raf = requestAnimationFrame(() => {
+      raf = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+}
+
 export default function HomeShell({ concept }: { concept: ConceptId }) {
   useReveal();
   useRememberedStyle(concept);
+  useHashTarget();
   return (
     <>
       {concept === "kanji" && <LivingParticles />}
